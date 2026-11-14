@@ -206,6 +206,36 @@ class BrowserViewModel(
         publish(state, resetLoading = !suspended, forward = if (suspended) null else false)
     }
 
+    /**
+     * Queue playback switched to a different video: navigate the watch tab
+     * (active or suspended behind the mini-player) so the webpage and YouTube
+     * watch history stay in sync without leaving the user's current tab.
+     */
+    fun navigateWatchTab(url: String) {
+        if (!UrlPolicy.isAllowedUrl(url)) return
+        if (!PageKind.isPlayerSurface(PageKind.of(url))) return
+        val targetId = VideoId.parse(url) ?: return
+        val current = _uiState.value
+        val suspendedId = current.suspendedWatchId
+        if (suspendedId != null) {
+            val suspendedUrl = tabs.suspendedWatchUrl()
+            if (suspendedUrl != null && VideoId.parse(suspendedUrl) == targetId) return
+            tabs.updateUrl(suspendedId, url)
+            _loadRequests.tryEmit(suspendedId to url)
+            return
+        }
+        val activeTab = current.tabs.find { it.id == current.activeId }
+        val watchTab = activeTab?.takeIf {
+            it.kind == Constants.PAGE_WATCH || PageKind.isPlayerSurface(PageKind.of(it.url))
+        } ?: current.tabs.find {
+            it.kind == Constants.PAGE_WATCH || PageKind.isPlayerSurface(PageKind.of(it.url))
+        } ?: return
+        if (VideoId.parse(watchTab.url) == targetId) return
+        tabs.updateUrl(watchTab.id, url)
+        publish(tabs.state(), resetLoading = watchTab.id == current.activeId)
+        _loadRequests.tryEmit(watchTab.id to url)
+    }
+
     /** True when leaving the active watch tab for [targetKind] should suspend it. */
     private fun shouldSuspendWatch(targetKind: String? = null): Boolean {
         val active = _uiState.value.tabs.find { it.id == _uiState.value.activeId } ?: return false

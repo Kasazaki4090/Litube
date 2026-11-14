@@ -178,6 +178,8 @@ class TabController(
         return state()
     }
 
+    fun suspendedWatchUrl(): String? = suspendedWatch?.url
+
     private fun reviveSuspended(): Tab? =
         suspendedWatch?.also {
             suspendedWatch = null

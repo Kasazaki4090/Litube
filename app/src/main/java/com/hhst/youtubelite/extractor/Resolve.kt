@@ -14,6 +14,7 @@ import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamType
 import org.schabi.newpipe.extractor.stream.VideoStream
 import java.io.IOException
+import java.net.URLDecoder
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal val forbiddenProfilesByVideo = java.util.concurrent.ConcurrentHashMap<String, MutableSet<org.schabi.newpipe.extractor.services.youtube.streams.ClientProfile>>()
@@ -286,11 +287,68 @@ private fun VideoStream.toFormat(videoOnly: Boolean = false): Format {
     )
 }
 
-private fun AudioStream.toFormat(): Format {
+private val ORIGINAL_AUDIO_NAME = Regex("\\boriginal\\b|原始|原聲|原声|オリジナル|오리지널", RegexOption.IGNORE_CASE)
+private val DESCRIPTIVE_AUDIO_NAME = Regex("\\bdescript(?:ive|ion)\\b|口述|音声ガイド|화면\\s*해설", RegexOption.IGNORE_CASE)
+private val DUBBED_AUDIO_NAME = Regex("\\b(?:auto-)?dubbed\\b|自动配音|自動配音|配音|吹き替え|吹替|더빙", RegexOption.IGNORE_CASE)
+private val XTAGS_QUERY_PARAM = Regex("[?&]xtags=([^&#]+)", RegexOption.IGNORE_CASE)
+private val XTAGS_PATH_SEGMENT = Regex("/xtags[=/]([^/?#]+)", RegexOption.IGNORE_CASE)
+
+internal fun inferAudioTrackType(
+    url: String,
+    audioTrackId: String?,
+    audioTrackName: String?,
+): String? {
+    extractAcontFromXtags(url)?.let { acont ->
+        when {
+            acont.equals("original", ignoreCase = true) -> return "original"
+            acont.equals("descriptive", ignoreCase = true) -> return "descriptive"
+            acont.equals("secondary", ignoreCase = true) -> return "secondary"
+            acont.equals("dubbed", ignoreCase = true) ||
+                acont.startsWith("dubbed-", ignoreCase = true) -> return "dubbed"
+        }
+    }
+    val id = audioTrackId?.trim().orEmpty()
+    if ('.' in id) {
+        when (id.substringAfterLast('.').lowercase()) {
+            "4" -> return "original"
+            "3" -> return "descriptive"
+            "2", "10" -> return "dubbed"
+        }
+    }
+    val name = audioTrackName?.trim().orEmpty()
+    if (name.isNotEmpty()) {
+        if (ORIGINAL_AUDIO_NAME.containsMatchIn(name)) return "original"
+        if (DESCRIPTIVE_AUDIO_NAME.containsMatchIn(name)) return "descriptive"
+        if (DUBBED_AUDIO_NAME.containsMatchIn(name)) return "dubbed"
+    }
+    return null
+}
+
+private fun extractAcontFromXtags(url: String): String? {
+    val raw = XTAGS_QUERY_PARAM.find(url)?.groupValues?.getOrNull(1)
+        ?: XTAGS_PATH_SEGMENT.find(url)?.groupValues?.getOrNull(1)
+        ?: return null
+    val decoded = runCatching {
+        URLDecoder.decode(raw.replace("+", "%2B"), "UTF-8")
+    }.getOrDefault(raw)
+    for (part in decoded.split(':', '&')) {
+        val eq = part.indexOf('=')
+        if (eq <= 0) continue
+        if (part.substring(0, eq).trim().equals("acont", ignoreCase = true)) {
+            return part.substring(eq + 1).trim().takeIf { it.isNotEmpty() }
+        }
+    }
+    return null
+}
+
+internal fun AudioStream.toFormat(): Format {
     val item = runCatching { itagItem }.getOrNull()
     val urlStr = content.orEmpty()
     val hasRanges = initStart >= 0 && initEnd >= initStart && indexEnd > indexStart
     val plan = buildRequestPlan(urlStr, item?.contentLength ?: -1L, adaptive = true || hasRanges)
+    val trackId = audioTrackId?.takeIf { it.isNotBlank() }
+    val trackName = audioTrackName?.takeIf { it.isNotBlank() }
+    val trackType = inferAudioTrackType(urlStr, trackId, trackName)
     return Format(
         url = urlStr,
         bitrate = if (averageBitrate > 0) averageBitrate else bitrate,
@@ -307,10 +365,10 @@ private fun AudioStream.toFormat(): Format {
         sampleRate = item?.sampleRate ?: -1,
         audioChannels = item?.audioChannels ?: -1,
         audioLocale = audioLocale?.takeIf { it.isNotBlank() },
-        audioTrackId = audioTrackId?.takeIf { it.isNotBlank() },
-        audioTrackName = audioTrackName?.takeIf { it.isNotBlank() },
-        audioTrackType = null,
-        audioTrackOriginal = false,
+        audioTrackId = trackId,
+        audioTrackName = trackName,
+        audioTrackType = trackType,
+        audioTrackOriginal = trackType == "original",
         requestPlan = plan,
     )
 }

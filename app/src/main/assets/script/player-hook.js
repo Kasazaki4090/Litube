@@ -470,20 +470,29 @@
     return true;
   };
 
-  window.__syncPageProgress = function (targetSec) {
+  window.__syncPageProgress = function (targetSec, expectedVideoId) {
     try {
       const p = pagePlayer();
-      if (!p || typeof p.seekTo !== 'function' || window.__liteSyncing) return;
-      const vid = p.getVideoData?.()?.video_id || Lite.id();
-      if (!vid) return;
+      if (!p || typeof p.seekTo !== 'function') return false;
+      const dataId = p.getVideoData?.()?.video_id;
+      const urlId = Lite.id();
+      if (expectedVideoId) {
+        if (urlId !== expectedVideoId) return false;
+        if (dataId && dataId !== expectedVideoId) return false;
+      }
+      const vid = dataId || urlId;
+      if (!vid) return false;
+      if (window.__liteSyncing) return true;
+      const duration = Number(p.getDuration?.());
+      if (Number.isFinite(duration) && duration <= 0 && !p.getVideoData?.()?.isLive) return false;
       const target = Number(targetSec) || 0;
       const current = Number(p.getCurrentTime?.()) || 0;
-      const duration = Number(p.getDuration?.()) || 0;
-      const isEnd = duration > 0 && Math.abs(duration - target) < 2;
+      const validDuration = Number.isFinite(duration) ? duration : 0;
+      const isEnd = validDuration > 0 && Math.abs(validDuration - target) < 2;
       if (Math.abs(current - target) > 2 || isEnd) {
         const sessionKey = '__lite_end_sync_' + vid;
         try {
-          if (isEnd && sessionStorage?.getItem?.(sessionKey) === 'true') return;
+          if (isEnd && sessionStorage?.getItem?.(sessionKey) === 'true') return true;
         } catch {}
         window.__liteSyncing = true;
         p.seekTo(target, true);
@@ -503,7 +512,8 @@
           }
         }, isEnd ? 100 : 300);
       }
-    } catch {}
+      return true;
+    } catch { return false; }
   };
 
   window.__pauseAllWebVideos = function () {

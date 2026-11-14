@@ -278,3 +278,27 @@ test('autoplay requires a response owned by the current watch video', () => {
   assert.equal(context.__watchAutoplayNext().url, null);
 });
 
+test('__syncPageProgress requires matching video id and ready player duration', () => {
+  const f = historyPlayer();
+  let duration = 0;
+  f.player.getDuration = () => duration;
+  f.player.getCurrentTime = () => 0;
+
+  // Mismatched video id (page hasn't navigated yet) is rejected without seeking.
+  assert.equal(f.context.__syncPageProgress(12, 'bbbbbbbbbbb'), false);
+  assert.equal(f.calls.some(c => Array.isArray(c) && c[0] === 'seek' && c[1] === 12), false);
+
+  // Matching URL id, but duration is 0 (cold player metadata not loaded yet).
+  f.context.location.href = 'https://m.youtube.com/watch?v=bbbbbbbbbbb';
+  f.player.getVideoData = () => ({ video_id: 'bbbbbbbbbbb' });
+  assert.equal(f.context.__syncPageProgress(12, 'bbbbbbbbbbb'), false);
+  assert.equal(f.calls.some(c => Array.isArray(c) && c[0] === 'seek' && c[1] === 12), false);
+
+  // Once duration is ready, seeks and emits play->pause history ping.
+  duration = 120;
+  assert.equal(f.context.__syncPageProgress(12, 'bbbbbbbbbbb'), true);
+  assert.deepEqual(f.calls.slice(-2), [['seek', 12], 'play']);
+  f.flushTimers();
+  assert.deepEqual(f.calls.slice(-2), ['pause', 'element-pause']);
+});
+

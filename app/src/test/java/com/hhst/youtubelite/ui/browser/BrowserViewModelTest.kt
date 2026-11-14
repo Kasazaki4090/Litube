@@ -441,6 +441,66 @@ class BrowserViewModelTest {
         assertEquals(1, suspendedLeft)
     }
 
+    @Test
+    fun navigateWatchTab_updatesActiveWatchTabAndSkipsSameVideo() {
+        val vm = vm(miniEnabled = true, playerShowing = true)
+        vm.openTab("https://m.youtube.com/watch?v=aaaaaaaaaaa")
+        val watchId = vm.uiState.value.activeId
+        val loads = mutableListOf<Pair<Long, String>>()
+        val scope = CoroutineScope(Dispatchers.Unconfined)
+        val job = scope.launch { vm.loadRequests.toList(loads) }
+
+        vm.navigateWatchTab("https://m.youtube.com/watch?v=aaaaaaaaaaa")
+        assertTrue(loads.isEmpty())
+
+        vm.navigateWatchTab("https://m.youtube.com/watch?v=bbbbbbbbbbb")
+        assertEquals(listOf(watchId to "https://m.youtube.com/watch?v=bbbbbbbbbbb"), loads)
+        assertEquals("https://m.youtube.com/watch?v=bbbbbbbbbbb", vm.uiState.value.url)
+        assertEquals(watchId, vm.uiState.value.activeId)
+        job.cancel()
+    }
+
+    @Test
+    fun navigateWatchTab_updatesSuspendedWatchWithoutSwitchingActiveTab() {
+        val vm = vm(miniEnabled = true, playerShowing = true)
+        vm.openTab("https://m.youtube.com/watch?v=aaaaaaaaaaa")
+        val watchId = vm.uiState.value.activeId
+        vm.openTab("https://m.youtube.com/@channel")
+        val channelId = vm.uiState.value.activeId
+        assertEquals(watchId, vm.uiState.value.suspendedWatchId)
+
+        val loads = mutableListOf<Pair<Long, String>>()
+        val scope = CoroutineScope(Dispatchers.Unconfined)
+        val job = scope.launch { vm.loadRequests.toList(loads) }
+
+        vm.navigateWatchTab("https://m.youtube.com/watch?v=bbbbbbbbbbb")
+
+        assertEquals(listOf(watchId to "https://m.youtube.com/watch?v=bbbbbbbbbbb"), loads)
+        assertEquals(channelId, vm.uiState.value.activeId)
+        assertEquals(watchId, vm.uiState.value.suspendedWatchId)
+
+        // Restoring the mini-player later must not trigger a duplicate load.
+        loads.clear()
+        vm.restoreWatchTab("https://www.youtube.com/watch?v=bbbbbbbbbbb")
+        assertEquals(watchId, vm.uiState.value.activeId)
+        assertTrue(loads.isEmpty())
+        job.cancel()
+    }
+
+    @Test
+    fun navigateWatchTab_withoutWatchTab_leavesActiveFeedUntouched() {
+        val vm = vm(miniEnabled = true, playerShowing = false)
+        val loads = mutableListOf<Pair<Long, String>>()
+        val scope = CoroutineScope(Dispatchers.Unconfined)
+        val job = scope.launch { vm.loadRequests.toList(loads) }
+
+        vm.navigateWatchTab("https://m.youtube.com/watch?v=bbbbbbbbbbb")
+
+        assertTrue(loads.isEmpty())
+        assertEquals(Constants.PAGE_HOME, activeKind(vm))
+        job.cancel()
+    }
+
     private fun activeKind(vm: BrowserViewModel): String? {
         val state = vm.uiState.value
         return state.tabs.find { it.id == state.activeId }?.kind

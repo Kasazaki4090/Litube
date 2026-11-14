@@ -475,6 +475,85 @@ class PlayerViewModelTest {
         assertTrue(page.scripts.single().contains("__playlistNav"))
     }
 
+    @Test fun queueTransitions_navigateWatchPageAndAvoidDuplicateStartOnLoad() {
+        bindViewModel()
+        val navigated = mutableListOf<String>()
+        viewModel.onNavigateWatch = { navigated += it }
+        val secondId = "bbbbbbbbbbb"
+        val thirdId = "ccccccccccc"
+        queue.setEnabled(true)
+        queue.add(QueueItem(watchId, watchUrl, "First"))
+        queue.add(QueueItem(secondId, VideoId.watchUrl(secondId), "Second"))
+        queue.add(QueueItem(thirdId, VideoId.watchUrl(thirdId), "Third"))
+
+        viewModel.playVideo(watchUrl, PageOrigin(1, 1))
+        assertEquals(emptyList<String>(), navigated)
+
+        // Skip to next: navigates watch page to mobile URL and starts playback.
+        viewModel.skipToNext()
+        assertEquals(listOf("https://m.youtube.com/watch?v=$secondId"), navigated)
+        assertEquals(listOf(watchUrl, VideoId.watchUrl(secondId)), engine.playCalls)
+
+        // Newly loaded watch page invokes Bridge.play while extraction is still pending:
+        // must adopt new origin without restarting engine.play.
+        viewModel.playVideo("https://m.youtube.com/watch?v=$secondId", PageOrigin(1, 2))
+        assertEquals(listOf(watchUrl, VideoId.watchUrl(secondId)), engine.playCalls)
+        viewModel.setPlayerLayout(10, 200, PageOrigin(1, 1))
+        assertNull(viewModel.uiState.value.pageHeightDp)
+        viewModel.setPlayerLayout(10, 200, PageOrigin(1, 2))
+        assertEquals(200, viewModel.uiState.value.pageHeightDp)
+
+        // Auto-advance on end: navigates watch page to third video.
+        engine.settle(secondId)
+        engine.finish()
+        assertEquals(
+            listOf(
+                "https://m.youtube.com/watch?v=$secondId",
+                "https://m.youtube.com/watch?v=$thirdId",
+            ),
+            navigated,
+        )
+
+        // Previous near start: navigates back to second video.
+        viewModel.skipToPrevious()
+        assertEquals(
+            listOf(
+                "https://m.youtube.com/watch?v=$secondId",
+                "https://m.youtube.com/watch?v=$thirdId",
+                "https://m.youtube.com/watch?v=$secondId",
+            ),
+            navigated,
+        )
+
+        // Queue item pick: navigates to first video.
+        viewModel.onQueueItem(watchUrl)
+        assertEquals("https://m.youtube.com/watch?v=$watchId", navigated.last())
+    }
+
+    @Test fun webProgressSync_passesVideoIdAndRetriesUntilPageReady() {
+        bindViewModel()
+        val page = FakeWatchPage()
+        viewModel.watchPage = page
+        viewModel.playVideo(watchUrl, PageOrigin(1, 1))
+        engine.settle(watchId, positionMs = 1_500L)
+
+        assertEquals(1, page.scripts.size)
+        assertEquals("window.__syncPageProgress && window.__syncPageProgress(1.5,\"$watchId\");", page.scripts.single())
+
+        // Page wasn't ready (returned false): next tick retries syncing.
+        page.callbacks.removeAt(0)("false")
+        engine.settle(watchId, positionMs = 2_000L)
+        assertEquals(2, page.scripts.size)
+        assertTrue(page.scripts.last().contains("2.0,\"$watchId\""))
+
+        // Once page confirms true, small progress advances do not re-sync until +5s.
+        page.callbacks.removeAt(0)("true")
+        engine.settle(watchId, positionMs = 3_500L)
+        assertEquals(2, page.scripts.size)
+        engine.settle(watchId, positionMs = 7_500L)
+        assertEquals(3, page.scripts.size)
+    }
+
     private fun autoplayResult(enabled: String = "true") =
         """{"videoId":"$watchId","enabled":$enabled,"url":"https://m.youtube.com/watch?v=bbbbbbbbbbb"}"""
 

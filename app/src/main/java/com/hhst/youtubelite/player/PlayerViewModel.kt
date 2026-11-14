@@ -44,6 +44,8 @@ import com.hhst.youtubelite.player.surface.PlayerUi
 import com.hhst.youtubelite.player.surface.ResizeMode
 import com.hhst.youtubelite.player.surface.SubtitleStyle
 import java.lang.ref.WeakReference
+import java.net.URI
+import java.util.Locale
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -272,8 +274,13 @@ class PlayerViewModel(
     /** Mini-player closed; the browser drops the suspended watch tab. */
     var onWatchClosed: (() -> Unit)? = null
 
+    /** Queue playback switched video; the browser updates the watch webpage. */
+    var onNavigateWatch: ((String) -> Unit)? = null
+
     /** Watch-page operations (JS eval + back stack) provided by the browser. */
     var watchPage: WatchPage? = null
+
+    private val gson = Gson()
 
     /** Last "playlist present" answer from the page (Bridge push). */
     @Volatile private var pageHasPlaylist = false
@@ -454,7 +461,7 @@ class PlayerViewModel(
     private var lastSyncedWebPosMs: Long = -1L
     private var lastSyncedWebPlaying: Boolean = false
 
-    private fun maybeSyncWebProgress(s: PlaybackSnapshot) {
+    private fun maybeSyncWebProgress(s: PlaybackSnapshot, force: Boolean = false) {
         if (!s.prepared || s.isLive) return
         val id = s.videoId ?: return
         if (id != lastSyncedWebVideoId) {
@@ -466,14 +473,21 @@ class PlayerViewModel(
         lastSyncedWebPlaying = s.isPlaying
         val targetMs = when {
             s.ended -> s.durationMs.takeIf { it > 0L } ?: s.positionMs
+            force -> s.positionMs
             wasPlaying && !s.isPlaying -> s.positionMs
             s.isPlaying && (lastSyncedWebPosMs < 0L || kotlin.math.abs(s.positionMs - lastSyncedWebPosMs) >= 5_000L) -> s.positionMs
             else -> return
         }
         if (targetMs <= 0L) return
+        val page = watchPage ?: return
         lastSyncedWebPosMs = targetMs
         val posSec = targetMs / 1000.0
-        watchPage?.evaluate("window.__syncPageProgress && window.__syncPageProgress($posSec);") {}
+        val quotedId = gson.toJson(id)
+        page.evaluate("window.__syncPageProgress && window.__syncPageProgress($posSec,$quotedId);") { result ->
+            if (result?.trim() != "true" && lastSyncedWebVideoId == id && lastSyncedWebPosMs == targetMs) {
+                lastSyncedWebPosMs = -1L
+            }
+        }
     }
 
     private fun maybeSyncQueue(s: PlaybackSnapshot) {
@@ -506,10 +520,22 @@ class PlayerViewModel(
         if (VideoId.parse(url) == shortsPausedId) { onReturnToWatch(url); return }
         shortsPausedId = null
         val current = engine.snapshot.value
-        val documentReloaded = !origin.isHost && origin.tabId == playbackOrigin?.tabId &&
-            origin.documentGeneration != playbackOrigin?.documentGeneration
-        if (documentReloaded && current.prepared && current.videoId == VideoId.parse(url)) {
+        val targetId = VideoId.parse(url)
+        val sameTabOrUnowned = playbackOrigin == null || playbackOrigin?.isHost == true ||
+            origin.tabId == playbackOrigin?.tabId
+        val activePlaybackMatch = !origin.isHost && sameTabOrUnowned &&
+            targetId != null &&
+            _uiState.value.visible &&
+            _uiState.value.error == null &&
+            _uiState.value.videoId == targetId &&
+            (current.videoId != targetId || current.error == null) &&
+            acceptsPageCallback(playbackOrigin, origin)
+        if (activePlaybackMatch) {
             playbackOrigin = origin
+            lastSyncedWebPosMs = -1L
+            if (current.prepared && current.videoId == targetId && current.positionMs > 0L && !current.isPlaying) {
+                maybeSyncWebProgress(current, force = true)
+            }
             return
         }
         val sameTabAsOrigin = origin.isHost || playbackOrigin == null || origin.tabId == playbackOrigin?.tabId
@@ -929,7 +955,7 @@ class PlayerViewModel(
     /** Menu picks and notification buttons land here. */
     fun skipToNext() {
         if (queueActive()) {
-            queue.next(playbackQueueId())?.url?.let { startPlayback(it, keepMini = true) }
+            queue.next(playbackQueueId())?.url?.let { startQueuePlayback(it) }
             return
         }
         if (pageHasPlaylist) navigatePlaylist(1)
@@ -948,7 +974,7 @@ class PlayerViewModel(
         if (queueActive()) {
             val prev = if (currentInQueue()) queue.previous(playbackQueueId()) else null
             if (prev != null) {
-                startPlayback(prev.url, keepMini = true)
+                startQueuePlayback(prev.url)
                 return
             }
             if (canGoBack) watchPageGoBack()
@@ -984,7 +1010,26 @@ class PlayerViewModel(
 
     override fun onPrevious() = skipToPrevious()
 
-    override fun onQueueItem(url: String) = startPlayback(url, keepMini = true)
+    override fun onQueueItem(url: String) = startQueuePlayback(url)
+
+    private fun startQueuePlayback(url: String) {
+        startPlayback(url, keepMini = true)
+        onNavigateWatch?.invoke(toMobileWatchUrl(url))
+    }
+
+    private fun toMobileWatchUrl(url: String): String {
+        val uri = runCatching { URI(url) }.getOrNull() ?: return url
+        val host = uri.host?.lowercase(Locale.ROOT) ?: return url
+        if (host == "www.youtube.com" || host == "youtube.com") {
+            return runCatching {
+                URI(uri.scheme, uri.userInfo, "m.youtube.com", uri.port, uri.path, uri.query, uri.fragment).toString()
+            }.getOrDefault(url)
+        }
+        if (host == "youtu.be") {
+            return VideoId.parse(url)?.let { "https://m.youtube.com/watch?v=$it" } ?: url
+        }
+        return url
+    }
 
     override fun onToggleControls() =
         _uiState.update { it.copy(controlsVisible = !it.controlsVisible) }
@@ -1229,7 +1274,7 @@ class PlayerViewModel(
         }
         if (target != null) {
             // Auto-advance keeps the current surface (stays mini while suspended).
-            startPlayback(target.url, keepMini = true)
+            startQueuePlayback(target.url)
             return
         }
         if (!queueContext && pageHasPlaylist &&
@@ -1250,7 +1295,6 @@ class PlayerViewModel(
                 engine.snapshot.value.videoId != id || !engine.snapshot.value.ended) return@evaluate
             if (_uiState.value.loopMode != LoopMode.QUEUE_NEXT || queueActive() || pageHasPlaylist) return@evaluate
             val candidate = WatchAutoplayCandidate.parse(raw, id) ?: return@evaluate
-            val gson = Gson()
             page.evaluate("window.__watchAutoplayAdvance?.(${gson.toJson(id)},${gson.toJson(candidate.url)},$request) === true;") { }
         }
     }

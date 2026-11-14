@@ -501,9 +501,11 @@ fun BrowserScreen(
     DisposableEffect(playerViewModel, viewModel) {
         playerViewModel.onRestoreWatch = { viewModel.restoreWatchTab(it) }
         playerViewModel.onWatchClosed = { viewModel.closeWatchTab() }
+        playerViewModel.onNavigateWatch = { viewModel.navigateWatchTab(it) }
         onDispose {
             playerViewModel.onRestoreWatch = null
             playerViewModel.onWatchClosed = null
+            playerViewModel.onNavigateWatch = null
         }
     }
     // Watch-page operations for queue/playlist navigation. The watch host is
