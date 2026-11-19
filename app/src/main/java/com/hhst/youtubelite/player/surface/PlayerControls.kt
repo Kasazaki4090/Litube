@@ -329,6 +329,8 @@ fun BottomBar(
     chapters: List<Chapter> = emptyList(),
     hasSegments: Boolean = false,
     onOpenChapters: () -> Unit = {},
+    onOpenSpeed: (() -> Unit)? = null,
+    onOpenQuality: (() -> Unit)? = null,
     callbacks: PlayerSurfaceCallbacks? = null,
     compact: Boolean = false,
     sizing: PlayerUi.ChromeSizing = PlayerUi.CompactChromeSizing,
@@ -387,9 +389,34 @@ fun BottomBar(
                 }
                 Row(
                     modifier = Modifier.heightIn(min = PlayerUi.BOTTOM_ROW_DP.dp),
-                    horizontalArrangement = Arrangement.End,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    if (onOpenSpeed != null && !state.isLive) {
+                        BottomBarPillButton(
+                            label = PlayerUi.speedLabel(state.speed),
+                            contentDescription = stringResource(R.string.info_playback_speed),
+                            active = state.speed != 1f,
+                            textSizeSp = (sizing.textSp - 1).coerceAtLeast(11),
+                            onClick = onOpenSpeed,
+                            modifier = Modifier.testTag("player-bottom-speed"),
+                        )
+                    }
+                    val hasQuality = state.qualities.isNotEmpty() || state.qualityLabel != null ||
+                        state.activeQuality != null || state.videoHeight > 0
+                    if (onOpenQuality != null && hasQuality) {
+                        val qualityText = state.qualityLabel
+                            ?: PlayerUi.playingQuality(state.activeQuality, state.videoHeight)
+                            ?: stringResource(R.string.player_quality_auto)
+                        BottomBarPillButton(
+                            label = qualityText,
+                            contentDescription = stringResource(R.string.player_info_quality),
+                            active = state.qualityLabel != null,
+                            textSizeSp = (sizing.textSp - 1).coerceAtLeast(11),
+                            onClick = onOpenQuality,
+                            modifier = Modifier.testTag("player-bottom-quality"),
+                        )
+                    }
                     PlayerIconButton(
                         icon = if (state.fullscreen) R.drawable.ic_fullscreen_exit else R.drawable.ic_fullscreen,
                         contentDescription = stringResource(R.string.action_fullscreen),
@@ -399,6 +426,44 @@ fun BottomBar(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun BottomBarPillButton(
+    label: String,
+    contentDescription: String,
+    active: Boolean,
+    textSizeSp: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val haptic = com.hhst.youtubelite.ui.design.rememberHapticAction()
+    Box(
+        modifier = modifier
+            .heightIn(min = PlayerUi.BOTTOM_ROW_DP.dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = ripple(bounded = false, radius = 24.dp),
+                role = Role.Button,
+                onClick = { haptic(); onClick() },
+            )
+            .semantics { this.contentDescription = contentDescription }
+            .padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = if (active) Color.White else PlayerUi.Icon,
+            fontSize = textSizeSp.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(if (active) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f))
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+        )
     }
 }
 

@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** Base cue look (material bodyMedium); [SubtitleStyle.textScale] multiplies it. */
-private const val BASE_FONT_SP = 14f
-private const val BASE_LINE_HEIGHT_SP = 20f
+const val BASE_FONT_SP = PlayerUi.BASE_SUBTITLE_FONT_SP
+private const val BASE_LINE_HEIGHT_RATIO = 20f / 14f
 
 private fun SubtitleStyle.Background.alpha(): Float = when (this) {
     SubtitleStyle.Background.NONE -> 0f
@@ -29,20 +29,25 @@ private fun SubtitleStyle.Background.alpha(): Float = when (this) {
  * Placed by the caller via [SubtitleStyle.verticalBias] / [SubtitleStyle.horizontal].
  * The caller width-constrains the column so long lines wrap instead of running
  * off-screen; each cue line hugs its own background.
+ *
+ * [baseFontSp] is scaled to the player dimensions (PiP ~8.5 sp, embedded ~14 sp,
+ * fullscreen ~21 sp) so captions scale proportionally to the video.
  */
 @Composable
 fun SubtitleOverlay(
     cues: List<String>,
     style: SubtitleStyle = SubtitleStyle(),
+    baseFontSp: Float = BASE_FONT_SP,
     modifier: Modifier = Modifier,
 ) {
-    val fontSp = BASE_FONT_SP * style.textScale
+    val fontSp = baseFontSp * style.textScale
+    val scaleRatio = (fontSp / BASE_FONT_SP).coerceIn(0.5f, 2.5f)
     val bgAlpha = style.background.alpha()
     val textColor = Color(style.colorArgb)
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp * style.textScale),
+        verticalArrangement = Arrangement.spacedBy((2.dp * scaleRatio).coerceAtLeast(1.dp)),
     ) {
         cues.forEach { line ->
             Text(
@@ -50,20 +55,23 @@ fun SubtitleOverlay(
                 color = textColor,
                 fontSize = fontSp.sp,
                 // Scale wrapped/newline text too; the inherited theme line height stays fixed.
-                lineHeight = (BASE_LINE_HEIGHT_SP * style.textScale).sp,
+                lineHeight = (fontSp * BASE_LINE_HEIGHT_RATIO).sp,
                 fontWeight = if (style.bold) FontWeight.Bold else FontWeight.Normal,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .then(
                         if (bgAlpha > 0f) {
-                            Modifier.background(Color.Black.copy(alpha = bgAlpha), RoundedCornerShape(4.dp))
+                            Modifier.background(
+                                Color.Black.copy(alpha = bgAlpha),
+                                RoundedCornerShape((4.dp * scaleRatio).coerceAtLeast(2.dp)),
+                            )
                         } else {
                             Modifier
                         },
                     )
                     .padding(
-                        horizontal = 8.dp * style.textScale,
-                        vertical = 2.dp * style.textScale,
+                        horizontal = (8.dp * scaleRatio).coerceAtLeast(4.dp),
+                        vertical = (2.dp * scaleRatio).coerceAtLeast(1.dp),
                     ),
             )
         }

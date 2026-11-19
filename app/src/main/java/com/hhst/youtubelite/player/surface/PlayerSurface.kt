@@ -265,7 +265,12 @@ fun PlayerSurface(
         val chromeSizing = PlayerUi.chromeSizing(maxWidth.value - chromeLeft - chromeRight, maxHeight.value)
         val centerHeightDp = maxHeight.value - with(density) { (topBarHeightPx + bottomBarHeightPx).toDp().value }
         val showChromeAuthor = maxHeight >= 280.dp || density.fontScale < 1.3f
-        val subtitleScale = if (state.mini || miniTransition || pip) (maxWidth.value / 390f).coerceIn(0.35f, 1f) else 1f
+        val miniSubtitleBaseFontSp = PlayerUi.BASE_SUBTITLE_FONT_SP * (maxWidth.value / 390f).coerceIn(0.35f, 1f)
+        val subtitleBaseFontSp = PlayerUi.subtitleBaseFontSp(
+            maxWidth.value - chromeLeft - chromeRight,
+            maxHeight.value,
+        )
+        val subtitleRestingClearDp = PlayerUi.subtitleClearDp(maxHeight.value)
         Box(
             Modifier
                 .fillMaxSize()
@@ -345,9 +350,14 @@ fun PlayerSurface(
         }
 
         if (state.mini && !pip) {
-            SubtitleCuesLayer(subtitleCuesState, showChrome = false,
-                style = state.subtitleStyle.copy(textScale = state.subtitleStyle.textScale * subtitleScale),
-                bottomClearDp = 4f)
+            SubtitleCuesLayer(
+                cuesState = subtitleCuesState,
+                showChrome = false,
+                style = state.subtitleStyle,
+                chromeBottomClearDp = 4f,
+                baseFontSp = miniSubtitleBaseFontSp,
+                restingClearDp = 4f,
+            )
             MiniPlayerChrome(
                 state = state,
                 onPlayPause = callbacks::onPlayPause,
@@ -398,10 +408,11 @@ fun PlayerSurface(
                 )
                 // Subtitles clear measured bounds (controls row + visible skip
                 // cards), not a flat reserve; invisible touch boxes don't count.
-                val subtitleBottomClearDp = maxOf(
-                    if (showChrome) trackClearanceDp.value + 6f else PlayerUi.SUBTITLE_CLEAR_DP.dp.value,
+                val subtitleChromeBottomClearDp = maxOf(
+                    if (showChrome) trackClearanceDp.value + 6f else subtitleRestingClearDp,
                     if (skipCardsVisible) chipBandBottom.value + skipCardDp.value + PlayerUi.TRACK_CHIP_GAP_DP else 0f,
                 )
+                val subtitleForceBottomClear = skipCardsVisible
                 AnimatedVisibility(
                     visible = showChrome,
                     enter = fadeIn(tween(motionDuration(AppMotion.ChromeInMs, LocalMotionScale.current))),
@@ -433,6 +444,8 @@ fun PlayerSurface(
                                 chapters = state.chapters,
                                 hasSegments = state.sponsorSegments.isNotEmpty(),
                                 onOpenChapters = { sheet = PlayerSheet.Chapters },
+                                onOpenSpeed = { dialog = PlayerDialog.Speed },
+                                onOpenQuality = { dialog = PlayerDialog.Quality },
                                 callbacks = callbacks,
                                 compact = compactChrome,
                                 sizing = chromeSizing,
@@ -448,8 +461,11 @@ fun PlayerSurface(
                     SubtitleCuesLayer(
                         cuesState = subtitleCuesState,
                         showChrome = showChrome,
-                        style = state.subtitleStyle.copy(textScale = state.subtitleStyle.textScale * subtitleScale),
-                        bottomClearDp = subtitleBottomClearDp,
+                        style = state.subtitleStyle,
+                        chromeBottomClearDp = subtitleChromeBottomClearDp,
+                        forceBottomClear = subtitleForceBottomClear,
+                        baseFontSp = subtitleBaseFontSp,
+                        restingClearDp = subtitleRestingClearDp,
                     )
 
                     if (!gestureActive) AnimatedVisibility(
@@ -576,8 +592,14 @@ fun PlayerSurface(
         }
 
         if (miniTransition && !pip) {
-            SubtitleCuesLayer(subtitleCuesState, showChrome = false,
-                style = state.subtitleStyle.copy(textScale = state.subtitleStyle.textScale * subtitleScale), bottomClearDp = 4f)
+            SubtitleCuesLayer(
+                cuesState = subtitleCuesState,
+                showChrome = false,
+                style = state.subtitleStyle,
+                chromeBottomClearDp = 4f,
+                baseFontSp = miniSubtitleBaseFontSp,
+                restingClearDp = 4f,
+            )
             MiniPlayerChrome(state = state.copy(mini = true, controlsVisible = true), onPlayPause = {}, onPrevious = {}, onNext = {},
                 onClose = {}, onRestore = {}, onQueue = {}, modifier = Modifier.graphicsLayer { alpha = miniChromeAlpha() })
         }
@@ -625,21 +647,51 @@ private fun SubtitleCuesLayer(
     cuesState: State<List<String>>,
     showChrome: Boolean,
     style: SubtitleStyle,
-    bottomClearDp: Float,
+    chromeBottomClearDp: Float,
+    forceBottomClear: Boolean = false,
+    baseFontSp: Float = PlayerUi.BASE_SUBTITLE_FONT_SP,
+    restingClearDp: Float = PlayerUi.SUBTITLE_CLEAR_DP.toFloat(),
 ) {
     val cues = cuesState.value
     if (cues.isEmpty()) return
+
+    // Clear bottom chrome only when subtitles sit in the bottom area (or a skip card is visible).
+    // Clear top chrome only when subtitles sit in the top area.
+    val needsBottomClear = style.vertical >= 0.6f
+    val needsTopClear = style.vertical <= 0.4f
+
+    val targetBottomClear = when {
+        (showChrome || forceBottomClear) && needsBottomClear -> chromeBottomClearDp.dp
+        else -> restingClearDp.dp
+    }
+    val targetTopClear = when {
+        showChrome && needsTopClear -> PlayerUi.SUBTITLE_CHROME_CLEAR_DP.dp
+        else -> restingClearDp.dp
+    }
+
+    val bottomClearance by animateDpAsState(
+        targetValue = targetBottomClear,
+        animationSpec = tween(durationMillis = 200),
+        label = "subtitleBottomClear",
+    )
+    val topClearance by animateDpAsState(
+        targetValue = targetTopClear,
+        animationSpec = tween(durationMillis = 200),
+        label = "subtitleTopClear",
+    )
+
     Box(
         Modifier
             .fillMaxSize()
             .padding(
-                top = if (showChrome) PlayerUi.SUBTITLE_CHROME_CLEAR_DP.dp else PlayerUi.SUBTITLE_CLEAR_DP.dp,
-                bottom = bottomClearDp.dp,
+                top = topClearance,
+                bottom = bottomClearance,
             ),
     ) {
         SubtitleOverlay(
             cues = cues,
             style = style,
+            baseFontSp = baseFontSp,
             modifier = Modifier
                 .align(
                     BiasAlignment(

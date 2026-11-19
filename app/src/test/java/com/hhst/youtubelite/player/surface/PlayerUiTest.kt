@@ -259,4 +259,27 @@ class PlayerUiTest {
         assertEquals(2, PlayerUi.chapterIndexAt(chapters, 9_999_999L))
         assertEquals(-1, PlayerUi.chapterIndexAt(emptyList(), 100L))
     }
+
+    @Test
+    fun subtitleBaseFontSp_scalesWithDimensions() {
+        assertEquals(8.5f, PlayerUi.subtitleBaseFontSp(160f, 90f), 0.01f)
+        assertEquals(8.5f, PlayerUi.subtitleBaseFontSp(120f, 67.5f), 0.01f)
+        assertEquals(14.08f, PlayerUi.subtitleBaseFontSp(360f, 202.5f), 0.05f)
+        assertEquals(15.08f, PlayerUi.subtitleBaseFontSp(412f, 231.75f), 0.05f)
+        assertEquals(20.82f, PlayerUi.subtitleBaseFontSp(800f, 400f), 0.05f)
+        assertEquals(21.23f, PlayerUi.subtitleBaseFontSp(900f, 412f), 0.05f)
+        assertEquals(26.0f, PlayerUi.subtitleBaseFontSp(1200f, 800f), 0.01f)
+        assertEquals(13.0f, PlayerUi.subtitleBaseFontSp(320f, 400f), 0.01f)
+        assertEquals(14.0f, PlayerUi.subtitleBaseFontSp(0f, 0f), 0.01f)
+        assertEquals(14.0f, PlayerUi.subtitleBaseFontSp(-10f, 200f), 0.01f)
+    }
+
+    @Test
+    fun subtitleClearDp_scalesInPiP() {
+        assertEquals(6.0f, PlayerUi.subtitleClearDp(90f), 0.01f)
+        assertEquals(6.0f, PlayerUi.subtitleClearDp(60f), 0.01f)
+        assertEquals(12.0f, PlayerUi.subtitleClearDp(200f), 0.01f)
+        assertEquals(12.0f, PlayerUi.subtitleClearDp(400f), 0.01f)
+        assertEquals(12.0f, PlayerUi.subtitleClearDp(0f), 0.01f)
+    }
 }
