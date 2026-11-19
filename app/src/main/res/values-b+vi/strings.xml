@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Không có kết nối. Hãy kiểm tra mạng rồi thử lại.</string>
     <string name="signin_error_refused">YouTube đã từ chối yêu cầu đăng nhập. Hãy thử lại.</string>
     <string name="signin_error_failed">Đăng nhập không thành công. Hãy thử lại.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

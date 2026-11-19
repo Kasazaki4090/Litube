@@ -727,4 +727,8 @@
     <string name="signin_error_connection">គ្មានការតភ្ជាប់។ សូមពិនិត្យបណ្តាញ ហើយព្យាយាមម្តងទៀត។</string>
     <string name="signin_error_refused">YouTube បានបដិសេធការចូលគណនី។ សូមព្យាយាមម្តងទៀត។</string>
     <string name="signin_error_failed">មិនអាចចូលគណនីបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

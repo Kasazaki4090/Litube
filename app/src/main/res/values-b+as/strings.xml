@@ -727,4 +727,8 @@
     <string name="signin_error_connection">কোনো সংযোগ নাই। নে\'টৱৰ্ক পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
     <string name="signin_error_refused">ইউটিউবে চাইন ইন কৰিবলৈ নাকচ কৰিলে। আকৌ এবাৰ চেষ্টা কৰক।</string>
     <string name="signin_error_failed">চাইন-ইন বিফল হ\'ল। আকৌ এবাৰ চেষ্টা কৰক।</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

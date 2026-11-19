@@ -729,4 +729,8 @@
     <string name="signin_error_connection">無法連線，請檢查網路後重試。</string>
     <string name="signin_error_refused">YouTube 拒絕了此次登入，請重試。</string>
     <string name="signin_error_failed">登入失敗，請重試。</string>
+    <string name="remember_subtitle_language">記住字幕語言</string>
+    <string name="preferred_subtitle_language">預設字幕語言</string>
+    <string name="ui_code_copied">已自動複製</string>
+    <string name="ui_fill_code">填入代碼</string>
 </resources>

@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Няма връзка. Проверете мрежата и опитайте отново.</string>
     <string name="signin_error_refused">YouTube отказа влизането. Опитайте отново.</string>
     <string name="signin_error_failed">Неуспешно влизане. Опитайте отново.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

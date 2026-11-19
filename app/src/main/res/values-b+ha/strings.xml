@@ -727,4 +727,8 @@
     <string name="signin_error_failed">Shiga ya gaza. Sake gwadawa.</string>
     <string name="ui_couldn_t_load_more_shorts_tap_to_retry">An kasa loda ƙarin bidiyoyin Shorts. Taɓa don sake gwadawa.</string>
     <string name="ui_search_no_shorts">Ba a sami bidiyoyin Shorts da suka dace da \"%1$s\" ba.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

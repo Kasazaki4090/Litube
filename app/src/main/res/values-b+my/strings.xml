@@ -727,4 +727,8 @@
     <string name="signin_error_connection">ချိတ်ဆက်မှု မရှိပါ။ ကွန်ရက်ကို စစ်ဆေးပြီး ပြန်စမ်းပါ။</string>
     <string name="signin_error_refused">YouTube က အကောင့်ဝင်ရန် တောင်းဆိုမှုကို ငြင်းပယ်ခဲ့သည်။ ပြန်စမ်းပါ။</string>
     <string name="signin_error_failed">အကောင့်ဝင်၍ မရပါ။ ပြန်စမ်းပါ။</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

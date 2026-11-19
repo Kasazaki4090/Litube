@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Dim cysylltiad. Gwiriwch y rhwydwaith a rhowch gynnig arall arni.</string>
     <string name="signin_error_refused">Gwrthododd YouTube y mewngofnodi. Ceisiwch eto.</string>
     <string name="signin_error_failed">Methodd mewngofnodi. Ceisiwch eto.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

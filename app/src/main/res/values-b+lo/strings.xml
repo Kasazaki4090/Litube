@@ -727,4 +727,8 @@
     <string name="signin_error_connection">ບໍ່ມີການເຊື່ອມຕໍ່. ກະລຸນາກວດສອບເຄືອຂ່າຍ ແລະ ລອງອີກຄັ້ງ.</string>
     <string name="signin_error_refused">YouTube ປະຕິເສດການລົງຊື່ເຂົ້າໃຊ້. ກະລຸນາລອງອີກຄັ້ງ.</string>
     <string name="signin_error_failed">ລົງຊື່ເຂົ້າໃຊ້ບໍ່ສຳເລັດ. ກະລຸນາລອງອີກຄັ້ງ.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

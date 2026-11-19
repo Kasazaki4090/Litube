@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Нема везе. Проверите мрежу и покушајте поново.</string>
     <string name="signin_error_refused">YouTube је одбио пријављивање. Покушајте поново.</string>
     <string name="signin_error_failed">Пријављивање није успело. Покушајте поново.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

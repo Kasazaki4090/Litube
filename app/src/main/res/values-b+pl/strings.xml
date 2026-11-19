@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Brak połączenia. Sprawdź sieć i spróbuj ponownie.</string>
     <string name="signin_error_refused">YouTube odrzucił logowanie. Spróbuj ponownie.</string>
     <string name="signin_error_failed">Logowanie nie powiodło się. Spróbuj ponownie.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

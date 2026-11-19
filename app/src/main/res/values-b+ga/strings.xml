@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Gan ceangal. Seiceáil an líonra agus bain triail eile as.</string>
     <string name="signin_error_refused">Dhiúltaigh YouTube an síniú isteach. Bain triail eile as.</string>
     <string name="signin_error_failed">Theip ar an síniú isteach. Bain triail eile as.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

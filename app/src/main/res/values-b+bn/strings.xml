@@ -727,4 +727,8 @@
     <string name="signin_error_connection">সংযোগ নেই। নেটওয়ার্ক চেক করুন এবং আবার চেষ্টা করুন।</string>
     <string name="signin_error_refused">ইউটিউব সাইন-ইন করতে অস্বীকার করেছে। আবার চেষ্টা করুন</string>
     <string name="signin_error_failed">সাইন-ইন ব্যর্থ হয়েছে৷ আবার চেষ্টা করুন</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

@@ -727,4 +727,8 @@
     <string name="signin_error_connection">接続されていません。ネットワークを確認してもう一度お試しください。</string>
     <string name="signin_error_refused">YouTube がログインを拒否しました。もう一度お試しください。</string>
     <string name="signin_error_failed">ログインできませんでした。もう一度お試しください。</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

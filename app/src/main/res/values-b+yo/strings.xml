@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Kò sí ìsopọ̀. Ṣàyẹ̀wò nẹ́tíwọ́ọ̀kì kí o sì tún gbìyànjú.</string>
     <string name="signin_error_refused">YouTube kọ wíwọlé. Tún gbìyànjú.</string>
     <string name="signin_error_failed">Wíwọlé kò yọrí sí rere. Tún gbìyànjú.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

@@ -727,4 +727,8 @@
     <string name="signin_error_refused">YouTube ने साइन इन नाकारले. पुन्हा प्रयत्न करा.</string>
     <string name="signin_error_failed">साइन इन करता आले नाही. पुन्हा प्रयत्न करा.</string>
     <string name="ui_more_info">अधिक माहिती</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Fără conexiune. Verifică rețeaua și încearcă din nou.</string>
     <string name="signin_error_refused">YouTube a refuzat conectarea. Încearcă din nou.</string>
     <string name="signin_error_failed">Conectarea a eșuat. Încearcă din nou.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

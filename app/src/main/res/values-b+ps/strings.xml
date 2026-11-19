@@ -727,4 +727,8 @@
     <string name="ui_something_went_wrong_please_try_again">ستونزه رامنځته شوه. بیا هڅه وکړئ.</string>
     <string name="chat_message_character_limit">پیغام تر %1$d تورو پورې محدود دی.</string>
     <string name="playlist_action_entry_limit">دا پلې‌لېست د %1$d توکو له حد څخه اوښتی؛ کړنه به پر لومړیو %2$d توکو ترسره شي.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

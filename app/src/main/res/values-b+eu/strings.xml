@@ -727,4 +727,8 @@
     <string name="signin_error_connection">Ez dago konexiorik. Egiaztatu sarea eta saiatu berriro.</string>
     <string name="signin_error_refused">YouTube-k uko egin dio saioa hastea. Saiatu berriro.</string>
     <string name="signin_error_failed">Ezin izan da saioa hasi. Saiatu berriro.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

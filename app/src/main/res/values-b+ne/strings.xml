@@ -727,4 +727,8 @@
     <string name="signin_error_connection">जडान छैन। नेटवर्क जाँचेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="signin_error_refused">YouTube ले साइन इन अनुरोध अस्वीकार गर्‍यो। फेरि प्रयास गर्नुहोस्।</string>
     <string name="signin_error_failed">साइन इन गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>

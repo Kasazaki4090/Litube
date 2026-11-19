@@ -727,4 +727,8 @@
     <string name="signin_error_connection">연결되어 있지 않습니다. 네트워크를 확인하고 다시 시도하세요.</string>
     <string name="signin_error_refused">YouTube에서 로그인을 거부했습니다. 다시 시도하세요.</string>
     <string name="signin_error_failed">로그인하지 못했습니다. 다시 시도하세요.</string>
+    <string name="remember_subtitle_language">Remember subtitle language</string>
+    <string name="preferred_subtitle_language">Default subtitle language</string>
+    <string name="ui_code_copied">Code copied</string>
+    <string name="ui_fill_code">Fill code</string>
 </resources>
