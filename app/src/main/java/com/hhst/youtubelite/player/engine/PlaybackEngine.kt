@@ -262,7 +262,11 @@ class PlaybackEngine(
 ) : PlaybackApi {
 
     private val appContext = context.applicationContext
-    private val trackSelector = DefaultTrackSelector(context)
+    private val trackSelector = DefaultTrackSelector(context).apply {
+        parameters = buildUponParameters()
+            .setSelectUndeterminedTextLanguage(true)
+            .build()
+    }
 
     private val player: ExoPlayer = ExoPlayer.Builder(context)
         .setRenderersFactory(PlaybackRenderersFactory(context).setEnableDecoderFallback(true))
@@ -492,11 +496,11 @@ class PlaybackEngine(
         resolver.configureStartupTrackSelection { trackSelector.parameters }
         resolver.configureSubtitleLoadError { context, error ->
             if (context != null && context == diagnosticContext && attachedContext == context &&
-                attachedGeneration == playbackGeneration.get() && _snapshot.value.subtitleKey != null) {
+                attachedGeneration == playbackGeneration.get() && _snapshot.value.subtitleEnabled) {
                 // Source-bound identity also works when the caption's analytics timeline is empty.
                 // A/V is still healthy, so disabling captions must not rebuild or interrupt it.
                 playerLog("subtitle_disabled", mapOf("reason" to "caption_load_failed"), error)
-                applySubtitle(null)
+                applySubtitle(null, preserveRememberedKey = false)
                 _snapshot.value = _snapshot.value.copy(subtitleCues = emptyList())
             }
         }
@@ -1497,10 +1501,19 @@ class PlaybackEngine(
      * remembered key so turning captions back on restores the same track.
      */
     override fun setSubtitle(trackKey: String?): Boolean {
-        val previousKey = _snapshot.value.subtitleKey
         val subtitles = currentStream?.subtitles.orEmpty()
-        val targetKey = if (trackKey != null) {
-            SubtitleSelection.migrate(trackKey, subtitles)
+        val requestedKey = if (trackKey == "auto") {
+            val preferred = prefs.preferredSubtitleLanguage()
+            if (preferred.isNotBlank() && preferred != "auto" && resolver.hasSubtitleTrack(subtitles, preferred)) {
+                preferred
+            } else {
+                trackKey
+            }
+        } else {
+            trackKey
+        }
+        val targetKey = if (requestedKey != null) {
+            SubtitleSelection.migrate(requestedKey, subtitles)
         } else {
             null
         }
@@ -1510,25 +1523,26 @@ class PlaybackEngine(
         val remember = prefs.isEnabled(PreferenceKeys.REMEMBER_SUBTITLE_LANGUAGE)
         if (targetKey == null) {
             if (remember) cache.put(KEY_SUBTITLE_OFF, "1", PREF_TTL_MS)
-            _snapshot.value = _snapshot.value.copy(subtitleKey = null)
-        } else {
-            if (remember) {
-                cache.invalidate(KEY_SUBTITLE_OFF)
-                cache.put(KEY_SUBTITLE, targetKey, PREF_TTL_MS)
-            }
-            _snapshot.value = _snapshot.value.copy(subtitleKey = targetKey)
+            applySubtitle(null, preserveRememberedKey = true)
+            return true
         }
+        if (remember) {
+            cache.invalidate(KEY_SUBTITLE_OFF)
+            cache.put(KEY_SUBTITLE, targetKey, PREF_TTL_MS)
+        }
+        _snapshot.value = _snapshot.value.copy(subtitleKey = targetKey)
         val stream = currentStream
         val metadata = currentMetadata
-        if (stream != null && metadata != null && (targetKey != null || previousKey != null)) {
+        if (stream != null && metadata != null && targetKey != attachedSubtitleKey) {
             rebuildAtCurrentPosition(stream, metadata, subtitleKey = targetKey)
         }
         applySubtitle(targetKey)
         return true
     }
 
-    private fun applySubtitle(trackKey: String?) {
-        attachedSubtitleKey = trackKey
+    private fun applySubtitle(trackKey: String?, preserveRememberedKey: Boolean = false) {
+        if (trackKey != null) attachedSubtitleKey = trackKey
+        else if (!preserveRememberedKey) attachedSubtitleKey = null
         val builder = trackSelector.parameters.buildUpon()
             .clearOverridesOfType(C.TRACK_TYPE_TEXT)
         if (trackKey == null) {
@@ -1547,7 +1561,7 @@ class PlaybackEngine(
         trackSelector.parameters = builder.build()
         _snapshot.value = _snapshot.value.copy(
             subtitleEnabled = trackKey != null,
-            subtitleKey = trackKey,
+            subtitleKey = if (preserveRememberedKey && trackKey == null) _snapshot.value.subtitleKey else trackKey,
             subtitleCues = if (trackKey == null) emptyList() else _snapshot.value.subtitleCues,
         )
     }
@@ -1566,6 +1580,7 @@ class PlaybackEngine(
     }
 
     private fun updateSubtitleFromTracks() {
+        if (!_snapshot.value.subtitleEnabled) return
         val key = attachedSubtitleKey ?: _snapshot.value.subtitleKey ?: return
         val textGroup = findTextTrackGroup(key) ?: return
         if (!textGroup.isSelected) {
@@ -1933,7 +1948,7 @@ class PlaybackEngine(
         // (old video still attached) must not drive recovery — same
         // metadata/snapshot identity guard as refreshCastUrl.
         if (metadata != null && metadata.id != videoId) return
-        if (_snapshot.value.subtitleKey != null && (isTextRendererError(error) || isSubtitleSourceError(error))) {
+        if (_snapshot.value.subtitleEnabled && (isTextRendererError(error) || isSubtitleSourceError(error))) {
             recoverFromTextError(error)
             return
         }
@@ -2106,14 +2121,15 @@ class PlaybackEngine(
         val urls = SubtitleSelection.select(currentStream?.subtitles.orEmpty(), _snapshot.value.subtitleKey)
             .map { Uri.parse(it.url) }.toSet()
         return generateSequence<Throwable>(error) { it.cause }.take(8)
-            .filterIsInstance<HttpDataSource.HttpDataSourceException>().any { it.dataSpec.uri in urls }
+            .filterIsInstance<HttpDataSource.HttpDataSourceException>()
+            .any { it.dataSpec.uri in urls || it.dataSpec.uri.path?.contains("/api/timedtext") == true }
     }
 
     private fun recoverFromTextError(error: PlaybackException) {
         val stream = currentStream ?: return
         val metadata = currentMetadata ?: return
         playerLog("subtitle_disabled", mapOf("error_code" to error.errorCode), error)
-        applySubtitle(null)
+        applySubtitle(null, preserveRememberedKey = false)
         // Disabling the renderer leaves a failed merged source attached. Remove that source too.
         rebuildAtCurrentPosition(stream, metadata, subtitleKey = null)
     }
@@ -2126,7 +2142,7 @@ class PlaybackEngine(
         audioTrackKey: String? = _snapshot.value.audioTrackKey,
         forceMuxed: Boolean = muxedFallbackActive,
         startMs: Long = player.currentPosition,
-        subtitleKey: String? = _snapshot.value.subtitleKey,
+        subtitleKey: String? = if (_snapshot.value.subtitleEnabled) _snapshot.value.subtitleKey else null,
         reloadCast: Boolean = false,
     ) {
         val speed = activePlayer().playbackParameters.speed
@@ -2182,7 +2198,7 @@ class PlaybackEngine(
                         ?: audioTrackKey,
                     audioTracks = audioChoices,
                     subtitleEnabled = subtitleKey != null,
-                    subtitleKey = subtitleKey,
+                    subtitleKey = subtitleKey ?: _snapshot.value.subtitleKey,
                     subtitleCues = if (subtitleKey == null) emptyList() else _snapshot.value.subtitleCues,
                     prepared = true,
                     isBuffering = false,
@@ -2220,7 +2236,7 @@ class PlaybackEngine(
         if (!prefs.isEnabled(PreferenceKeys.USE_ORIGINAL_TITLE)) return
         if (localizedTitle.isBlank()) return
         scope.launch {
-            val original = withContext(Dispatchers.IO) { fetcher.fetchOriginalTitle(videoId) }
+            val original = fetcher.originalTitle(videoId)
             if (original != null &&
                 videoId == _snapshot.value.videoId &&
                 original != _snapshot.value.title

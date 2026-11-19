@@ -221,7 +221,8 @@ val appModule = module {
         )
     }
 
-    single { PlayerDataSource.create(androidContext(), get<OkHttpClient>(), get()) }
+    single { com.hhst.youtubelite.player.datasource.SubtitleRequestEnricher(get(), get(), get(), get()) }
+    single { PlayerDataSource.create(androidContext(), get<OkHttpClient>(), get(), get()) }
     single {
         val meter = DefaultBandwidthMeter.getSingletonInstance(androidContext())
         MediaSourceResolver(get<PlayerDataSource>(), startupBandwidth = { meter.bitrateEstimate },

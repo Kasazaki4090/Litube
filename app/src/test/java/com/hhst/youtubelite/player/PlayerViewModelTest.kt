@@ -149,22 +149,25 @@ class PlayerViewModelTest {
         assertFalse(viewModel.uiState.value.failureDialogVisible)
     }
 
-    @Test fun nativeAutoplayUsesTheServiceOncePerPlayback() {
+    @Test fun plainWatchDoesNotAutoAdvanceOnEnd() {
         var calls = 0
         bindViewModel { calls++; "bbbbbbbbbbb" }
         viewModel.openVideo(watchId)
         engine.settle(watchId)
+        val prefetched = calls
         engine.finish()
-        assertEquals(1, calls)
+        assertEquals(prefetched, calls)
+        assertEquals(listOf(watchUrl), engine.playCalls)
+        viewModel.skipToNext()
         assertEquals(VideoId.watchUrl("bbbbbbbbbbb"), engine.playCalls.last())
     }
 
-    @Test fun pausedOrReplacedPlaybackRejectsDelayedNativeAutoplay() {
+    @Test fun pausedOrReplacedPlaybackRejectsDelayedManualNext() {
         val answer = kotlinx.coroutines.CompletableDeferred<String?>()
         bindViewModel { answer.await() }
         viewModel.openVideo(watchId)
         engine.settle(watchId)
-        engine.finish()
+        viewModel.skipToNext()
         PlaybackCommandRouter.handler!!.onPause()
         answer.complete("bbbbbbbbbbb")
         assertEquals(listOf(watchUrl), engine.playCalls)
@@ -185,22 +188,31 @@ class PlayerViewModelTest {
         assertEquals(VideoId.watchUrl("bbbbbbbbbbb"), engine.playCalls.last())
     }
 
-    @Test fun autoplayPreferenceStopsServiceRequestsWithoutBreakingManualQueue() {
-        var calls = 0
-        bindViewModel { calls++; "bbbbbbbbbbb" }
-        preferences.setEnabled(PreferenceKeys.ENABLE_AUTOPLAY, false)
-        viewModel.openVideo(watchId)
+    @Test fun playlistAndQueueAutoAdvanceWithinListAndStopAtTail() {
+        var relatedCalls = 0
+        bindViewModel { relatedCalls++; "rrrrrrrrrrr" }
+        val items = listOf(watchId, "bbbbbbbbbbb").map { QueueItem(it, title = it) }
+        viewModel.startPlaylist(items)
         engine.settle(watchId)
-        // One prefetch resolves the Next target when opening; ending must not re-request.
-        val prefetched = calls
         engine.finish()
-        assertEquals(prefetched, calls)
-        assertEquals(listOf(watchUrl), engine.playCalls)
-        viewModel.onQueueAdd(QueueItem("bbbbbbbbbbb", title = "Next"))
-        viewModel.openVideo(watchId)
-        engine.settle(watchId)
-        viewModel.skipToNext()
         assertEquals(VideoId.watchUrl("bbbbbbbbbbb"), engine.playCalls.last())
+        engine.settle("bbbbbbbbbbb")
+        engine.finish()
+        assertEquals(listOf(watchUrl, VideoId.watchUrl("bbbbbbbbbbb")), engine.playCalls)
+
+        viewModel.onQueueAdd(QueueItem("ccccccccccc", title = "First"))
+        viewModel.onQueueAdd(QueueItem("ddddddddddd", title = "Second"))
+        viewModel.openVideo("ccccccccccc")
+        engine.settle("ccccccccccc")
+        engine.finish()
+        assertEquals(VideoId.watchUrl("ddddddddddd"), engine.playCalls.last())
+        engine.settle("ddddddddddd")
+        engine.finish()
+        assertEquals(
+            listOf(watchUrl, VideoId.watchUrl("bbbbbbbbbbb"), VideoId.watchUrl("ccccccccccc"), VideoId.watchUrl("ddddddddddd")),
+            engine.playCalls,
+        )
+        assertEquals(0, relatedCalls)
     }
 
     @Test
@@ -701,10 +713,9 @@ class PlayerViewModelTest {
         assertEquals(MediaKind.SHORTS, viewModel.currentMediaKind)
     }
 
-    @Test fun manualNextUsesRelatedVideosEvenWhenAutoplayIsOff() {
+    @Test fun manualNextUsesRelatedVideos() {
         var calls = 0
         bindViewModel { calls++; "bbbbbbbbbbb" }
-        preferences.setEnabled(PreferenceKeys.ENABLE_AUTOPLAY, false)
         viewModel.openVideo(watchId)
         engine.settle(watchId)
         assertTrue(viewModel.uiState.value.hasNext)
@@ -733,6 +744,8 @@ class PlayerViewModelTest {
         engine.settle(watchId)
         assertEquals(listOf(watchUrl), engine.playCalls)
         engine.finish()
+        assertEquals(listOf(watchUrl), engine.playCalls)
+        viewModel.skipToNext()
         assertEquals(listOf(watchUrl, VideoId.watchUrl("ccccccccccc")), engine.playCalls)
     }
 
@@ -926,12 +939,12 @@ class PlayerViewModelTest {
         assertNull(engine.snapshot.value.videoId)
     }
 
-    @Test fun explicitStopRejectsADelayedAutoplayResult() {
+    @Test fun explicitStopRejectsADelayedManualNextResult() {
         val next = CompletableDeferred<String?>()
         bindViewModel { next.await() }
         viewModel.openVideo(watchId)
         engine.settle(watchId)
-        engine.finish()
+        viewModel.skipToNext()
         viewModel.stopPlayback()
         next.complete("bbbbbbbbbbb")
         assertEquals(listOf(watchUrl), engine.playCalls)
@@ -1046,6 +1059,24 @@ class PlayerViewModelTest {
         assertTrue(engine.outputVisible)
     }
 
+    @Test fun subtitleToggleOffPreservesRememberedKeyAndReenablesIt() {
+        bindViewModel()
+        viewModel.openVideo(watchId)
+        engine.settle(watchId)
+        viewModel.onSubtitle("zh-Hans|manual")
+        assertTrue(viewModel.uiState.value.subtitleEnabled)
+        assertEquals("zh-Hans|manual", viewModel.uiState.value.subtitleKey)
+
+        viewModel.onSubtitle(null)
+        assertFalse(viewModel.uiState.value.subtitleEnabled)
+        assertEquals("zh-Hans|manual", viewModel.uiState.value.subtitleKey)
+
+        viewModel.onSubtitle("zh-Hans|manual")
+        assertTrue(viewModel.uiState.value.subtitleEnabled)
+        assertEquals("zh-Hans|manual", viewModel.uiState.value.subtitleKey)
+        assertEquals(listOf("zh-Hans|manual", null, "zh-Hans|manual"), engine.subtitleCalls)
+    }
+
     /** Records playback commands; only [settle] marks the snapshot prepared so recast waiters resume when the test decides. */
     private class FakeEngine : PlaybackApi {
         private val _snapshot = MutableStateFlow(PlaybackSnapshot())
@@ -1060,6 +1091,7 @@ class PlayerViewModelTest {
         var castSourceLoader: (suspend () -> CastSource?)? = null
         var muxedSourceLoader: (suspend () -> CastSource?)? = null
         var attachCastCalls = 0
+        val subtitleCalls = mutableListOf<String?>()
         var outputVisible = true
             private set
         override fun setVideoVisible(visible: Boolean) { outputVisible = visible }
@@ -1125,7 +1157,14 @@ class PlayerViewModelTest {
         override fun setSpeedHold(active: Boolean) = Unit
         override fun setLoopMode(mode: LoopMode) { _snapshot.value = _snapshot.value.copy(loopMode = mode) }
         override fun setQuality(label: String?) = Unit
-        override fun setSubtitle(trackKey: String?): Boolean = true
+        override fun setSubtitle(trackKey: String?): Boolean {
+            subtitleCalls += trackKey
+            _snapshot.value = _snapshot.value.copy(
+                subtitleEnabled = trackKey != null,
+                subtitleKey = trackKey ?: _snapshot.value.subtitleKey,
+            )
+            return true
+        }
         override fun setAudioTrack(trackKey: String?) = Unit
         override fun currentCastSource(): CastSource? = null
         override suspend fun prepareCastSource(): CastSource? = castSourceLoader?.invoke()

@@ -20,6 +20,7 @@ import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
 import androidx.media3.datasource.cache.SimpleCache
 import com.hhst.youtubelite.core.Constants
 import java.io.File
+import java.util.Collections
 import okhttp3.OkHttpClient
 import androidx.media3.common.C
 import androidx.media3.exoplayer.hls.HlsDataSourceFactory
@@ -41,6 +42,7 @@ class PlayerDataSource private constructor(
     /** Planned HTTP factory for live manifests/chunks; never cached. */
     val live: DataSource.Factory,
     private val manifestFactory: ((MediaRequestPlan?) -> DataSource.Factory)? = null,
+    private val subtitleFactory: ((MediaRequestPlan?) -> DataSource.Factory)? = null,
     private val formatFactory: ((List<Format>, Boolean, Boolean, (() -> Unit)?) -> DataSource.Factory)? = null,
     private val hlsFactory: ((MediaRequestPlan) -> HlsDataSourceFactory)? = null,
     private val hlsMediaFactory: ((MediaRequestPlan) -> CacheDataSource)? = null,
@@ -49,6 +51,7 @@ class PlayerDataSource private constructor(
         fun scoped(factory: DataSource.Factory) = DataSource.Factory { DiagnosticDataSource(factory.createDataSource(), context) }
         return PlayerDataSource(scoped(ytDash), scoped(ytProgressive), scoped(ytLiveProgressive), scoped(live),
             manifestFactory = { scoped(manifest(it)) },
+            subtitleFactory = { scoped(subtitle(it)) },
             formatFactory = { formats, dash, cached, slow -> scoped(this.formats(formats, dash, cached, slow)) },
             hlsFactory = { plan -> val original = vodHls(plan); HlsDataSourceFactory { type ->
                 DiagnosticDataSource(original.createDataSource(type), context, type)
@@ -57,6 +60,8 @@ class PlayerDataSource private constructor(
     }
     fun manifest(plan: MediaRequestPlan?): DataSource.Factory =
         if (plan != null) manifestFactory?.invoke(plan) ?: live else live
+    fun subtitle(plan: MediaRequestPlan?): DataSource.Factory =
+        subtitleFactory?.invoke(plan) ?: manifest(plan)
     fun formats(formats: List<Format>, dash: Boolean = true, cached: Boolean = true,
                 onSlowInitialRead: (() -> Unit)? = null): DataSource.Factory =
         formatFactory?.invoke(formats, dash, cached, onSlowInitialRead) ?: if (dash) ytDash else if (cached) ytProgressive else ytLiveProgressive
@@ -64,6 +69,7 @@ class PlayerDataSource private constructor(
     fun withSlowInitialRead(listener: () -> Unit): PlayerDataSource = PlayerDataSource(
         ytDash, ytProgressive, ytLiveProgressive, live,
         manifestFactory = { manifest(it) },
+        subtitleFactory = { subtitle(it) },
         formatFactory = { formats, dash, cached, slow -> this.formats(formats, dash, cached, slow ?: listener) },
         hlsFactory = { vodHls(it) }, hlsMediaFactory = { requireNotNull(vodHlsMedia(it)) },
     )
@@ -107,7 +113,12 @@ class PlayerDataSource private constructor(
             getCache(context)
         }
 
-        fun create(context: Context, http: OkHttpClient, plans: YoutubeMediaRequests? = null): PlayerDataSource {
+        fun create(
+            context: Context,
+            http: OkHttpClient,
+            plans: YoutubeMediaRequests? = null,
+            subtitleEnricher: SubtitleRequestEnricher? = null,
+        ): PlayerDataSource {
             val ytDashUpstream = youtubeFactory(http, range = true, rn = true).setMediaRequests(plans)
             val ytProgressiveUpstream = youtubeFactory(http, range = false, rn = true).setMediaRequests(plans)
             val liveUpstream = youtubeFactory(http, range = false, rn = false).setMediaRequests(plans)
@@ -117,12 +128,36 @@ class PlayerDataSource private constructor(
             val ytDash = maybeCache(context, ytDashUpstream)
             val ytProgressive = maybeCache(context, ytProgressiveUpstream)
             val manifests = VodManifestCache()
+            val subtitlePlans = subtitleEnricher?.let {
+                Collections.synchronizedMap(
+                    object : LinkedHashMap<String, MediaRequestPlan>(32, 0.75f, true) {
+                        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, MediaRequestPlan>?) = size > 32
+                    },
+                )
+            }
+            val subtitleUpstream = subtitleEnricher?.let {
+                youtubeFactory(http, range = false, rn = false)
+                    .setMediaRequests(plans)
+                    .setPlanResolver { url -> subtitlePlans?.get(url) }
+            }
             return PlayerDataSource(
                 ytDash = ytDash,
                 ytProgressive = ytProgressive,
                 ytLiveProgressive = youtubeFactory(http, range = false, rn = true).setMediaRequests(plans),
                 live = liveUpstream,
                 manifestFactory = { plan -> youtubeFactory(http, range = false, rn = false).setMediaRequests(plans, plan) },
+                subtitleFactory = subtitleEnricher?.let { enricher ->
+                    { fallbackPlan ->
+                        DataSource.Factory {
+                            SubtitleEnrichingDataSource(
+                                inner = subtitleUpstream!!.createDataSource(),
+                                fallbackPlan = fallbackPlan,
+                                enricher = enricher,
+                                registerPlan = { url, plan -> if (plan != null) subtitlePlans?.put(url, plan) },
+                            )
+                        }
+                    }
+                },
                 formatFactory = { formats, dash, cached, slow ->
                     val byUrl = formats.associateBy { it.url }
                     val upstream = youtubeFactory(http, range = dash, rn = false).setMediaRequests(plans)

@@ -66,8 +66,6 @@ fun AdvancedScreen(
                     PreferenceKeys.REMEMBER_QUALITY, preferences, onToggle)
                 SettingsToggle(stringResource(R.string.remember_playback_speed), "",
                     PreferenceKeys.REMEMBER_PLAYBACK_SPEED, preferences, onToggle)
-                SettingsToggle(stringResource(R.string.autoplay), "",
-                    PreferenceKeys.ENABLE_AUTOPLAY, preferences, onToggle)
                 SettingsToggle(stringResource(R.string.remember_resize_mode), "",
                     PreferenceKeys.REMEMBER_RESIZE_MODE, preferences, onToggle)
                 SettingsToggle(stringResource(R.string.remember_subtitle_language), "",

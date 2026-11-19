@@ -127,6 +127,25 @@ class ExtensionManagerTest {
     }
 
     @Test
+    fun migratesExistingOriginalTitleFalseOnce() {
+        val existing = MemoryPrefStore()
+        existing.putBool("preferences:${PreferenceKeys.USE_ORIGINAL_TITLE}", false)
+        val migrated = ExtensionManager(existing)
+        assertTrue(migrated.isEnabled(PreferenceKeys.USE_ORIGINAL_TITLE))
+    }
+
+    @Test
+    fun preservesUserOptOutAfterOriginalTitleMigration() {
+        val existing = MemoryPrefStore()
+        existing.putBool("preferences:${PreferenceKeys.USE_ORIGINAL_TITLE}", false)
+        val migrated = ExtensionManager(existing)
+        assertTrue(migrated.isEnabled(PreferenceKeys.USE_ORIGINAL_TITLE))
+        migrated.setEnabled(PreferenceKeys.USE_ORIGINAL_TITLE, false)
+        val restarted = ExtensionManager(existing)
+        assertFalse(restarted.isEnabled(PreferenceKeys.USE_ORIGINAL_TITLE))
+    }
+
+    @Test
     fun unknownKey_defaultsToFalse() {
         assertFalse(manager.isEnabled("not_a_real_key"))
     }

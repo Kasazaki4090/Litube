@@ -1,9 +1,11 @@
 package com.hhst.youtubelite.account
 
 import com.hhst.youtubelite.account.data.MediaSignInService
+import com.hhst.youtubelite.data.media.MediaException
 import com.hhst.youtubelite.data.media.MediaSession
 import com.hhst.youtubelite.data.media.MemoryAuthStore
 import com.liskovsoft.youtubeapi.videoinfo.V2.AccessToken
+import com.liskovsoft.youtubeapi.videoinfo.V2.RequestFailure
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
@@ -18,6 +20,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
+import java.io.IOException
+import java.util.concurrent.atomic.AtomicInteger
 
 class SignInServiceTest {
     private lateinit var store: MemoryAuthStore
@@ -79,6 +83,53 @@ class SignInServiceTest {
             fail("A replaced session accepted a late profile")
         } catch (_: CancellationException) {
             assertFalse(MediaSession.signedIn())
+        }
+    }
+
+    @Test fun pollRetriesTransientTransportFailuresBeforeCodeExpires() = runBlocking {
+        val pollAttempts = AtomicInteger(0)
+        val http = OkHttpClient.Builder().addInterceptor { chain ->
+            val request = chain.request()
+            if (request.url.encodedPath.endsWith("device/code")) {
+                return@addInterceptor Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                    .code(200).message("OK")
+                    .body("""{"device_code":"device","user_code":"ABCD","verification_url":"https://www.google.com/device","expires_in":300,"interval":1}"""
+                        .toResponseBody("application/json".toMediaType())).build()
+            }
+            if (pollAttempts.incrementAndGet() <= 2) throw IOException("simulated background network drop")
+            Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                .code(200).message("OK")
+                .body("""{"access_token":"tok","refresh_token":"ref","expires_in":3600,"token_type":"Bearer"}"""
+                    .toResponseBody("application/json".toMediaType())).build()
+        }.build()
+        val service = MediaSignInService(http, store, nowMs = { 1_000L }, retryDelayMs = { 0L })
+        val code = service.loadCode()
+        val token = service.poll(code)
+        assertEquals(3, pollAttempts.get())
+        assertEquals("tok", token.accessToken)
+    }
+
+    @Test fun pollStopsRetryingTransportFailuresAfterCodeExpires() = runBlocking {
+        val pollAttempts = AtomicInteger(0)
+        val http = OkHttpClient.Builder().addInterceptor { chain ->
+            val request = chain.request()
+            if (request.url.encodedPath.endsWith("device/code")) {
+                return@addInterceptor Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                    .code(200).message("OK")
+                    .body("""{"device_code":"device","user_code":"ABCD","verification_url":"https://www.google.com/device","expires_in":300,"interval":1}"""
+                        .toResponseBody("application/json".toMediaType())).build()
+            }
+            pollAttempts.incrementAndGet()
+            throw IOException("still offline")
+        }.build()
+        val service = MediaSignInService(http, store, nowMs = { Long.MAX_VALUE }, retryDelayMs = { 0L })
+        val code = service.loadCode()
+        try {
+            service.poll(code)
+            fail("Expected transport error once code expired")
+        } catch (error: MediaException) {
+            assertEquals(RequestFailure.TRANSPORT, error.failure.kind)
+            assertEquals(1, pollAttempts.get())
         }
     }
 }

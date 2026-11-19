@@ -16,7 +16,6 @@ object PreferenceKeys {
     const val PREFERRED_SUBTITLE_LANGUAGE = "preferred_subtitle_language"
     const val USE_ORIGINAL_TITLE = "use_original_title"
 
-    const val ENABLE_AUTOPLAY = "enable_autoplay"
     const val ENABLE_BACKGROUND_PLAY = "enable_background_play"
     const val ENABLE_PIP = "enable_pip"
     const val ENABLE_IN_APP_MINI_PLAYER = "enable_in_app_mini_player"
@@ -93,14 +92,13 @@ object PreferenceKeys {
         REMEMBER_LAST_POSITION to true,
         REMEMBER_QUALITY to true,
         ENABLE_BACKGROUND_PLAY to true,
-        ENABLE_AUTOPLAY to true,
         ENABLE_PIP to true,
         ENABLE_IN_APP_MINI_PLAYER to true,
         DATA_SAVER to false,
         REMEMBER_RESIZE_MODE to false,
         REMEMBER_SUBTITLE_LANGUAGE to true,
         REMEMBER_PLAYBACK_SPEED to false,
-        USE_ORIGINAL_TITLE to false,
+        USE_ORIGINAL_TITLE to true,
         GESTURE_TAP_WINDOWED to true,
         GESTURE_TAP_FULLSCREEN to true,
         GESTURE_DOUBLE_TAP_WINDOWED to true,

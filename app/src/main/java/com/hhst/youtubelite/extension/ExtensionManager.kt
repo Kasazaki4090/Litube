@@ -157,12 +157,19 @@ class ExtensionManager(private val store: PrefStore) {
 
     private fun seedDefaults() {
         migrateGestures()
+        migrateOriginalTitleDefault()
         for ((key, value) in PreferenceKeys.DEFAULTS) {
             val pref = prefKey(key)
             if (!store.contains(pref)) {
                 store.putBool(pref, value)
             }
         }
+    }
+
+    private fun migrateOriginalTitleDefault() {
+        if (store.getBool(KEY_ORIGINAL_TITLE_DEFAULT_V1, false)) return
+        store.putBool(prefKey(PreferenceKeys.USE_ORIGINAL_TITLE), true)
+        store.putBool(KEY_ORIGINAL_TITLE_DEFAULT_V1, true)
     }
 
     private fun migrateGestures() {
@@ -188,5 +195,6 @@ class ExtensionManager(private val store: PrefStore) {
         const val TAG = "ExtensionManager"
         const val PREFIX = "preferences:"
         const val KEY_VERSION = "preferences:version"
+        const val KEY_ORIGINAL_TITLE_DEFAULT_V1 = "preferences:migration_original_title_default_v1"
     }
 }

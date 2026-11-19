@@ -421,14 +421,24 @@ fun PlayerSurface(
                     Box(Modifier.fillMaxSize()) {
                         ControlScrims()
                         Box(Modifier.fillMaxSize().then(sidePad)) {
+                            val noSubtitlesText = stringResource(R.string.no_subtitles)
                             TopBar(
                                 state = state,
                                 positionState = previewPosition,
                                 menu = menu,
                                 onBack = callbacks::onBack,
                                 onMore = { sheet = PlayerSheet.More },
-                                onSubtitle = { menu = PlayerAnchorMenu.Subtitles },
+                                onSubtitle = {
+                                    if (state.subtitleTracks.isEmpty()) {
+                                        callbacks.onHint(noSubtitlesText)
+                                    } else if (state.subtitleEnabled) {
+                                        callbacks.onSubtitle(null)
+                                    } else {
+                                        callbacks.onSubtitle(state.subtitleKey ?: "auto")
+                                    }
+                                },
                                 onSubtitleStyle = { sheet = PlayerSheet.SubtitleStyle },
+                                onSubtitleLongClick = { menu = PlayerAnchorMenu.Subtitles },
                                 onDismissMenu = { menu = null },
                                 callbacks = callbacks,
                                 showAuthor = showChromeAuthor,

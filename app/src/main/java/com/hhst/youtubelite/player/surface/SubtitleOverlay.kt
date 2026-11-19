@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.sp
 
 /** Base cue look (material bodyMedium); [SubtitleStyle.textScale] multiplies it. */
 const val BASE_FONT_SP = PlayerUi.BASE_SUBTITLE_FONT_SP
-private const val BASE_LINE_HEIGHT_RATIO = 20f / 14f
 
 private fun SubtitleStyle.Background.alpha(): Float = when (this) {
     SubtitleStyle.Background.NONE -> 0f
@@ -47,15 +46,13 @@ fun SubtitleOverlay(
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy((2.dp * scaleRatio).coerceAtLeast(1.dp)),
+        verticalArrangement = Arrangement.spacedBy((2.dp * style.textScale * scaleRatio).coerceAtLeast(1.dp)),
     ) {
         cues.forEach { line ->
             Text(
                 text = line,
                 color = textColor,
                 fontSize = fontSp.sp,
-                // Scale wrapped/newline text too; the inherited theme line height stays fixed.
-                lineHeight = (fontSp * BASE_LINE_HEIGHT_RATIO).sp,
                 fontWeight = if (style.bold) FontWeight.Bold else FontWeight.Normal,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
@@ -70,8 +67,8 @@ fun SubtitleOverlay(
                         },
                     )
                     .padding(
-                        horizontal = (8.dp * scaleRatio).coerceAtLeast(4.dp),
-                        vertical = (2.dp * scaleRatio).coerceAtLeast(1.dp),
+                        horizontal = (8.dp * style.textScale * scaleRatio).coerceAtLeast(4.dp),
+                        vertical = (2.dp * style.textScale * scaleRatio).coerceAtLeast(1.dp),
                     ),
             )
         }

@@ -848,7 +848,11 @@ class PlayerViewModel(
     /** No "off" row: tapping the active language turns captions off; other picks enable and switch. */
     override fun onSubtitle(trackKey: String?) {
         haptics?.perform(HapticsController.Event.SELECTION)
-        if (trackKey == null) return
+        if (trackKey == null) {
+            engine.setSubtitle(null)
+            onHint(null)
+            return
+        }
         val current = _uiState.value
         val off = current.subtitleEnabled && current.subtitleKey == trackKey
         val applied = engine.setSubtitle(if (off) null else trackKey)
@@ -961,18 +965,14 @@ class PlayerViewModel(
     }
 
     /**
-     * Manual next resolves the related target even when autoplay is off;
-     * a resolved miss keeps the current playback untouched and refreshes
-     * the button to its now-known disabled state.
+     * Manual next resolves the related target; a resolved miss keeps the
+     * current playback untouched and refreshes the button to its now-known
+     * disabled state.
      */
-    private fun startRelatedNext(id: String, requireEnded: Boolean = false, honorAutoplay: Boolean = false) {
+    private fun startRelatedNext(id: String) {
         val provider = nextVideo ?: return
-        if (honorAutoplay &&
-            (!prefs.isEnabled(PreferenceKeys.ENABLE_AUTOPLAY) || _uiState.value.loopMode != LoopMode.QUEUE_NEXT)
-        ) return
         val resolved = relatedNext
         if (resolved?.first == id) {
-            if (requireEnded && (!engine.snapshot.value.ended || !_uiState.value.visible)) return
             val next = resolved.second
             if (next != null && next != id) startPlayback(VideoId.watchUrl(next), keepMini = true)
             return
@@ -988,10 +988,8 @@ class PlayerViewModel(
             catch (_: Exception) { null }
             if (request != autoplayRequestId.get() || token != playbackRequestSeq) return@launch
             if (queue.currentOwner() != owner) return@launch
-            if (honorAutoplay && (!prefs.isEnabled(PreferenceKeys.ENABLE_AUTOPLAY) ||
-                _uiState.value.loopMode != LoopMode.QUEUE_NEXT || mediaKind != MediaKind.WATCH)) return@launch
+            if (mediaKind != MediaKind.WATCH) return@launch
             if (relatedNext?.first != id) relatedNext = id to next
-            if (requireEnded && (!engine.snapshot.value.ended || !_uiState.value.visible)) return@launch
             if (next != null && next != id) startPlayback(VideoId.watchUrl(next), keepMini = true)
             else refreshNavAvailability()
         }
@@ -1475,8 +1473,8 @@ class PlayerViewModel(
         if (mediaKind == MediaKind.SHORTS) return
         if (!engine.snapshot.value.ended || handledEndSeq == playbackRequestSeq) return
         handledEndSeq = playbackRequestSeq
-        // Queue and playlist playback take priority over page autoplay; both
-        // navigate strictly inside their own context (no stale-queue hijack).
+        // Queue and playlist playback navigate strictly inside their own context
+        // (no stale-queue hijack, and no auto-advance without an active list).
         val queueContext = queueActive() && currentInQueue()
         val current = playbackQueueId()
         val target = when (_uiState.value.loopMode) {
@@ -1493,10 +1491,6 @@ class PlayerViewModel(
         }
         if (!queueContext && playlistItems.any { it.videoId == current } && _uiState.value.loopMode == LoopMode.QUEUE_NEXT) {
             playlistNeighbor(1)?.let { startPlayback(it.url, keepMini = true) }
-            return
-        }
-        if (!queueContext && !playlistActive && mediaKind == MediaKind.WATCH && _uiState.value.loopMode == LoopMode.QUEUE_NEXT) {
-            current?.let { startRelatedNext(it, requireEnded = true, honorAutoplay = true) }
         }
     }
 

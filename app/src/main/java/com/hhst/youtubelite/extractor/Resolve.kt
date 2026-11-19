@@ -127,10 +127,18 @@ private fun qualityLabel(height: Int, fps: Int): String? =
     if (height <= 0) null else if (fps > 30) "${height}p$fps" else "${height}p"
 
 /** Timedtext defaults to XML; the app model declares WebVTT sidecars. */
-private fun vttUrl(url: String): String {
-    val base = url.substringBefore('#')
-    val fragment = if (url.contains('#')) "#" + url.substringAfter('#') else ""
-    val query = base.substringAfter('?', "").split('&').filter { it.isNotEmpty() && it.substringBefore('=') != "fmt" }
+internal fun vttUrl(url: String): String {
+    val normalized = url.replace("&amp;", "&").let {
+        when {
+            it.startsWith("//") -> "https:$it"
+            it.startsWith("/") -> "https://www.youtube.com$it"
+            else -> it
+        }
+    }
+    val base = normalized.substringBefore('#')
+    val fragment = if (normalized.contains('#')) "#" + normalized.substringAfter('#') else ""
+    val query = base.substringAfter('?', "").split('&')
+        .filter { it.isNotEmpty() && it.substringBefore('=') != "fmt" }
     return base.substringBefore('?') + "?" + (query + "fmt=vtt").joinToString("&") + fragment
 }
 
