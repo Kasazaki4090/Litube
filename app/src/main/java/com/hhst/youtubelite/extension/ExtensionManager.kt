@@ -55,6 +55,10 @@ class ExtensionManager(private val store: PrefStore) {
         val changedKeys = mutableListOf<String>()
         if (hapticStrength() != 30) changedKeys += PreferenceKeys.HAPTIC_STRENGTH
         store.putLong(prefKey(PreferenceKeys.HAPTIC_STRENGTH), 30L)
+        if (preferredSubtitleLanguage() != "auto") {
+            changedKeys += PreferenceKeys.PREFERRED_SUBTITLE_LANGUAGE
+            store.putString(prefKey(PreferenceKeys.PREFERRED_SUBTITLE_LANGUAGE), "auto")
+        }
         for ((key, value) in PreferenceKeys.DEFAULTS) {
             val pref = prefKey(key)
             if (!store.contains(pref) || store.getBool(pref, value) != value) {
@@ -132,6 +136,21 @@ class ExtensionManager(private val store: PrefStore) {
             mapOf("key" to PreferenceKeys.APP_LANGUAGE, "before" to previous, "after" to tag))
         bumpVersion()
         notifyChanged(PreferenceKeys.APP_LANGUAGE)
+    }
+
+    /** Preferred subtitle language code (`auto` follows system/default fallback). */
+    fun preferredSubtitleLanguage(): String =
+        store.getString(prefKey(PreferenceKeys.PREFERRED_SUBTITLE_LANGUAGE), "auto")
+
+    fun setPreferredSubtitleLanguage(tag: String) {
+        val next = tag.ifBlank { "auto" }
+        if (next == preferredSubtitleLanguage()) return
+        val previous = preferredSubtitleLanguage()
+        store.putString(prefKey(PreferenceKeys.PREFERRED_SUBTITLE_LANGUAGE), next)
+        AppLog.event(AppLog.Category.EXTENSION, "preference_changed",
+            mapOf("key" to PreferenceKeys.PREFERRED_SUBTITLE_LANGUAGE, "before" to previous, "after" to next))
+        bumpVersion()
+        notifyChanged(PreferenceKeys.PREFERRED_SUBTITLE_LANGUAGE)
     }
 
     fun version(): Long = store.getLong(KEY_VERSION, 0L)

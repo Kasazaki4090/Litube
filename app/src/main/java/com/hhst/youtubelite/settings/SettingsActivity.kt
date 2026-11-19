@@ -44,6 +44,7 @@ class SettingsActivity : com.hhst.youtubelite.ui.NativeActivity() {
         setAppContent {
             var page by rememberSaveable { mutableStateOf(initial.argument) }
             var preferences by remember { mutableStateOf(extensionManager.allPreferences()) }
+            var preferredSubtitleLanguage by remember { mutableStateOf(extensionManager.preferredSubtitleLanguage()) }
             val context = LocalContext.current
             var notifications by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
             val lifecycleOwner = LocalLifecycleOwner.current
@@ -54,7 +55,10 @@ class SettingsActivity : com.hhst.youtubelite.ui.NativeActivity() {
                     }
                 }
                 // The Advanced host and backup imports write through the same manager; follow it.
-                val preferenceListener: (String) -> Unit = { preferences = extensionManager.allPreferences() }
+                val preferenceListener: (String) -> Unit = {
+                    preferences = extensionManager.allPreferences()
+                    preferredSubtitleLanguage = extensionManager.preferredSubtitleLanguage()
+                }
                 extensionManager.addOnChangedListener(preferenceListener)
                 lifecycleOwner.lifecycle.addObserver(observer)
                 onDispose {
@@ -82,6 +86,10 @@ class SettingsActivity : com.hhst.youtubelite.ui.NativeActivity() {
                 onSelectLanguage = { tag ->
                     val handledBySystem = com.hhst.youtubelite.core.AppLocale.apply(this@SettingsActivity, tag)
                     if (!handledBySystem) recreate()
+                },
+                preferredSubtitleLanguage = preferredSubtitleLanguage,
+                onSelectSubtitleLanguage = { code ->
+                    extensionManager.setPreferredSubtitleLanguage(code)
                 },
                 onOpenNotificationSettings = {
                     val settingsIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

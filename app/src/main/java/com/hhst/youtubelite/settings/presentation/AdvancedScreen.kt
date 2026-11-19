@@ -46,6 +46,8 @@ fun AdvancedScreen(
     haptics: HapticsSettings,
     modifier: Modifier = Modifier,
     onGestureChange: (Map<String, Boolean>) -> Unit = { values -> values.forEach { (key, value) -> onToggle(key, value) } },
+    preferredSubtitleLanguage: String = "auto",
+    onSelectSubtitleLanguage: (String) -> Unit = {},
 ) {
     Column(modifier.fillMaxSize().background(DesignTokens.Background).testTag("advanced-screen")) {
         AdvancedTopBar(stringResource(R.string.settings_advanced), onBack)
@@ -68,6 +70,9 @@ fun AdvancedScreen(
                     PreferenceKeys.ENABLE_AUTOPLAY, preferences, onToggle)
                 SettingsToggle(stringResource(R.string.remember_resize_mode), "",
                     PreferenceKeys.REMEMBER_RESIZE_MODE, preferences, onToggle)
+                SettingsToggle(stringResource(R.string.remember_subtitle_language), "",
+                    PreferenceKeys.REMEMBER_SUBTITLE_LANGUAGE, preferences, onToggle)
+                SubtitleLanguageSettingRow(preferredSubtitleLanguage, onSelectSubtitleLanguage)
                 SettingsToggle(stringResource(R.string.use_original_title), "",
                     PreferenceKeys.USE_ORIGINAL_TITLE, preferences, onToggle)
 

@@ -34,8 +34,12 @@ class AdvancedActivity : com.hhst.youtubelite.ui.NativeActivity() {
         setAppContent {
             var data by remember { mutableStateOf(false) }
             var preferences by remember { mutableStateOf(extensionManager.allPreferences()) }
+            var preferredSubtitleLanguage by remember { mutableStateOf(extensionManager.preferredSubtitleLanguage()) }
             DisposableEffect(extensionManager) {
-                val listener: (String) -> Unit = { preferences = extensionManager.allPreferences() }
+                val listener: (String) -> Unit = {
+                    preferences = extensionManager.allPreferences()
+                    preferredSubtitleLanguage = extensionManager.preferredSubtitleLanguage()
+                }
                 extensionManager.addOnChangedListener(listener)
                 onDispose { extensionManager.removeOnChangedListener(listener) }
             }
@@ -52,6 +56,8 @@ class AdvancedActivity : com.hhst.youtubelite.ui.NativeActivity() {
                     haptics = remember {
                         HapticsSettings(extensionManager.hapticStrength()) { extensionManager.setHapticStrength(it) }
                     },
+                    preferredSubtitleLanguage = preferredSubtitleLanguage,
+                    onSelectSubtitleLanguage = { code -> extensionManager.setPreferredSubtitleLanguage(code) },
                 )
             }
         }

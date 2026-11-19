@@ -546,6 +546,7 @@ class PlaybackEngine(
                 // cast player owns the visible stream then.
                 if (castPlayer == null) {
                     updateQualityFromTracks()
+                    updateSubtitleFromTracks()
                     publishRenditionAudio()
                 }
                 publish()
@@ -648,6 +649,7 @@ class PlaybackEngine(
         rebuildJob?.cancel()
         fallbackPreparation?.cancel(); fallbackPreparation = null
         pendingExplicitStartMs = explicitStart
+        attachedSubtitleKey = null
         resetAudioSupplement()
         playJob = scope.launch {
             loadInternal(
@@ -683,6 +685,7 @@ class PlaybackEngine(
     }
 
     private var audioPreference: String? = null
+    private var attachedSubtitleKey: String? = null
 
     /** Chapters belong to one attached source, independently of source submission. */
     private fun nextPlaybackGeneration(): Long {
@@ -821,12 +824,10 @@ class PlaybackEngine(
             // Restore persisted captions only when the key still maps to a
             // parseable track, or the badge would lie.
             val subKey = SubtitleSelection.migrate(
-                rememberedSubtitleKey(),
+                rememberedSubtitleKey(stream.subtitles),
                 stream.subtitles,
-            )
-            if (subKey != null && resolver.hasSubtitleTrack(stream.subtitles, subKey)) {
-                applySubtitle(subKey)
-            }
+            )?.takeIf { resolver.hasSubtitleTrack(stream.subtitles, it) }
+            applySubtitle(subKey)
 
             val audioChoices = AudioTrackIdentity.choices(stream.formats)
             _snapshot.value = _snapshot.value.copy(
@@ -1497,38 +1498,83 @@ class PlaybackEngine(
      */
     override fun setSubtitle(trackKey: String?): Boolean {
         val previousKey = _snapshot.value.subtitleKey
-        if (trackKey != null &&
-            !resolver.hasSubtitleTrack(currentStream?.subtitles.orEmpty(), trackKey)
-        ) {
+        val subtitles = currentStream?.subtitles.orEmpty()
+        val targetKey = if (trackKey != null) {
+            SubtitleSelection.migrate(trackKey, subtitles)
+        } else {
+            null
+        }
+        if (trackKey != null && (targetKey == null || !resolver.hasSubtitleTrack(subtitles, targetKey))) {
             return false
         }
-        if (trackKey == null) {
-            cache.put(KEY_SUBTITLE_OFF, "1", PREF_TTL_MS)
+        val remember = prefs.isEnabled(PreferenceKeys.REMEMBER_SUBTITLE_LANGUAGE)
+        if (targetKey == null) {
+            if (remember) cache.put(KEY_SUBTITLE_OFF, "1", PREF_TTL_MS)
             _snapshot.value = _snapshot.value.copy(subtitleKey = null)
         } else {
-            cache.invalidate(KEY_SUBTITLE_OFF)
-            cache.put(KEY_SUBTITLE, trackKey, PREF_TTL_MS)
-            _snapshot.value = _snapshot.value.copy(subtitleKey = trackKey)
+            if (remember) {
+                cache.invalidate(KEY_SUBTITLE_OFF)
+                cache.put(KEY_SUBTITLE, targetKey, PREF_TTL_MS)
+            }
+            _snapshot.value = _snapshot.value.copy(subtitleKey = targetKey)
         }
         val stream = currentStream
         val metadata = currentMetadata
-        if (stream != null && metadata != null && (trackKey != null || previousKey != null)) {
-            rebuildAtCurrentPosition(stream, metadata, subtitleKey = trackKey)
+        if (stream != null && metadata != null && (targetKey != null || previousKey != null)) {
+            rebuildAtCurrentPosition(stream, metadata, subtitleKey = targetKey)
         }
-        applySubtitle(trackKey)
+        applySubtitle(targetKey)
         return true
     }
 
     private fun applySubtitle(trackKey: String?) {
-        val iso = trackKey?.let { SubtitleSelection.languageOf(it) }
-        trackSelector.parameters = trackSelector.parameters.buildUpon()
-            .setPreferredTextLanguage(iso)
-            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, trackKey == null)
-            .build()
+        attachedSubtitleKey = trackKey
+        val builder = trackSelector.parameters.buildUpon()
+            .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+        if (trackKey == null) {
+            builder
+                .setPreferredTextLanguage(null)
+                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+        } else {
+            val iso = SubtitleSelection.languageOf(trackKey)
+            builder
+                .setPreferredTextLanguage(iso)
+                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+            findTextTrackGroup(trackKey)?.let { match ->
+                builder.setOverrideForType(TrackSelectionOverride(match.mediaTrackGroup, 0))
+            }
+        }
+        trackSelector.parameters = builder.build()
         _snapshot.value = _snapshot.value.copy(
             subtitleEnabled = trackKey != null,
             subtitleKey = trackKey,
+            subtitleCues = if (trackKey == null) emptyList() else _snapshot.value.subtitleCues,
         )
+    }
+
+    private fun findTextTrackGroup(trackKey: String): Tracks.Group? {
+        val groups = player.currentTracks.groups.filter { it.type == C.TRACK_TYPE_TEXT }
+        if (groups.isEmpty()) return null
+        val lang = SubtitleSelection.languageOf(trackKey)
+        return groups.firstOrNull { group ->
+            (0 until group.length).any { i ->
+                val f = group.getTrackFormat(i)
+                f.language?.equals(lang, ignoreCase = true) == true ||
+                    f.id?.contains(lang, ignoreCase = true) == true
+            }
+        } ?: groups.firstOrNull()
+    }
+
+    private fun updateSubtitleFromTracks() {
+        val key = attachedSubtitleKey ?: _snapshot.value.subtitleKey ?: return
+        val textGroup = findTextTrackGroup(key) ?: return
+        if (!textGroup.isSelected) {
+            trackSelector.parameters = trackSelector.parameters.buildUpon()
+                .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+                .setOverrideForType(TrackSelectionOverride(textGroup.mediaTrackGroup, 0))
+                .build()
+        }
     }
 
     override fun cancelSponsorSkip() {
@@ -1854,7 +1900,7 @@ class PlaybackEngine(
         })
         return resolver.resolve(stream, metadata, preferredQuality = pinnedQuality,
             audioTrackKey = audioPreference, forceMuxed = muxedFallbackActive,
-            subtitleKey = rememberedSubtitleKey(), diagnosticContext = context, onSlowInitialRead = slow)
+            subtitleKey = rememberedSubtitleKey(stream.subtitles), diagnosticContext = context, onSlowInitialRead = slow)
     }
 
     private fun handleEnded() {
@@ -2120,6 +2166,12 @@ class PlaybackEngine(
                 // when the session ends); the receiver keeps playing until
                 // onCastManifestReload recasts.
                 player.playWhenReady = castPlayer == null && userWantsPlay
+                attachedSubtitleKey = subtitleKey
+                trackSelector.parameters = trackSelector.parameters.buildUpon()
+                    .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                    .setPreferredTextLanguage(subtitleKey?.let { SubtitleSelection.languageOf(it) })
+                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, subtitleKey == null)
+                    .build()
                 rememberAudio(source.audioFormat)
                 adaptiveVideoPool = source.videoFormats
                 val discoveredAudio = audioSupplement?.takeIf { it.first.id == metadata.id }?.second?.formats.orEmpty()
@@ -2129,7 +2181,9 @@ class PlaybackEngine(
                     audioTrackKey = source.audioFormat?.let { AudioTrackIdentity.key(it) }
                         ?: audioTrackKey,
                     audioTracks = audioChoices,
+                    subtitleEnabled = subtitleKey != null,
                     subtitleKey = subtitleKey,
+                    subtitleCues = if (subtitleKey == null) emptyList() else _snapshot.value.subtitleCues,
                     prepared = true,
                     isBuffering = false,
                     error = null,
@@ -2235,9 +2289,28 @@ class PlaybackEngine(
 
     override fun prefetchDemand(videoId: String): PlaybackDemand = playbackDemand(videoId)
 
-    private fun rememberedSubtitleKey(): String? {
-        if (cache.get(KEY_SUBTITLE_OFF, String::class.java) != null) return null
-        return cache.get(KEY_SUBTITLE, String::class.java)
+    private fun rememberedSubtitleKey(
+        subtitles: List<com.hhst.youtubelite.extractor.Subtitle> = emptyList(),
+    ): String? {
+        val preferred = prefs.preferredSubtitleLanguage()
+        val lastPreferred = cache.get(KEY_SUBTITLE_PREF_SEEN, String::class.java)
+        if (preferred != lastPreferred) {
+            cache.put(KEY_SUBTITLE_PREF_SEEN, preferred, PREF_TTL_MS)
+            if (preferred.isNotBlank() && preferred != "auto") {
+                cache.invalidate(KEY_SUBTITLE_OFF)
+                cache.invalidate(KEY_SUBTITLE)
+            }
+        }
+        val remember = prefs.isEnabled(PreferenceKeys.REMEMBER_SUBTITLE_LANGUAGE)
+        if (remember && cache.get(KEY_SUBTITLE_OFF, String::class.java) != null) return null
+        val cached = if (remember) cache.get(KEY_SUBTITLE, String::class.java) else null
+        if (cached != null && (subtitles.isEmpty() || SubtitleSelection.select(subtitles, cached).isNotEmpty())) {
+            return cached
+        }
+        if (preferred.isNotBlank() && preferred != "auto") {
+            return preferred
+        }
+        return cached
     }
 
     private fun rememberedPosition(videoId: String, durationSec: Long): Long {
@@ -2402,6 +2475,7 @@ class PlaybackEngine(
         /** How long a still-running account resume read may delay source submission. */
         private const val REMOTE_RESUME_GRACE_MS = 600L
         private const val KEY_SUBTITLE_OFF = "player:subtitle_off"
+        private const val KEY_SUBTITLE_PREF_SEEN = "player:subtitle_pref_seen"
     }
 }
 

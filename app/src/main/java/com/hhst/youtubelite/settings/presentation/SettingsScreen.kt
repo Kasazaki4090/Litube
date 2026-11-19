@@ -57,6 +57,8 @@ fun SettingsScreen(
     onAdvanced: (() -> Unit)? = null,
     onSelectTheme: (ThemeMode) -> Unit = {},
     onSelectLanguage: (String) -> Unit = {},
+    preferredSubtitleLanguage: String = "auto",
+    onSelectSubtitleLanguage: (String) -> Unit = {},
 ) {
     Column(modifier.fillMaxSize().background(DesignTokens.Background).testTag("settings-screen")) {
         SettingsTopBar(stringResource(when (page) {
@@ -71,7 +73,7 @@ fun SettingsScreen(
                 when (page) {
                     SettingsPage.Home -> SettingsHome(onNavigate, onAbout, onAdvanced)
                     SettingsPage.General -> GeneralSettings(preferences, onToggle, onSelectTheme, onSelectLanguage)
-                    SettingsPage.Playback -> PlaybackSettings(preferences, onToggle)
+                    SettingsPage.Playback -> PlaybackSettings(preferences, onToggle, preferredSubtitleLanguage, onSelectSubtitleLanguage)
                     SettingsPage.Notifications -> NotificationSettings(notificationsEnabled, onOpenNotificationSettings)
                 }
                 Spacer(Modifier.height(24.dp))
@@ -168,7 +170,12 @@ private fun GeneralSettings(
 }
 
 @Composable
-private fun PlaybackSettings(preferences: Map<String, Boolean>, onToggle: (String, Boolean) -> Unit) {
+private fun PlaybackSettings(
+    preferences: Map<String, Boolean>,
+    onToggle: (String, Boolean) -> Unit,
+    preferredSubtitleLanguage: String,
+    onSelectSubtitleLanguage: (String) -> Unit,
+) {
     SettingsGroup(stringResource(R.string.settings_playback))
     SettingsToggle(stringResource(R.string.settings_background_play), stringResource(R.string.settings_background_play_summary),
         PreferenceKeys.ENABLE_BACKGROUND_PLAY, preferences, onToggle)
@@ -176,6 +183,9 @@ private fun PlaybackSettings(preferences: Map<String, Boolean>, onToggle: (Strin
         PreferenceKeys.ENABLE_PIP, preferences, onToggle)
     SettingsToggle(stringResource(R.string.settings_remember_position), stringResource(R.string.settings_remember_position_summary),
         PreferenceKeys.REMEMBER_LAST_POSITION, preferences, onToggle)
+    SettingsToggle(stringResource(R.string.remember_subtitle_language), "",
+        PreferenceKeys.REMEMBER_SUBTITLE_LANGUAGE, preferences, onToggle)
+    SubtitleLanguageSettingRow(preferredSubtitleLanguage, onSelectSubtitleLanguage)
 }
 
 @Composable
