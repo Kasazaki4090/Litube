@@ -1,7 +1,6 @@
 package com.hhst.youtubelite.ui.about
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,8 +25,6 @@ import com.hhst.youtubelite.ui.components.AppTopAppBar as TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -53,8 +50,7 @@ fun AboutScreen(label: String, version: String, onClose: () -> Unit, busy: Boole
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(SettingsTokens.GroupGap)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Image(painterResource(R.drawable.ic_launcher_monochrome), label, Modifier.size(40.dp), contentScale = ContentScale.Fit,
-                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface))
+                    com.hhst.youtubelite.ui.design.LitubeMark(Modifier.size(40.dp))
                     Spacer(Modifier.width(16.dp))
                     Column {
                         Text(label, fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)

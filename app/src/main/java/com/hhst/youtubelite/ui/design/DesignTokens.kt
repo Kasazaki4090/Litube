@@ -226,7 +226,21 @@ fun AppIconButton(
 
 @Composable
 fun LitubeMark(modifier: Modifier = Modifier) {
-    Image(painterResource(R.drawable.ic_litube_mark), contentDescription = stringResource(R.string.a11y_litube), modifier = modifier)
+    val borderColor = androidx.compose.material3.MaterialTheme.colorScheme.onSurface
+    Box(modifier, contentAlignment = Alignment.Center, propagateMinConstraints = true) {
+        Image(
+            painterResource(R.drawable.ic_litube_mark),
+            contentDescription = stringResource(R.string.a11y_litube),
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+        )
+        Image(
+            painterResource(R.drawable.ic_litube_mark_frame),
+            contentDescription = null,
+            modifier = Modifier.matchParentSize(),
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(borderColor),
+        )
+    }
 }
 
 @Composable

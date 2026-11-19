@@ -7,4 +7,6 @@
     <color name="background">#FFFFFF</color>
     <color name="window_icon_color">#0F0F0F</color>
     <color name="window_icon_variant">#606060</color>
+    <color name="ic_launcher_bg">#FFFFFF</color>
+    <color name="ic_launcher_border">#141414</color>
 </resources>
