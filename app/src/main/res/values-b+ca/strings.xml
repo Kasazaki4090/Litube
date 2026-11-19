@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Escolta en segon pla</string>
     <string name="back_again_to_exit">Premeu enrere de nou per sortir</string>
     <string name="navigate_back">Enrere</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Configuració de l\'historial de visualitzacions</string>
     <string name="a11y_send_message">Envia missatge</string>
     <string name="a11y_explore">Explora</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Inici</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Inici</string>
     <string name="a11y_loading">Carregant</string>
     <string name="a11y_add_comment">Afegeix un comentari</string>
     <string name="a11y_sort_comments">Ordena els comentaris</string>

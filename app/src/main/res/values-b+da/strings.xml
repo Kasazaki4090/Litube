@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Lyt i baggrunden</string>
     <string name="back_again_to_exit">Tryk tilbage igen for at afslutte</string>
     <string name="navigate_back">Tilbage</string>
@@ -412,8 +412,8 @@
     <string name="a11y_history_settings">Indstillinger for visningshistorik</string>
     <string name="a11y_send_message">Send besked</string>
     <string name="a11y_explore">Udforsk</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Hjem</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Hjem</string>
     <string name="a11y_loading">Indlæsning</string>
     <string name="a11y_add_comment">Tilføj en kommentar</string>
     <string name="a11y_sort_comments">Sorter kommentarer</string>

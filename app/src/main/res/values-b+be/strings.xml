@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Слухайце ў фонавым рэжыме</string>
     <string name="back_again_to_exit">Каб выйсці, націсніце назад яшчэ раз</string>
     <string name="navigate_back">Назад</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Налады гісторыі праглядаў</string>
     <string name="a11y_send_message">Адправіць паведамленне</string>
     <string name="a11y_explore">Даследаваць</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Галоўная</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Галоўная</string>
     <string name="a11y_loading">Загрузка</string>
     <string name="a11y_add_comment">Дадаць каментар</string>
     <string name="a11y_sort_comments">Сартаванне каментарыяў</string>

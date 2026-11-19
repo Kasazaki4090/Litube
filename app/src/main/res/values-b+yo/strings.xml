@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Gbọ ni abẹlẹ</string>
     <string name="back_again_to_exit">Tẹ pada lẹẹkansi lati jade</string>
     <string name="navigate_back">Pada</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Awọn eto itan</string>
     <string name="a11y_send_message">Firanṣẹ ifiranṣẹ</string>
     <string name="a11y_explore">Ye</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Ile Litube</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Ile Litetube</string>
     <string name="a11y_loading">ikojọpọ</string>
     <string name="a11y_add_comment">Fi ọrọìwòye</string>
     <string name="a11y_sort_comments">Too comments</string>

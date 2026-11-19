@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">පසුබිමේ සවන් දෙන්න</string>
     <string name="back_again_to_exit">පිටවීමට නැවත ඔබන්න</string>
     <string name="navigate_back">ආපසු</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">ඉතිහාස සැකසුම්</string>
     <string name="a11y_send_message">පණිවිඩයක් යවන්න</string>
     <string name="a11y_explore">ගවේෂණය කරන්න</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube නිවස</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube නිවස</string>
     <string name="a11y_loading">පූරණය වෙමින් පවතී</string>
     <string name="a11y_add_comment">අදහසක් එක් කරන්න</string>
     <string name="a11y_sort_comments">අදහස් වර්ග කරන්න</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Gee ntị n\'azụ</string>
     <string name="back_again_to_exit">Pịa azụ ọzọ ka ịpụ</string>
     <string name="navigate_back">Azụ</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Ntọala akụkọ ihe mere eme</string>
     <string name="a11y_send_message">Ziga ozi</string>
     <string name="a11y_explore">Chọpụta</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Ụlọ</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Ụlọ</string>
     <string name="a11y_loading">na-ebu</string>
     <string name="a11y_add_comment">Tinye okwu</string>
     <string name="a11y_sort_comments">Hazie nkọwa</string>

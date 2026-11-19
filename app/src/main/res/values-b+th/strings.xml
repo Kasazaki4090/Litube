@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">ฟังในพื้นหลัง</string>
     <string name="back_again_to_exit">กดกลับอีกครั้งเพื่อออก</string>
     <string name="navigate_back">กลับ</string>
@@ -412,8 +412,8 @@
     <string name="a11y_history_settings">การตั้งค่าประวัติ</string>
     <string name="a11y_send_message">ส่งข้อความ</string>
     <string name="a11y_explore">สำรวจ</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">บ้าน Litube</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">บ้าน Litetube</string>
     <string name="a11y_loading">กำลังโหลด</string>
     <string name="a11y_add_comment">เพิ่มความคิดเห็น</string>
     <string name="a11y_sort_comments">จัดเรียงความคิดเห็น</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Escuchar en segundo plano</string>
     <string name="back_again_to_exit">Pulsa Atrás otra vez para salir</string>
     <string name="navigate_back">Atrás</string>
@@ -453,8 +453,8 @@
     <string name="a11y_history_settings">Configuración del historial</string>
     <string name="a11y_send_message">Enviar mensaje</string>
     <string name="a11y_explore">Explorar</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Inicio</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Inicio</string>
     <string name="a11y_loading">Cargando</string>
     <string name="a11y_add_comment">Añadir un comentario</string>
     <string name="a11y_sort_comments">Ordenar comentarios</string>

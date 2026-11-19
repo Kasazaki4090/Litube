@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Entzun atzeko planoan</string>
     <string name="back_again_to_exit">Sakatu atzera berriro irteteko</string>
     <string name="navigate_back">Itzuli</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Ikusleen historiaren ezarpenak</string>
     <string name="a11y_send_message">Bidali mezua</string>
     <string name="a11y_explore">Arakatu</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Hasiera</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Hasiera</string>
     <string name="a11y_loading">Kargatzen</string>
     <string name="a11y_add_comment">Gehitu iruzkin bat</string>
     <string name="a11y_sort_comments">Ordenatu iruzkinak</string>

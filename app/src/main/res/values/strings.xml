@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Listen in background</string>
     <string name="back_again_to_exit">Press Back again to exit</string>
     <string name="navigate_back">Back</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">History settings</string>
     <string name="a11y_send_message">Send message</string>
     <string name="a11y_explore">Explore</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Home</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Home</string>
     <string name="a11y_loading">Loading</string>
     <string name="a11y_add_comment">Add a comment</string>
     <string name="a11y_sort_comments">Sort comments</string>

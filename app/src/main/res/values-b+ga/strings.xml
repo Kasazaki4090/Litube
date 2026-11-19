@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Éist sa chúlra</string>
     <string name="back_again_to_exit">Brúigh ar ais arís chun imeacht</string>
     <string name="navigate_back">Ar ais</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Féach ar shocruithe staire</string>
     <string name="a11y_send_message">Seol teachtaireacht</string>
     <string name="a11y_explore">Déan iniúchadh</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Baile</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Baile</string>
     <string name="a11y_loading">Ag lódáil</string>
     <string name="a11y_add_comment">Cuir nóta tráchta leis</string>
     <string name="a11y_sort_comments">Sórtáil tuairimí</string>

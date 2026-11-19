@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Rungokake ing latar mburi</string>
     <string name="back_again_to_exit">Pencet bali maneh kanggo metu</string>
     <string name="navigate_back">Mbalik</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Setelan riwayat</string>
     <string name="a11y_send_message">Kirim pesen</string>
     <string name="a11y_explore">Jelajahi</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Ngarep</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Ngarep</string>
     <string name="a11y_loading">Loading</string>
     <string name="a11y_add_comment">Tambah komentar</string>
     <string name="a11y_sort_comments">Urut komentar</string>

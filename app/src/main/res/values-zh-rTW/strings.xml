@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">背景收聽</string>
     <string name="back_again_to_exit">再按一次返回鍵即可結束</string>
     <string name="navigate_back">返回</string>
@@ -456,8 +456,8 @@
     <string name="a11y_history_settings">觀看歷史記錄設定</string>
     <string name="a11y_send_message">發送訊息</string>
     <string name="a11y_explore">探索</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube首页</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube首页</string>
     <string name="a11y_loading">加载中</string>
     <string name="a11y_add_comment">新增評論</string>
     <string name="a11y_sort_comments">評論排序</string>

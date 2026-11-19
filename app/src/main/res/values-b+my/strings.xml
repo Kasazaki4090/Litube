@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">နောက်ခံတွင် နားထောင်ပါ။</string>
     <string name="back_again_to_exit">ထွက်ရန် နောက်တစ်ကြိမ် ပြန်နှိပ်ပါ။</string>
     <string name="navigate_back">နောက်ပြန်</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">မှတ်တမ်းဆက်တင်များ</string>
     <string name="a11y_send_message">မက်ဆေ့ချ်ပို့ပါ။</string>
     <string name="a11y_explore">စူးစမ်းပါ။</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube ပင်မ</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube ပင်မ</string>
     <string name="a11y_loading">တင်နေသည်။</string>
     <string name="a11y_add_comment">မှတ်ချက်တစ်ခုထည့်ပါ။</string>
     <string name="a11y_sort_comments">မှတ်ချက်များကို စီပါ။</string>

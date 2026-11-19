@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Makinig sa background</string>
     <string name="back_again_to_exit">Pindutin muli upang lumabas</string>
     <string name="navigate_back">Bumalik</string>
@@ -412,8 +412,8 @@
     <string name="a11y_history_settings">Mga setting ng history ng panonood</string>
     <string name="a11y_send_message">Magpadala ng mensahe</string>
     <string name="a11y_explore">Galugarin</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Tahanan</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Tahanan</string>
     <string name="a11y_loading">Naglo-load</string>
     <string name="a11y_add_comment">Magdagdag ng komento</string>
     <string name="a11y_sort_comments">Pagbukud-bukurin ang mga komento</string>

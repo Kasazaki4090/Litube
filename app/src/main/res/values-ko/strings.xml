@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">백그라운드에서 듣기</string>
     <string name="back_again_to_exit">뒤로 가기를 한 번 더 누르면 종료됩니다</string>
     <string name="navigate_back">뒤로</string>
@@ -453,8 +453,8 @@
     <string name="a11y_history_settings">히스토리 설정</string>
     <string name="a11y_send_message">메시지 보내기</string>
     <string name="a11y_explore">탐구하다</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube 홈</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube 홈</string>
     <string name="a11y_loading">로드 중</string>
     <string name="a11y_add_comment">코멘트 추가</string>
     <string name="a11y_sort_comments">댓글 정렬</string>

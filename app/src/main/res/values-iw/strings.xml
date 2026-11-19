@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">האזינו ברקע</string>
     <string name="back_again_to_exit">לחץ שוב אחורה כדי לצאת</string>
     <string name="navigate_back">חזרה</string>
@@ -412,8 +412,8 @@
     <string name="a11y_history_settings">הגדרות היסטוריה</string>
     <string name="a11y_send_message">שלח הודעה</string>
     <string name="a11y_explore">חקור</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">בית Litube</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">בית Litetube</string>
     <string name="a11y_loading">טוען</string>
     <string name="a11y_add_comment">הוסף תגובה</string>
     <string name="a11y_sort_comments">מיין הערות</string>

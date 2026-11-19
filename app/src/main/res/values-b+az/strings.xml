@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Arxa fonda qulaq asın</string>
     <string name="back_again_to_exit">Çıxmaq üçün yenidən geri basın</string>
     <string name="navigate_back">Geri</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">Baxış tarixçəsi parametrləri</string>
     <string name="a11y_send_message">Mesaj göndər</string>
     <string name="a11y_explore">Araşdırın</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Ev</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Ev</string>
     <string name="a11y_loading">Yüklənir</string>
     <string name="a11y_add_comment">Şərh əlavə edin</string>
     <string name="a11y_sort_comments">Şərhləri çeşidləyin</string>

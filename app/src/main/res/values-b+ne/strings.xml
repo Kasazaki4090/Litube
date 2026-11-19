@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">पृष्ठभूमिमा सुन्नुहोस्</string>
     <string name="back_again_to_exit">बाहिर निस्कनको लागि फेरि थिच्नुहोस्</string>
     <string name="navigate_back">फिर्ता</string>
@@ -409,8 +409,8 @@
     <string name="a11y_history_settings">इतिहास सेटिङहरू</string>
     <string name="a11y_send_message">सन्देश पठाउनुहोस्</string>
     <string name="a11y_explore">अन्वेषण गर्नुहोस्</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube घर</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube घर</string>
     <string name="a11y_loading">लोड हुँदैछ</string>
     <string name="a11y_add_comment">टिप्पणी थप्नुहोस्</string>
     <string name="a11y_sort_comments">टिप्पणीहरू क्रमबद्ध गर्नुहोस्</string>

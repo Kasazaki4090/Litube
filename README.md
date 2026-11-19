@@ -77,7 +77,7 @@ Set `ANDROID_HOME` to your Android SDK directory, or set `sdk.dir` in an untrack
 
 On Windows, replace `./gradlew` with `.\gradlew.bat` in these commands.
 
-The debug APK is saved to `app/build/outputs/apk/debug/app-debug.apk`. Debug builds use the application ID `com.hhst.litube.debug`; release builds use `com.hhst.litube`.
+The debug APK is saved to `app/build/outputs/apk/debug/app-debug.apk`. Debug builds use the application ID `takeru94.litetube.debug`; release builds use `takeru94.litetube`.
 
 To build the release APK, run `./gradlew :app:assembleRelease`. The unsigned APK is saved to `app/build/outputs/apk/release/app-release-unsigned.apk`; sign it with your release key before distribution.
 

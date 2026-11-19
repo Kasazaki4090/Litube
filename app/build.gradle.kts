@@ -29,7 +29,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.hhst.litube"
+        applicationId = "takeru94.litetube"
         minSdk = 24
         targetSdk = 36
         versionCode = 400

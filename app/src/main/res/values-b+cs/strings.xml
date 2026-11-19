@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Litube</string>
+    <string name="app_name">Litetube</string>
     <string name="player_audio_only">Poslouchejte na pozadí</string>
     <string name="back_again_to_exit">Opětovným stisknutím tlačítka zpět opustíte nabídku</string>
     <string name="navigate_back">Zpět</string>
@@ -412,8 +412,8 @@
     <string name="a11y_history_settings">Nastavení historie sledování</string>
     <string name="a11y_send_message">Odeslat zprávu</string>
     <string name="a11y_explore">Prozkoumat</string>
-    <string name="a11y_litube">Litube</string>
-    <string name="a11y_litube_home">Litube Home</string>
+    <string name="a11y_litube">Litetube</string>
+    <string name="a11y_litube_home">Litetube Home</string>
     <string name="a11y_loading">Načítání</string>
     <string name="a11y_add_comment">Přidejte komentář</string>
     <string name="a11y_sort_comments">Řazení komentářů</string>
