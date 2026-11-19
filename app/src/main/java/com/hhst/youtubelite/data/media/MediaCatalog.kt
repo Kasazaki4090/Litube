@@ -18,7 +18,9 @@ import com.liskovsoft.youtubeapi.videoinfo.V2.ledgerScope
 // avatar is null (not "") — that is the signal the shared avatar directory enriches from.
 internal fun MediaItem.feedVideo() = FeedItem.Video(id, title.orEmpty(), author.orEmpty(),
     listOfNotNull(viewCount, published).filter(String::isNotBlank).joinToString(" · "), thumbnail.orEmpty(),
-    duration.orEmpty(), channelId.orEmpty(), live, progressPercent?.div(100f), avatar = authorThumbnail?.takeIf(String::isNotBlank),
+    duration.orEmpty(), channelId.orEmpty(), live, progressPercent?.div(100f),
+    age = published?.takeIf(String::isNotBlank),
+    avatar = authorThumbnail?.takeIf(String::isNotBlank),
     notInterestedToken = notInterestedToken(),
     dontRecommendToken = dontRecommendToken(),
     menuEndpoint = menuEndpoint?.let { FeedMenuEndpoint(it.panelId, it.params) }, short = kind == "short")

@@ -373,7 +373,11 @@ class SubscriptionsViewModel(
                     (existing.items + page.items).forEach { row ->
                         unique[row.id] = unique[row.id]?.withMissingDisplayFrom(row) ?: row
                     }
-                    val combined = unique.values.toList()
+                    val combined = if (state.selectedChip == SubscriptionsChip.Latest) {
+                        SubscriptionsSort.sortByLatest(unique.values.toList())
+                    } else {
+                        unique.values.toList()
+                    }
                     combinedEmpty = combined.isEmpty()
                     state.copy(content = SubscriptionsContent.Feed(existing.copy(
                         items = combined,

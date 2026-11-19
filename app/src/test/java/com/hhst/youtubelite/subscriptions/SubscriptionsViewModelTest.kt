@@ -431,6 +431,14 @@ class SubscriptionsViewModelTest {
         assertEquals(SubscriptionsChip.Live, vm.uiState.value.selectedChip)
     }
 
+    @Test fun latestSortOrdersByPublishedAgeNewestFirst() {
+        val older = FixtureSubscriptionsRepository.sampleVideos().first().copy(id = "old", age = "3 days ago", live = false)
+        val newer = older.copy(id = "new", age = "2 hours ago")
+        val newest = older.copy(id = "live", age = "1 year ago", live = true)
+        val sorted = SubscriptionsSort.sortByLatest(listOf(older, newer, newest))
+        assertEquals(listOf("live", "new", "old"), sorted.map { it.id })
+    }
+
     @Test fun failedPaginationCanRetryAndDuplicateIdsAreMerged() = runTest {
         var attempts = 0
         val page = FixtureSubscriptionsRepository.sampleVideos()

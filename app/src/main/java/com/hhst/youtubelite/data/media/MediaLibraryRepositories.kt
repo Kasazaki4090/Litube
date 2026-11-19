@@ -138,7 +138,13 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
     private val initialBrowse = SharedSubscriptionsBrowse(now)
     // Today/Posts have no server-side lane: the subscriptions browse only filters by params we
     // don't have for those two, so they are hidden rather than offered and failed.
-    override val supportedFilters = SubscriptionsFilter.entries.toSet() - SubscriptionsFilter.Today - SubscriptionsFilter.Posts
+    override val supportedFilters = setOf(
+        SubscriptionsFilter.All,
+        SubscriptionsFilter.Latest,
+        SubscriptionsFilter.ContinueWatching,
+        SubscriptionsFilter.Unwatched,
+        SubscriptionsFilter.Live,
+    )
     override suspend fun subscriptions(filter: SubscriptionsFilter, continuation: String?): SubscriptionsPage =
         subscriptionPage(filter, continuation, null)
 
@@ -166,9 +172,10 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
                 author = video.author.ifBlank { channel.name }, avatar = video.avatar ?: channel.avatar) else video
         }.filter { channel == null || it.channelId == channel.channelId }
         return SubscriptionsPage(when (filter) {
+            SubscriptionsFilter.Latest -> SubscriptionsSort.sortByLatest(videos)
             SubscriptionsFilter.Live -> videos.filter { it.live }
-            SubscriptionsFilter.Unwatched -> videos.filter { it.progress == null || it.progress == 0f }
-            SubscriptionsFilter.ContinueWatching -> videos.filter { (it.progress ?: 0f) > 0f }
+            SubscriptionsFilter.Unwatched -> videos.filter { it.progress == null || it.progress < 0.05f }
+            SubscriptionsFilter.ContinueWatching -> videos.filter { (it.progress ?: 0f) in 0.05f..0.95f }
             else -> videos
         }, emptyList(), page.nextKey)
     }

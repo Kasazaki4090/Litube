@@ -13,9 +13,9 @@ class FixtureSubscriptionsRepository(private val scenario: SubscriptionsScenario
         if (scenario == SubscriptionsScenario.Error || scenario == SubscriptionsScenario.PaginationError && continuation != null) {
             throw java.io.IOException("Local error scenario")
         }
-        val items = sampleVideos().filter { item ->
+        val filtered = sampleVideos().filter { item ->
             when (filter) {
-                SubscriptionsFilter.All -> true
+                SubscriptionsFilter.All, SubscriptionsFilter.Latest -> true
                 SubscriptionsFilter.Live -> item.live
                 SubscriptionsFilter.Unwatched -> item.progress == null || item.progress < 0.05f
                 SubscriptionsFilter.Today -> true
@@ -23,6 +23,7 @@ class FixtureSubscriptionsRepository(private val scenario: SubscriptionsScenario
                 SubscriptionsFilter.Posts -> false
             }
         }
+        val items = if (filter == SubscriptionsFilter.Latest) SubscriptionsSort.sortByLatest(filtered) else filtered
         return SubscriptionsPage(items, channels(), nextKey = if (continuation == null) "fixture-page-2" else null)
     }
 
@@ -54,8 +55,9 @@ class FixtureSubscriptionsRepository(private val scenario: SubscriptionsScenario
 }
 
 enum class SubscriptionsFilter(val chip: SubscriptionsChip) {
-    All(SubscriptionsChip.All), Today(SubscriptionsChip.Today), ContinueWatching(SubscriptionsChip.ContinueWatching),
-    Unwatched(SubscriptionsChip.Unwatched), Live(SubscriptionsChip.Live), Posts(SubscriptionsChip.Posts);
+    All(SubscriptionsChip.All), Latest(SubscriptionsChip.Latest), Today(SubscriptionsChip.Today),
+    ContinueWatching(SubscriptionsChip.ContinueWatching), Unwatched(SubscriptionsChip.Unwatched),
+    Live(SubscriptionsChip.Live), Posts(SubscriptionsChip.Posts);
 
     companion object { fun from(chip: SubscriptionsChip) = entries.firstOrNull { it.chip == chip } ?: All }
 }

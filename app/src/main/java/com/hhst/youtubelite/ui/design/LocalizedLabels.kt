@@ -223,6 +223,7 @@ val SearchVideoMenuAction.labelResource: Int
 val SubscriptionsChip.labelResource: Int
     get() = when (this) {
         SubscriptionsChip.All -> R.string.download_filter_all
+        SubscriptionsChip.Latest -> R.string.ui_latest
         SubscriptionsChip.Today -> R.string.ui_today
         SubscriptionsChip.ContinueWatching -> R.string.ui_continue_watching
         SubscriptionsChip.Unwatched -> R.string.ui_unwatched
