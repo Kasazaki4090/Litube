@@ -328,7 +328,7 @@
 <string name="settings_notifications_summary">Accès aux notifications système</string>
 <string name="settings_advanced">Avancé</string>
 <string name="settings_advanced_summary">Lecteur, gestes, SponsorBlock et sauvegarde</string>
-<string name="settings_about_title">À propos de Litube</string>
+<string name="settings_about_title">À propos de Litetube</string>
 <string name="settings_about_summary">Version, mises à jour et diagnostics</string>
 <string name="settings_group_appearance">Apparence</string>
 <string name="settings_group_feed">Fil</string>
@@ -355,7 +355,7 @@
 <string name="settings_notifications_state_on">Activé</string>
 <string name="settings_notifications_state_off">Désactivé</string>
 <string name="settings_open_system_settings">Ouvrir les paramètres système</string>
-<string name="settings_open_system_settings_summary">Paramètres de notification Android de Litube</string>
+<string name="settings_open_system_settings_summary">Paramètres de notification Android de Litetube</string>
 <string name="settings_state_on">Activé</string>
 <string name="settings_state_off">Désactivé</string>
     <string name="cast_searching">Recherche en cours…</string>

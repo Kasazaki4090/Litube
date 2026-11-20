@@ -93,6 +93,8 @@ class LibraryViewModelTest {
         assertEquals(LibraryNavigationRequest.OpenHistory, vm.navigationRequests.first())
         vm.onAction(LibraryAction.OpenDownloads)
         assertEquals(LibraryNavigationRequest.OpenDownloads, vm.navigationRequests.first())
+        vm.onAction(LibraryAction.OpenSettings)
+        assertEquals(LibraryNavigationRequest.Settings, vm.navigationRequests.first())
         vm.onAction(LibraryAction.Destination(MainTab.Subscriptions))
         assertEquals(LibraryNavigationRequest.Destination(MainTab.Subscriptions), vm.navigationRequests.first())
     }

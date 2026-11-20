@@ -162,6 +162,8 @@ fun TopBar(
     onMore: () -> Unit,
     onSubtitle: () -> Unit,
     modifier: Modifier = Modifier,
+    onQueue: (() -> Unit)? = null,
+    onLoopMode: (() -> Unit)? = null,
     menu: PlayerAnchorMenu? = null,
     onDismissMenu: () -> Unit = {},
     callbacks: PlayerSurfaceCallbacks? = null,
@@ -209,6 +211,24 @@ fun TopBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(0.dp),
         ) {
+            if (onQueue != null) {
+                PlayerIconButton(
+                    icon = R.drawable.ic_queue,
+                    contentDescription = stringResource(R.string.queue),
+                    onClick = onQueue,
+                    modifier = Modifier.width(40.dp).testTag("player-top-queue"),
+                    iconSize = (sizing.iconDp * 5 / 6).coerceAtLeast(20),
+                )
+            }
+            if (onLoopMode != null) {
+                PlayerIconButton(
+                    icon = PlayerUi.loopIcon(state.loopMode),
+                    contentDescription = stringResource(PlayerUi.loopLabelRes(state.loopMode)),
+                    onClick = onLoopMode,
+                    modifier = Modifier.width(40.dp).testTag("player-top-loop"),
+                    iconSize = (sizing.iconDp * 5 / 6).coerceAtLeast(20),
+                )
+            }
             Box {
                 PlayerIconButton(
                     icon = if (state.subtitleEnabled) {
@@ -332,6 +352,8 @@ fun BottomBar(
     onOpenChapters: () -> Unit = {},
     onOpenSpeed: (() -> Unit)? = null,
     onOpenQuality: (() -> Unit)? = null,
+    onOpenAudio: (() -> Unit)? = null,
+    onOpenResize: (() -> Unit)? = null,
     callbacks: PlayerSurfaceCallbacks? = null,
     compact: Boolean = false,
     sizing: PlayerUi.ChromeSizing = PlayerUi.CompactChromeSizing,
@@ -416,6 +438,24 @@ fun BottomBar(
                             textSizeSp = (sizing.textSp - 1).coerceAtLeast(11),
                             onClick = onOpenQuality,
                             modifier = Modifier.testTag("player-bottom-quality"),
+                        )
+                    }
+                    if (onOpenAudio != null) {
+                        PlayerIconButton(
+                            icon = R.drawable.ic_track,
+                            contentDescription = stringResource(R.string.audio_track),
+                            onClick = onOpenAudio,
+                            modifier = Modifier.width(40.dp).testTag("player-bottom-audio"),
+                            iconSize = (sizing.iconDp * 5 / 6).coerceAtLeast(20),
+                        )
+                    }
+                    if (onOpenResize != null && state.fullscreen) {
+                        PlayerIconButton(
+                            icon = R.drawable.ic_resize,
+                            contentDescription = stringResource(R.string.resize_mode),
+                            onClick = onOpenResize,
+                            modifier = Modifier.width(40.dp).testTag("player-bottom-resize"),
+                            iconSize = (sizing.iconDp * 5 / 6).coerceAtLeast(20),
                         )
                     }
                     PlayerIconButton(

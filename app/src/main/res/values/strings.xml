@@ -432,7 +432,7 @@
     <string name="settings_notifications_summary">System notification access</string>
     <string name="settings_advanced">Advanced</string>
     <string name="settings_advanced_summary">Player, gestures, SponsorBlock and backup</string>
-    <string name="settings_about_title">About Litube</string>
+    <string name="settings_about_title">About Litetube</string>
     <string name="settings_about_summary">Version, updates and diagnostics</string>
     <string name="settings_group_appearance">Appearance</string>
     <string name="settings_group_feed">Feed</string>
@@ -459,7 +459,7 @@
     <string name="settings_notifications_state_on">On</string>
     <string name="settings_notifications_state_off">Off</string>
     <string name="settings_open_system_settings">Open system settings</string>
-    <string name="settings_open_system_settings_summary">Android notification settings for Litube</string>
+    <string name="settings_open_system_settings_summary">Android notification settings for Litetube</string>
     <string name="settings_state_on">On</string>
     <string name="settings_state_off">Off</string>
     <string name="cast_searching">Searching…</string>

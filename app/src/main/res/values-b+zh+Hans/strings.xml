@@ -326,7 +326,7 @@
     <string name="settings_title">设置</string>
 
     <string name="settings_about_summary">版本、更新和诊断</string>
-    <string name="settings_about_title">关于 Litube</string>
+    <string name="settings_about_title">关于 Litetube</string>
     <string name="settings_advanced">高级</string>
     <string name="settings_advanced_summary">播放器、手势、SponsorBlock 和备份</string>
     <string name="settings_background_play">后台播放</string>
@@ -350,7 +350,7 @@
     <string name="settings_notifications_state_on">开</string>
     <string name="settings_notifications_summary">系统通知权限</string>
     <string name="settings_open_system_settings">打开系统设置</string>
-    <string name="settings_open_system_settings_summary">Litube 的 Android 通知设置</string>
+    <string name="settings_open_system_settings_summary">Litetube 的 Android 通知设置</string>
     <string name="settings_pip">画中画</string>
     <string name="settings_pip_summary">在浮动窗口中继续播放</string>
     <string name="settings_playback">播放</string>

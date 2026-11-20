@@ -106,6 +106,8 @@ class PlayerControlSizingAndroidTest {
                 onBack = {},
                 onMore = { opened++ },
                 onSubtitle = {},
+                onQueue = {},
+                onLoopMode = {},
                 modifier = Modifier.width(width.dp),
             )
         } }
@@ -114,8 +116,14 @@ class PlayerControlSizingAndroidTest {
                 for (isCasting in listOf(false, true)) {
                     compose.runOnIdle { width = nextWidth; fullscreen = isFullscreen; casting = isCasting }
                     compose.onAllNodes(hasAnyAncestor(hasTestTag("player-topbar")) and hasClickAction())
-                        .assertCountEquals(3)
-                    for (label in listOf(R.string.navigate_back, R.string.subtitles, R.string.more_options)) {
+                        .assertCountEquals(5)
+                    for (label in listOf(
+                        R.string.navigate_back,
+                        R.string.queue,
+                        R.string.playback_end_next,
+                        R.string.subtitles,
+                        R.string.more_options,
+                    )) {
                         compose.onNodeWithContentDescription(compose.activity.getString(label)).assertIsDisplayed()
                     }
                     compose.onNodeWithContentDescription(compose.activity.getString(R.string.more_options)).performClick()
@@ -256,35 +264,41 @@ class PlayerControlSizingAndroidTest {
             compose.runOnIdle { assertEquals(old + 1, calls["onFullscreenToggle"]) }
 
             more.performTouchInput { click() }
-            compose.onNodeWithText(compose.activity.getString(R.string.player_info_quality))
-                .performScrollTo().performTouchInput { click() }
+            compose.onNodeWithText(compose.activity.getString(R.string.cast)).assertIsDisplayed()
+            compose.onNodeWithText(compose.activity.getString(R.string.player_info_quality)).assertDoesNotExist()
+            compose.onNodeWithText(compose.activity.getString(R.string.info_playback_speed)).assertDoesNotExist()
+            compose.onNodeWithText(compose.activity.getString(R.string.audio_track)).assertDoesNotExist()
+            compose.onNodeWithText(compose.activity.getString(R.string.resize_mode)).assertDoesNotExist()
+            compose.onNodeWithText(compose.activity.getString(R.string.queue)).assertDoesNotExist()
+            compose.onNodeWithTag("player-sheet-scrim").performTouchInput { click(Offset(8f, 8f)) }
+
+            compose.onNodeWithTag("player-bottom-resize").assertDoesNotExist()
+            compose.onNodeWithTag("player-bottom-quality").performTouchInput { click() }
             compose.onNodeWithTag("player-dialog-quality").assertIsDisplayed()
             compose.onNodeWithText(compose.activity.getString(R.string.audio_track)).assertDoesNotExist()
             val qualityBeforeDismiss = calls["onQuality"] ?: 0
             compose.onNodeWithTag("player-dialog-scrim").performTouchInput { click(Offset(8f, 8f)) }
             compose.onNodeWithTag("player-dialog-quality").assertDoesNotExist()
             compose.runOnIdle { assertEquals(qualityBeforeDismiss, calls["onQuality"] ?: 0) }
-            more.performTouchInput { click() }
-            compose.onNodeWithText(compose.activity.getString(R.string.player_info_quality))
-                .performScrollTo().performTouchInput { click() }
+            compose.onNodeWithTag("player-bottom-quality").performTouchInput { click() }
             val oldQuality = calls["onQuality"] ?: 0
             compose.onNodeWithText("720p").assertIsDisplayed().performTouchInput { click() }
             compose.runOnIdle { assertEquals(oldQuality + 1, calls["onQuality"]) }
             compose.onNodeWithTag("player-dialog-quality").assertDoesNotExist()
-            compose.onNodeWithContentDescription(compose.activity.getString(R.string.more_options))
-                .performTouchInput { click() }
-            compose.onNodeWithText(compose.activity.getString(R.string.info_playback_speed))
-                .performScrollTo().performTouchInput { click() }
+            compose.onNodeWithTag("player-bottom-speed").performTouchInput { click() }
             compose.onNodeWithTag("player-dialog-speed").assertIsDisplayed()
             val oldSpeed = calls["onSpeed"] ?: 0
             compose.onNodeWithText("1.5x").performScrollTo().performTouchInput { click() }
             compose.runOnIdle { assertEquals(oldSpeed + 1, calls["onSpeed"]) }
+            compose.onNodeWithTag("player-bottom-audio").performTouchInput { click() }
+            compose.onNodeWithTag("player-dialog-audio").assertIsDisplayed()
+            compose.onNodeWithTag("player-dialog-scrim").performTouchInput { click(Offset(8f, 8f)) }
+            compose.onNodeWithTag("player-dialog-audio").assertDoesNotExist()
             // Chapters/segments live behind the chapter chip; with neither present the entry stays hidden.
             compose.onNodeWithTag("player-chapter-entry").assertDoesNotExist()
             compose.waitForIdle()
         }
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.more_options)).performTouchInput { click() }
-        compose.onNodeWithText(compose.activity.getString(R.string.queue)).performScrollTo().performTouchInput { click() }
+        compose.onNodeWithTag("player-top-queue").performTouchInput { click() }
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.close)).assertIsDisplayed().performTouchInput { click() }
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.more_options)).assertIsDisplayed()
     }
@@ -389,19 +403,26 @@ class PlayerControlSizingAndroidTest {
             compose.runOnIdle { fontScale = scale }
             compose.waitForIdle()
             val frame = compose.onNodeWithTag("control-frame").fetchSemanticsNode().boundsInRoot
-            val rects = listOf(R.string.navigate_back, R.string.subtitles, R.string.more_options).map {
+            val rects = listOf(
+                R.string.navigate_back,
+                R.string.queue,
+                R.string.playback_end_next,
+                R.string.subtitles,
+                R.string.more_options,
+            ).map {
                 button(compose.onNodeWithContentDescription(compose.activity.getString(it)), frame, density,
-                    widthDp = if (it == R.string.subtitles || it == R.string.more_options) 40 else 48)
+                    widthDp = if (it == R.string.navigate_back) 48 else 40)
             }
             rects.zipWithNext().forEach { (a, b) -> assertTrue("Top targets overlap", a.right <= b.left + 1) }
+            button(compose.onNodeWithTag("player-bottom-audio"), frame, density, widthDp = 40)
+            button(compose.onNodeWithTag("player-bottom-resize"), frame, density, widthDp = 40)
             button(compose.onNodeWithContentDescription(compose.activity.getString(R.string.action_fullscreen)), frame, density)
             compose.onNodeWithText("1:11:12").assertIsDisplayed()
             Thread.sleep(200) // SurfaceView/vector redraw follow the platform frame clock.
             compose.waitForIdle()
             DeviceEvidence.captureScene("controls-fullscreen-font${(scale * 10).toInt()}")
         }
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.more_options)).performClick()
-        compose.onNodeWithText(compose.activity.getString(R.string.playback_end_next)).performScrollTo().performClick()
+        compose.onNodeWithTag("player-top-loop").performClick()
         compose.onNodeWithTag("player-dialog-end-behavior").assertIsDisplayed()
         val loopBeforeDismiss = calls["onLoopMode"] ?: 0
         compose.onNodeWithTag("player-dialog-scrim").performTouchInput { click(Offset(8f, 8f)) }
@@ -409,7 +430,8 @@ class PlayerControlSizingAndroidTest {
         compose.runOnIdle { assertEquals(loopBeforeDismiss, calls["onLoopMode"] ?: 0) }
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.more_options)).performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.cast)).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText(compose.activity.getString(R.string.queue)).performScrollTo().performClick()
+        compose.onNodeWithTag("player-sheet-scrim").performTouchInput { click(Offset(8f, 8f)) }
+        compose.onNodeWithTag("player-top-queue").performClick()
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.playback_end_next)).assertIsDisplayed()
     }
 

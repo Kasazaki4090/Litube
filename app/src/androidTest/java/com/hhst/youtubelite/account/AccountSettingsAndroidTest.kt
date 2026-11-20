@@ -65,8 +65,8 @@ class AccountSettingsAndroidTest {
         compose.onAllNodes(hasText("@litube") and hasAnyAncestor(hasTestTag("account-menu")))
             .assertCountEquals(1)
         compose.onNodeWithText("Switch account").assertIsDisplayed()
-        compose.onNodeWithText("Settings").assertIsDisplayed()
-        compose.onNodeWithText("About Litube").assertIsDisplayed()
+        compose.onNodeWithTag("account-action-settings").assertDoesNotExist()
+        compose.onNodeWithText("About Litetube").assertIsDisplayed()
         // Opening the menu is local UI state, not a navigation request.
         host.onActivity { assertNull(it.lastNavigationRequest) }
     }
@@ -136,8 +136,7 @@ class AccountSettingsAndroidTest {
 
     @Test fun settingsRowOpensTheNativeSettingsHost() {
         val host = launchYou()
-        openAccountMenu(host)
-        compose.onNodeWithTag("account-action-settings").performClick()
+        compose.onNodeWithTag("library-row-Settings").performClick()
         ActivityTestSupport.waitForResumed(compose, SettingsActivity::class.java)
         host.onActivity { assertEquals(LibraryNavigationRequest.Settings, it.lastNavigationRequest) }
         compose.onNodeWithTag("settings-screen").assertIsDisplayed()

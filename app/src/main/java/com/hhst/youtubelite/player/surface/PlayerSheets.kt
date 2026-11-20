@@ -46,7 +46,6 @@ import com.hhst.youtubelite.downloader.ui.DownloadEntries
 import com.hhst.youtubelite.downloader.ui.DownloadUi
 import com.hhst.youtubelite.extractor.VideoId
 import com.hhst.youtubelite.player.PlayerUiState
-import com.hhst.youtubelite.player.QueueItem
 import com.hhst.youtubelite.player.engine.LoopMode
 import com.hhst.youtubelite.ui.components.audioTrackLabel
 import com.hhst.youtubelite.ui.components.AppSheetHandle
@@ -94,34 +93,25 @@ fun PlayerSheetHost(
     callbacks: PlayerSurfaceCallbacks,
     onDismiss: () -> Unit,
     onOpenDialog: (PlayerDialog) -> Unit,
-    onNavigate: (PlayerSheet) -> Unit,
-    onOpenQueue: (() -> Unit)? = null,
+    @Suppress("UNUSED_PARAMETER") onNavigate: (PlayerSheet) -> Unit = {},
+    @Suppress("UNUSED_PARAMETER") onOpenQueue: (() -> Unit)? = null,
 ) {
     if (sheet == null) return
     val context = LocalContext.current
-    val queueAdded = stringResource(R.string.queue_item_added)
     val jumpedTemplate = stringResource(R.string.jumped_to_segment)
-    PlayerModalSheet(onDismiss = onDismiss, fullscreen = state.fullscreen && !state.mini) {
+    PlayerModalSheet(
+        onDismiss = onDismiss,
+        fullscreen = state.fullscreen && !state.mini,
+        fillHeight = sheet != PlayerSheet.More,
+    ) {
         when (sheet) {
             PlayerSheet.More -> MoreSheet(
-                onQueue = onOpenQueue,
-                onLoop = onOpenQueue?.let { { onDismiss(); onOpenDialog(PlayerDialog.EndBehavior) } },
-                loopMode = state.loopMode,
-                onSpeed = { onDismiss(); onOpenDialog(PlayerDialog.Speed) },
-                onQuality = { onDismiss(); onOpenDialog(PlayerDialog.Quality) },
                 showPip = state.pipAvailable,
-                onResize = { onDismiss(); onOpenDialog(PlayerDialog.Resize) },
                 onCast = {
                     onDismiss()
                     onOpenDialog(PlayerDialog.Cast)
                 },
                 onPip = { callbacks.onPip(); onDismiss() },
-                onAudio = { onDismiss(); callbacks.onAudioMenuOpened(); onOpenDialog(PlayerDialog.Audio) },
-                onSubtitleStyle = { onNavigate(PlayerSheet.SubtitleStyle) },
-                onInfo = {
-                    onDismiss()
-                    onOpenDialog(PlayerDialog.Info)
-                },
                 onDownload = {
                     DownloadEntries.single(
                         state.videoId,
@@ -132,19 +122,16 @@ fun PlayerSheetHost(
                     onDismiss()
                 },
                 onShare = { callbacks.onShare(); onDismiss() },
-                onQueueAdd = {
-                    state.videoId?.let { id ->
-                        callbacks.onQueueAdd(QueueItem(id, VideoId.watchUrl(id), state.title, state.author, VideoId.thumbnailUrl(id)))
-                        callbacks.onHint(queueAdded)
-                    }
+                onInfo = {
                     onDismiss()
+                    onOpenDialog(PlayerDialog.Info)
                 },
             )
             PlayerSheet.SubtitleStyle -> SubtitleStyleEditor(
                 style = state.subtitleStyle,
                 coverUrl = state.videoId?.let { VideoId.thumbnailUrl(it) },
                 onChange = callbacks::onSubtitleStyle,
-                onBack = { onNavigate(PlayerSheet.More) },
+                onBack = onDismiss,
                 onDismiss = onDismiss,
             )
             PlayerSheet.Queue -> QueueSheet(
@@ -192,6 +179,7 @@ internal fun PlayerModalSheet(
     onDismiss: () -> Unit,
     fullscreen: Boolean = false,
     expanded: Boolean = false,
+    fillHeight: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (fullscreen) {
@@ -213,7 +201,7 @@ internal fun PlayerModalSheet(
     ) {
         // Keep anchor constraints at window size: sizing the outer modifier would make Material calculate an expanded anchor at zero.
         Column((if (expanded) Modifier.fillMaxHeight(.94f) else Modifier)
-            .fillMaxWidth().watchSheetHeight().navigationBarsPadding()) {
+            .fillMaxWidth().watchSheetHeight(fill = fillHeight).navigationBarsPadding()) {
             AppSheetHandle()
             content()
         }
@@ -314,37 +302,18 @@ fun PlayerDialogHost(
 
 @Composable
 private fun MoreSheet(
-    onQueue: (() -> Unit)?,
-    onLoop: (() -> Unit)?,
-    loopMode: LoopMode,
-    onSpeed: (() -> Unit)?,
-    onQuality: (() -> Unit)?,
     showPip: Boolean,
-    onResize: () -> Unit,
     onCast: () -> Unit,
     onPip: () -> Unit,
-    onAudio: () -> Unit,
-    onSubtitleStyle: () -> Unit,
-    onInfo: () -> Unit,
     onDownload: () -> Unit,
     onShare: () -> Unit,
-    onQueueAdd: () -> Unit,
+    onInfo: () -> Unit,
 ) {
     Column(
         Modifier
             .verticalScroll(rememberScrollState())
-            .padding(bottom = 24.dp),
+            .padding(bottom = 12.dp),
     ) {
-        onQuality?.let { MoreRow(R.drawable.ic_quality, stringResource(R.string.player_info_quality), it) }
-        onSpeed?.let { MoreRow(R.drawable.ic_playback_speed, stringResource(R.string.info_playback_speed), it) }
-        MoreRow(R.drawable.ic_track, stringResource(R.string.audio_track), onAudio)
-        MoreRow(R.drawable.ic_subtitles_on, stringResource(R.string.subtitle_style), onSubtitleStyle)
-        MoreRow(R.drawable.ic_resize, stringResource(R.string.resize_mode), onResize)
-        MoreDivider()
-        onQueue?.let { MoreRow(R.drawable.ic_queue, stringResource(R.string.queue), it) }
-        MoreRow(R.drawable.ic_queue_add, stringResource(R.string.add_to_queue), onQueueAdd)
-        onLoop?.let { MoreRow(PlayerUi.loopIcon(loopMode), stringResource(PlayerUi.loopLabelRes(loopMode)), it) }
-        MoreDivider()
         MoreRow(R.drawable.ic_cast, stringResource(R.string.cast), onCast)
         if (showPip) MoreRow(R.drawable.ic_pip, stringResource(R.string.pip), onPip)
         MoreRow(R.drawable.ic_download, stringResource(R.string.download), onDownload)

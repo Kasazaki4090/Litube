@@ -249,7 +249,7 @@ fun LitubeBrand(modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         LitubeMark(Modifier.size(28.dp))
         Spacer(Modifier.width(3.dp))
-        AppText(stringResource(R.string.app_name), size = 22, line = 28, weight = FontWeight.Black)
+        AppText(stringResource(R.string.app_name), size = 22, line = 28, weight = FontWeight.Black, maxLines = 1)
     }
     }
 }

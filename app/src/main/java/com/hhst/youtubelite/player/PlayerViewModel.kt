@@ -375,6 +375,9 @@ class PlayerViewModel(
         engine.onCastError = {
             if (!userCastStop) teardownCasting()
         }
+        engine.onSubtitleLoadFailed = {
+            onHint(hintSubtitleUnavailable)
+        }
         cast.urlRefresher = object : LocalStreamProxy.UrlRefresher {
             override fun refreshUrl(token: String, videoId: String?, itag: Int?) = engine.refreshCastUrl(token, videoId, itag)
             override fun backupUrl(token: String, videoId: String?, itag: Int?, failedProfile: String?) = engine.backupCastUrl(token, videoId, itag, failedProfile)

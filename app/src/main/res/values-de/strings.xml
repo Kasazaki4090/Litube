@@ -331,7 +331,7 @@
 <string name="settings_notifications_summary">Zugriff auf Systembenachrichtigungen</string>
 <string name="settings_advanced">Erweitert</string>
 <string name="settings_advanced_summary">Player, Gesten, SponsorBlock und Backup</string>
-<string name="settings_about_title">Über Litube</string>
+<string name="settings_about_title">Über Litetube</string>
 <string name="settings_about_summary">Version, Updates und Diagnose</string>
 <string name="settings_group_appearance">Erscheinungsbild</string>
 <string name="settings_group_feed">Feed</string>
@@ -358,7 +358,7 @@
 <string name="settings_notifications_state_on">Ein</string>
 <string name="settings_notifications_state_off">Aus</string>
 <string name="settings_open_system_settings">Systemeinstellungen öffnen</string>
-<string name="settings_open_system_settings_summary">Android-Benachrichtigungseinstellungen für Litube</string>
+<string name="settings_open_system_settings_summary">Android-Benachrichtigungseinstellungen für Litetube</string>
 <string name="settings_state_on">Ein</string>
 <string name="settings_state_off">Aus</string>
     <string name="cast_searching">Geräte werden gesucht…</string>

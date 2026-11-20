@@ -46,7 +46,9 @@ import com.hhst.youtubelite.ui.design.MenuSheetLayout
 import com.hhst.youtubelite.ui.design.MenuSheetItem
 import com.hhst.youtubelite.ui.design.appDescription
 
-val accountMenuActions = AccountMenuAction.entries.filter { it != AccountMenuAction.ViewChannel }
+val accountMenuActions = AccountMenuAction.entries.filter {
+    it != AccountMenuAction.ViewChannel && it != AccountMenuAction.Settings
+}
 val accountMenuItems = accountMenuActions.map { MenuSheetItem(null, it.label, tag = "account-action-${it.tag}") }
 
 @Composable

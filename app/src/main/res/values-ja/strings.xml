@@ -331,7 +331,7 @@
 <string name="settings_notifications_summary">システム通知へのアクセス</string>
 <string name="settings_advanced">詳細</string>
 <string name="settings_advanced_summary">プレーヤー、ジェスチャー、SponsorBlock、バックアップ</string>
-<string name="settings_about_title">Litube について</string>
+<string name="settings_about_title">Litetube について</string>
 <string name="settings_about_summary">バージョン、更新、診断</string>
 <string name="settings_group_appearance">外観</string>
 <string name="settings_group_feed">フィード</string>
@@ -358,7 +358,7 @@
 <string name="settings_notifications_state_on">オン</string>
 <string name="settings_notifications_state_off">オフ</string>
 <string name="settings_open_system_settings">システム設定を開く</string>
-<string name="settings_open_system_settings_summary">Litube の Android 通知設定</string>
+<string name="settings_open_system_settings_summary">Litetube の Android 通知設定</string>
 <string name="settings_state_on">オン</string>
 <string name="settings_state_off">オフ</string>
     <string name="cast_searching">検索中…</string>

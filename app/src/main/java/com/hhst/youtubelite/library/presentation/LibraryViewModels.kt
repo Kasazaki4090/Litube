@@ -156,6 +156,7 @@ class YouViewModel(
             LibraryAction.OpenLiked -> if (!deviceActive()) navigation.trySend(LibraryNavigationRequest.Playlist("LL"))
             LibraryAction.OpenQueue -> navigation.trySend(LibraryNavigationRequest.OpenQueue)
             LibraryAction.OpenDownloads -> navigation.trySend(LibraryNavigationRequest.OpenDownloads)
+            LibraryAction.OpenSettings -> navigation.trySend(LibraryNavigationRequest.Settings)
             is LibraryAction.OpenVideo -> {
                 (_uiState.value.content as? LibraryContent.Ready)?.page?.history
                     ?.firstOrNull { it.videoId == action.videoId }
@@ -473,7 +474,8 @@ class HistoryViewModel(
             // rows. No `else`: a new action must fail to compile here.
             LibraryAction.OpenAccountMenu, is LibraryAction.AccountSelected,
             LibraryAction.OpenHistory, LibraryAction.OpenPlaylists,
-            LibraryAction.OpenWatchLater, LibraryAction.OpenLiked, LibraryAction.OpenDownloads, LibraryAction.OpenQueue,
+            LibraryAction.OpenWatchLater, LibraryAction.OpenLiked, LibraryAction.OpenDownloads,
+            LibraryAction.OpenQueue, LibraryAction.OpenSettings,
             is LibraryAction.OpenPlaylist, is LibraryAction.Destination,
             LibraryAction.LoadCollectionNext -> Unit
             LibraryAction.RetryHistoryShelf, LibraryAction.RetryPlaylistsShelf -> Unit
@@ -783,7 +785,8 @@ class CollectionViewModel(
             // rows or history management. No `else`: a new action must fail to compile here.
             LibraryAction.OpenAccountMenu, is LibraryAction.AccountSelected,
             LibraryAction.OpenHistory, LibraryAction.OpenPlaylists,
-            LibraryAction.OpenWatchLater, LibraryAction.OpenLiked, LibraryAction.OpenDownloads, LibraryAction.OpenQueue,
+            LibraryAction.OpenWatchLater, LibraryAction.OpenLiked, LibraryAction.OpenDownloads,
+            LibraryAction.OpenQueue, LibraryAction.OpenSettings,
             is LibraryAction.OpenVideo, is LibraryAction.OpenChannel, is LibraryAction.OpenMenu,
             is LibraryAction.MenuSelected, LibraryAction.OpenManageHistory, LibraryAction.PauseHistory,
             LibraryAction.ResumeHistory, LibraryAction.RequestClearHistory, LibraryAction.ConfirmClearHistory,

@@ -15,7 +15,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -42,8 +41,8 @@ class FullscreenSheetAndroidTest {
     @get:Rule val compose = createAndroidComposeRule<PlayerTestActivity>()
 
     @Test fun endBehaviorRequiresASelectionAndKeepsTheQueueOpen() {
-        var sheet by mutableStateOf<PlayerSheet?>(PlayerSheet.More)
-        var dialog by mutableStateOf<PlayerDialog?>(null)
+        var sheet by mutableStateOf<PlayerSheet?>(null)
+        var dialog by mutableStateOf<PlayerDialog?>(PlayerDialog.EndBehavior)
         var state by mutableStateOf(PlayerUiState(visible = true))
         var selections = 0
         val callbacks = proxyActions("EndBehaviorActions") { name, args ->
@@ -57,7 +56,6 @@ class FullscreenSheetAndroidTest {
                 { sheet = null }, { dialog = it }, { sheet = it }, { sheet = PlayerSheet.Queue })
             PlayerDialogHost(dialog, state, callbacks, { dialog = null })
         } }
-        compose.onNodeWithText(compose.activity.getString(R.string.playback_end_next)).performClick()
         compose.onNodeWithTag("player-dialog-end-behavior").assertIsDisplayed()
         compose.onNodeWithText(compose.activity.getString(R.string.playback_end_next)).assertIsSelected()
         compose.runOnIdle { assertEquals(0, selections); assertEquals(null, sheet) }
@@ -125,7 +123,7 @@ class FullscreenSheetAndroidTest {
         try {
             repeat(3) { index ->
                 compose.runOnIdle { phase = "more-$index"; sheet = PlayerSheet.More }
-                compose.onNodeWithText(compose.activity.getString(R.string.player_info_quality)).assertIsDisplayed()
+                compose.onNodeWithText(compose.activity.getString(R.string.cast)).assertIsDisplayed()
                 Thread.sleep(350) // Sample system bars while the fully open sheet stays visible.
                 assertTrue("Opening More changed activity-window focus", decor.hasWindowFocus())
                 DeviceEvidence.captureScene("fullscreen-sheet-more-open-$index")
@@ -175,9 +173,7 @@ class FullscreenSheetAndroidTest {
             DeviceEvidence.captureScene("fullscreen-sheet-queue")
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.close)).performClick()
             compose.waitUntil(10000) { sheet == null }
-            compose.runOnIdle { phase = "subtitle-style"; sheet = PlayerSheet.More }
-            compose.runOnIdle { watchSheetFocus = true }
-            compose.onNodeWithText(compose.activity.getString(R.string.subtitle_style)).performClick()
+            compose.runOnIdle { phase = "subtitle-style"; sheet = PlayerSheet.SubtitleStyle; watchSheetFocus = true }
             compose.onNodeWithTag("player-sheet-subtitle-style").assertIsDisplayed()
             DeviceEvidence.captureScene("fullscreen-sheet-subtitle-style")
             compose.onNodeWithTag("subtitle-style-close").performClick()
@@ -194,7 +190,7 @@ class FullscreenSheetAndroidTest {
         compose.runOnIdle { fullscreen = false }
         compose.waitUntil(10_000) { !hidden() }
         compose.runOnIdle { sheet = PlayerSheet.More }
-        compose.onNodeWithText(compose.activity.getString(R.string.player_info_quality)).assertIsDisplayed()
+        compose.onNodeWithText(compose.activity.getString(R.string.cast)).assertIsDisplayed()
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         compose.waitUntil(10_000) { sheet == null }
         assertFalse("Regular player should retain visible system bars", hidden())
@@ -205,8 +201,7 @@ class FullscreenSheetAndroidTest {
         compose.waitUntil(10_000) {
             compose.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         }
-        var sheet by mutableStateOf<PlayerSheet?>(PlayerSheet.More)
-        var dialog by mutableStateOf<PlayerDialog?>(null)
+        var dialog by mutableStateOf<PlayerDialog?>(PlayerDialog.Quality)
         var quality: String? = "unset"
         var speed = 0f
         var resize: ResizeMode? = null
@@ -220,48 +215,29 @@ class FullscreenSheetAndroidTest {
         var state by mutableStateOf(PlayerUiState(fullscreen = true, visible = true, speed = 1f, qualityLabel = "720p", activeQuality = "720p",
             qualities = listOf("1080p", "720p", "480p")))
         compose.setContent { AppTheme {
-            PlayerSheetHost(sheet, state, remember { mutableStateOf(0L) }, callbacks,
-                { sheet = null }, { dialog = it }, { sheet = it })
             PlayerDialogHost(dialog, state, callbacks, { dialog = null })
         } }
-        compose.waitUntil(10_000) {
-            compose.onAllNodesWithText(compose.activity.getString(R.string.player_info_quality))
-                .fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNodeWithText(compose.activity.getString(R.string.player_info_quality)).performClick()
         compose.onNodeWithTag("player-dialog-quality").assertIsDisplayed()
-        compose.runOnIdle { assertEquals(null, sheet); assertEquals(PlayerDialog.Quality, dialog) }
         compose.onNodeWithText(compose.activity.getString(R.string.audio_track)).assertDoesNotExist()
         compose.onNodeWithText("720p").assertIsDisplayed().performClick()
         compose.waitUntil(10_000) { dialog == null }
-        compose.runOnIdle { assertEquals("720p", quality); assertEquals(null, sheet); sheet = PlayerSheet.More }
-        compose.onNodeWithText(compose.activity.getString(R.string.info_playback_speed)).performClick()
+        compose.runOnIdle { assertEquals("720p", quality); dialog = PlayerDialog.Speed }
         compose.onNodeWithTag("player-dialog-speed").assertIsDisplayed()
-        compose.runOnIdle { assertEquals(null, sheet); assertEquals(PlayerDialog.Speed, dialog) }
         compose.onNodeWithText("1.5x").performClick()
         compose.waitUntil(10_000) { dialog == null }
-        compose.runOnIdle { assertEquals(1.5f, speed); assertEquals(null, sheet) }
-        compose.runOnIdle { sheet = PlayerSheet.More }
-        compose.onNodeWithText(compose.activity.getString(R.string.resize_mode)).performClick()
+        compose.runOnIdle { assertEquals(1.5f, speed); dialog = PlayerDialog.Resize }
         compose.onNodeWithTag("player-dialog-resize").assertIsDisplayed()
-        compose.runOnIdle { assertEquals(null, sheet); assertEquals(PlayerDialog.Resize, dialog) }
         compose.onNodeWithText(compose.activity.getString(R.string.resize_zoom)).performClick()
         compose.waitUntil(10_000) { dialog == null }
-        compose.runOnIdle { assertEquals(ResizeMode.Zoom, resize); assertEquals(null, sheet) }
-        compose.runOnIdle { sheet = PlayerSheet.More }
-        compose.onNodeWithText(compose.activity.getString(R.string.audio_track)).performClick()
+        compose.runOnIdle { assertEquals(ResizeMode.Zoom, resize); dialog = PlayerDialog.Audio }
         compose.onNodeWithTag("player-dialog-audio").assertIsDisplayed()
-        compose.runOnIdle { assertEquals(null, sheet); assertEquals(PlayerDialog.Audio, dialog) }
         compose.onNodeWithText(compose.activity.getString(R.string.player_audio_default)).performClick()
         compose.waitUntil(10_000) { dialog == null }
-        compose.runOnIdle { assertTrue(audioPicked); assertEquals(null, sheet) }
-        compose.runOnIdle { sheet = PlayerSheet.More }
-        compose.onNodeWithText(compose.activity.getString(R.string.player_info_quality)).performClick()
+        compose.runOnIdle { assertTrue(audioPicked); dialog = PlayerDialog.Quality }
         compose.onNodeWithTag("player-dialog-quality").assertIsDisplayed()
         compose.waitUntil(10_000) { !compose.activity.window.decorView.hasWindowFocus() }
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         compose.waitUntil(10_000) { dialog == null }
-        compose.runOnIdle { assertEquals(null, sheet) }
         compose.runOnIdle { state = state.copy(qualityLabel = null); dialog = PlayerDialog.Quality }
         compose.onNodeWithTag("player-dialog-quality").assertIsDisplayed()
         compose.onNodeWithText(compose.activity.getString(R.string.player_quality_auto)).assertIsSelected()

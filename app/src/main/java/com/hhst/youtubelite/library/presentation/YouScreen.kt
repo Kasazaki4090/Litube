@@ -91,8 +91,8 @@ private fun rememberLibraryListState(): LazyListState {
 @Composable
 private fun YouTopBar(signedIn: Boolean, onAction: (LibraryAction) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = DesignTokens.TopBarHeight).testTag("you-topbar"), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(117.dp).height(DesignTokens.TopBarHeight), contentAlignment = Alignment.CenterStart) {
-            com.hhst.youtubelite.ui.design.LitubeBrand(Modifier.padding(start = 12.dp))
+        Box(Modifier.widthIn(min = 117.dp).height(DesignTokens.TopBarHeight), contentAlignment = Alignment.CenterStart) {
+            com.hhst.youtubelite.ui.design.LitubeBrand(Modifier.padding(start = 12.dp, end = 8.dp))
         }
         Spacer(Modifier.weight(1f))
         AppIconButton(AppIcon.Search, stringResource(R.string.a11y_search_youtube)) { onAction(LibraryAction.OpenSearch) }
@@ -128,6 +128,7 @@ private fun LibraryList(listState: LazyListState, content: LibraryContent.Ready,
                 if (signedIn) LibraryRowItem(LibraryRow.LikedVideos, AppIcon.Like) { onAction(LibraryAction.OpenLiked) }
                 LibraryRowItem(LibraryRow.Queue, AppIcon.Queue) { onAction(LibraryAction.OpenQueue) }
                 LibraryRowItem(LibraryRow.Downloads, AppIcon.Download) { onAction(LibraryAction.OpenDownloads) }
+                LibraryRowItem(LibraryRow.Settings, AppIcon.Settings) { onAction(LibraryAction.OpenSettings) }
             }
         }
         when {

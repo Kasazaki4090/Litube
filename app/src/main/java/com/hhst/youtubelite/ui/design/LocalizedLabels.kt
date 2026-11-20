@@ -155,6 +155,7 @@ val LibraryRow.labelResource: Int
         LibraryRow.LikedVideos -> R.string.ui_liked_videos
         LibraryRow.Downloads -> R.string.download_channel_name
         LibraryRow.Queue -> R.string.queue
+        LibraryRow.Settings -> R.string.settings_title
     }
 
 @get:StringRes

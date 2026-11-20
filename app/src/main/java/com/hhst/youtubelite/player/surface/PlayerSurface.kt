@@ -425,7 +425,6 @@ fun PlayerSurface(
                             TopBar(
                                 state = state,
                                 positionState = previewPosition,
-                                menu = menu,
                                 onBack = callbacks::onBack,
                                 onMore = { sheet = PlayerSheet.More },
                                 onSubtitle = {
@@ -437,6 +436,9 @@ fun PlayerSurface(
                                         callbacks.onSubtitle(state.subtitleKey ?: "auto")
                                     }
                                 },
+                                onQueue = { sheet = PlayerSheet.Queue },
+                                onLoopMode = { dialog = PlayerDialog.EndBehavior },
+                                menu = menu,
                                 onSubtitleStyle = { sheet = PlayerSheet.SubtitleStyle },
                                 onSubtitleLongClick = { menu = PlayerAnchorMenu.Subtitles },
                                 onDismissMenu = { menu = null },
@@ -456,6 +458,11 @@ fun PlayerSurface(
                                 onOpenChapters = { sheet = PlayerSheet.Chapters },
                                 onOpenSpeed = { dialog = PlayerDialog.Speed },
                                 onOpenQuality = { dialog = PlayerDialog.Quality },
+                                onOpenAudio = {
+                                    callbacks.onAudioMenuOpened()
+                                    dialog = PlayerDialog.Audio
+                                },
+                                onOpenResize = { dialog = PlayerDialog.Resize },
                                 callbacks = callbacks,
                                 compact = compactChrome,
                                 sizing = chromeSizing,

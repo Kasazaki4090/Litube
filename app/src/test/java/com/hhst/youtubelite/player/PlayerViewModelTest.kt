@@ -1077,6 +1077,19 @@ class PlayerViewModelTest {
         assertEquals(listOf("zh-Hans|manual", null, "zh-Hans|manual"), engine.subtitleCalls)
     }
 
+    @Test fun subtitleLoadFailureShowsUnavailableHint() {
+        bindViewModel()
+        viewModel.openVideo(watchId)
+        engine.settle(watchId)
+        viewModel.onSubtitle("zh-Hans|manual")
+        assertNull(viewModel.hintState.value)
+
+        engine.failSubtitleLoad()
+
+        assertFalse(viewModel.uiState.value.subtitleEnabled)
+        assertEquals("Subtitle unavailable", viewModel.hintState.value)
+    }
+
     /** Records playback commands; only [settle] marks the snapshot prepared so recast waiters resume when the test decides. */
     private class FakeEngine : PlaybackApi {
         private val _snapshot = MutableStateFlow(PlaybackSnapshot())
@@ -1120,9 +1133,19 @@ class PlayerViewModelTest {
             )
         }
 
+        fun failSubtitleLoad() {
+            _snapshot.value = _snapshot.value.copy(
+                subtitleEnabled = false,
+                subtitleKey = null,
+                subtitleCues = emptyList(),
+            )
+            onSubtitleLoadFailed?.invoke()
+        }
+
         override var onEnded: (() -> Unit)? = null
         override var onCastError: (() -> Unit)? = null
         override var onCastManifestReload: (() -> Unit)? = null
+        override var onSubtitleLoadFailed: (() -> Unit)? = null
         override var onWatchContext: ((videoId: String, tracking: com.liskovsoft.youtubeapi.videoinfo.V2.PlayerTracking?, sessionGeneration: Long) -> Unit)? = null
 
         override fun play(urlOrId: String) {

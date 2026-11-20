@@ -5,11 +5,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.hhst.youtubelite.player.PlayerUiState
 import com.hhst.youtubelite.ui.components.LocalSheetPlayerBottomFraction
 import com.hhst.youtubelite.ui.theme.AppTheme
 import org.junit.Assert.assertTrue
@@ -51,6 +54,32 @@ class SheetSizingAndroidTest {
         }
         val top = placedTop.get() + screen[1] - window[1]
         assertTrue("Top must meet the player bottom ($bounds, top=$top, window=$height)", abs(top - height * .35f) < 4)
+    }
+
+    @Test fun moreSheetWrapsCompactContentWithoutFillingBelowPlayer() {
+        compose.runOnUiThread { compose.activity.enableEdgeToEdge() }
+        compose.setContent { AppTheme {
+            CompositionLocalProvider(LocalSheetPlayerBottomFraction provides .35f) {
+                PlayerSheetHost(
+                    sheet = PlayerSheet.More,
+                    state = PlayerUiState(visible = true, pipAvailable = true),
+                    positionState = remember { mutableStateOf(0L) },
+                    callbacks = proxyActions("MoreSheetSize"),
+                    onDismiss = {},
+                    onOpenDialog = {},
+                )
+            }
+        } }
+        val height = compose.activity.window.decorView.height
+        compose.onNodeWithTag("player-modal-sheet").assertIsDisplayed()
+        compose.waitUntil(5_000) {
+            compose.onNodeWithTag("player-modal-sheet").fetchSemanticsNode().boundsInWindow.height > 0f
+        }
+        val bounds = compose.onNodeWithTag("player-modal-sheet").fetchSemanticsNode().boundsInWindow
+        assertTrue(
+            "More sheet must wrap its items instead of stretching up to the player ($bounds, window=$height)",
+            bounds.height < height * .58f,
+        )
     }
 
     @Test fun libraryQueueFillsTheWindowWithVeryLittleContent() {

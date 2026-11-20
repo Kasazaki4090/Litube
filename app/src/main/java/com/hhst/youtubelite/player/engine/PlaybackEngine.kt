@@ -222,6 +222,10 @@ interface PlaybackApi {
     var onEnded: (() -> Unit)?
     /** Receiver hit a playback error while delegating: engine already detached and resumed local playback; the host must end the Cast session and surface the failure hint. */
     var onCastError: (() -> Unit)?
+    /** Selected caption failed to load or parse and was disabled without interrupting playback. */
+    var onSubtitleLoadFailed: (() -> Unit)?
+        get() = null
+        set(_) {}
     /** Local quality/audio rebuild produced a Cast-incompatible published track set: the host should load a new manifest on the receiver. */
     var onCastManifestReload: (() -> Unit)?
     /** A successful playback response's short-lived reporting endpoints (watch-time URLs) belong to the session owner, not the UI. */
@@ -344,6 +348,8 @@ class PlaybackEngine(
     private var shortsMode = false
 
     override var onCastError: (() -> Unit)? = null
+
+    override var onSubtitleLoadFailed: (() -> Unit)? = null
 
     override var onCastManifestReload: (() -> Unit)? = null
 
@@ -502,6 +508,7 @@ class PlaybackEngine(
                 playerLog("subtitle_disabled", mapOf("reason" to "caption_load_failed"), error)
                 applySubtitle(null, preserveRememberedKey = false)
                 _snapshot.value = _snapshot.value.copy(subtitleCues = emptyList())
+                onSubtitleLoadFailed?.invoke()
             }
         }
         // No tunneling: it is a decoder-pair constraint that
@@ -2130,6 +2137,7 @@ class PlaybackEngine(
         val metadata = currentMetadata ?: return
         playerLog("subtitle_disabled", mapOf("error_code" to error.errorCode), error)
         applySubtitle(null, preserveRememberedKey = false)
+        onSubtitleLoadFailed?.invoke()
         // Disabling the renderer leaves a failed merged source attached. Remove that source too.
         rebuildAtCurrentPosition(stream, metadata, subtitleKey = null)
     }
@@ -2183,10 +2191,11 @@ class PlaybackEngine(
                 // onCastManifestReload recasts.
                 player.playWhenReady = castPlayer == null && userWantsPlay
                 attachedSubtitleKey = subtitleKey
+                val effectiveSubtitleEnabled = subtitleKey != null && _snapshot.value.subtitleEnabled
                 trackSelector.parameters = trackSelector.parameters.buildUpon()
                     .clearOverridesOfType(C.TRACK_TYPE_TEXT)
-                    .setPreferredTextLanguage(subtitleKey?.let { SubtitleSelection.languageOf(it) })
-                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, subtitleKey == null)
+                    .setPreferredTextLanguage(if (effectiveSubtitleEnabled) SubtitleSelection.languageOf(subtitleKey!!) else null)
+                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !effectiveSubtitleEnabled)
                     .build()
                 rememberAudio(source.audioFormat)
                 adaptiveVideoPool = source.videoFormats
@@ -2197,9 +2206,9 @@ class PlaybackEngine(
                     audioTrackKey = source.audioFormat?.let { AudioTrackIdentity.key(it) }
                         ?: audioTrackKey,
                     audioTracks = audioChoices,
-                    subtitleEnabled = subtitleKey != null,
+                    subtitleEnabled = effectiveSubtitleEnabled,
                     subtitleKey = subtitleKey ?: _snapshot.value.subtitleKey,
-                    subtitleCues = if (subtitleKey == null) emptyList() else _snapshot.value.subtitleCues,
+                    subtitleCues = if (!effectiveSubtitleEnabled) emptyList() else _snapshot.value.subtitleCues,
                     prepared = true,
                     isBuffering = false,
                     error = null,

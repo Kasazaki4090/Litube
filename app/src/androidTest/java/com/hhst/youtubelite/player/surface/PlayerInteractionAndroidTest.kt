@@ -21,7 +21,6 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.hhst.youtubelite.R
 import com.hhst.youtubelite.player.PlayerUiState
 import com.hhst.youtubelite.player.GestureUi
-import com.hhst.youtubelite.player.QueueItem
 import com.hhst.youtubelite.ui.theme.AppTheme
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
@@ -222,25 +221,35 @@ class PlayerInteractionAndroidTest {
         kv.clearAll()
     }
 
-    @Test fun moreQueuesCurrentVideoAndClosesWithFeedback() {
+    @Test fun moreShowsCoreActionsAndShareClosesSheet() {
         var sheet by mutableStateOf<PlayerSheet?>(PlayerSheet.More)
-        var item: QueueItem? = null
-        var hint: String? = null
-        val callbacks = actions { method, args ->
-            if (method == "onQueueAdd") item = args!![0] as QueueItem
-            if (method == "onHint") hint = args!![0] as String
+        var shared = false
+        val callbacks = actions { method, _ ->
+            if (method == "onShare") shared = true
         }
         compose.setContent {
             AppTheme(darkTheme = true, dynamicColor = false) {
-                PlayerSheetHost(sheet, PlayerUiState(videoId = "abcdefghijk", title = "Queue clip", author = "Channel"),
+                PlayerSheetHost(sheet, PlayerUiState(videoId = "abcdefghijk", title = "Queue clip", author = "Channel", pipAvailable = true),
                     remember { mutableStateOf(0L) }, callbacks, { sheet = null }, {}, { sheet = it })
             }
         }
-        compose.onNodeWithText(compose.activity.getString(R.string.add_to_queue)).performScrollTo().performClick()
+        for (kept in listOf(R.string.cast, R.string.pip, R.string.download, R.string.share, R.string.info)) {
+            compose.onNodeWithText(compose.activity.getString(kept)).assertIsDisplayed()
+        }
+        for (removed in listOf(
+            R.string.player_info_quality,
+            R.string.info_playback_speed,
+            R.string.audio_track,
+            R.string.subtitle_style,
+            R.string.resize_mode,
+            R.string.queue,
+            R.string.add_to_queue,
+        )) {
+            compose.onNodeWithText(compose.activity.getString(removed)).assertDoesNotExist()
+        }
+        compose.onNodeWithText(compose.activity.getString(R.string.share)).performScrollTo().performClick()
         compose.waitForIdle()
-        assertEquals("abcdefghijk", item!!.videoId)
-        assertEquals("Queue clip", item!!.title)
-        assertEquals(compose.activity.getString(R.string.queue_item_added), hint)
+        assertTrue(shared)
         assertNull(sheet)
     }
 

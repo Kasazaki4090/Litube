@@ -328,7 +328,7 @@
 <string name="settings_notifications_summary">Acesso às notificações do sistema</string>
 <string name="settings_advanced">Avançado</string>
 <string name="settings_advanced_summary">Player, gestos, SponsorBlock e backup</string>
-<string name="settings_about_title">Sobre o Litube</string>
+<string name="settings_about_title">Sobre o Litetube</string>
 <string name="settings_about_summary">Versão, atualizações e diagnóstico</string>
 <string name="settings_group_appearance">Aparência</string>
 <string name="settings_group_feed">Feed</string>
@@ -355,7 +355,7 @@
 <string name="settings_notifications_state_on">Ativado</string>
 <string name="settings_notifications_state_off">Desativado</string>
 <string name="settings_open_system_settings">Abrir configurações do sistema</string>
-<string name="settings_open_system_settings_summary">Configurações de notificação do Android para o Litube</string>
+<string name="settings_open_system_settings_summary">Configurações de notificação do Android para o Litetube</string>
 <string name="settings_state_on">Ativado</string>
 <string name="settings_state_off">Desativado</string>
     <string name="cast_searching">Pesquisando…</string>

@@ -72,7 +72,7 @@ sealed interface CollectionContent {
 
 enum class LibraryRow(val label: String) {
     History("History"), Playlists("Playlists"), WatchLater("Watch later"), LikedVideos("Liked videos"),
-    Downloads("Downloads"), Queue("Queue");
+    Downloads("Downloads"), Queue("Queue"), Settings("Settings");
 }
 
 sealed interface LibraryOverlay {
@@ -166,6 +166,7 @@ sealed interface LibraryAction {
     data object OpenLiked : LibraryAction
     data object OpenQueue : LibraryAction
     data object OpenDownloads : LibraryAction
+    data object OpenSettings : LibraryAction
     data class OpenVideo(val videoId: String) : LibraryAction
     data class OpenChannel(val channelId: String) : LibraryAction
     data class OpenPlaylist(val playlistId: String) : LibraryAction

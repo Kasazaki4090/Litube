@@ -331,7 +331,7 @@
 <string name="settings_notifications_summary">시스템 알림 액세스</string>
 <string name="settings_advanced">고급</string>
 <string name="settings_advanced_summary">플레이어, 동작, SponsorBlock, 백업</string>
-<string name="settings_about_title">Litube 정보</string>
+<string name="settings_about_title">Litetube 정보</string>
 <string name="settings_about_summary">버전, 업데이트, 진단</string>
 <string name="settings_group_appearance">모양</string>
 <string name="settings_group_feed">피드</string>
@@ -358,7 +358,7 @@
 <string name="settings_notifications_state_on">사용</string>
 <string name="settings_notifications_state_off">사용 안 함</string>
 <string name="settings_open_system_settings">시스템 설정 열기</string>
-<string name="settings_open_system_settings_summary">Litube의 Android 알림 설정</string>
+<string name="settings_open_system_settings_summary">Litetube의 Android 알림 설정</string>
 <string name="settings_state_on">사용</string>
 <string name="settings_state_off">사용 안 함</string>
     <string name="cast_searching">검색 중…</string>

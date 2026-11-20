@@ -328,7 +328,7 @@
 <string name="settings_notifications_summary">Доступ к системным уведомлениям</string>
 <string name="settings_advanced">Расширенные</string>
 <string name="settings_advanced_summary">Плеер, жесты, SponsorBlock и резервные копии</string>
-<string name="settings_about_title">О Litube</string>
+<string name="settings_about_title">О Litetube</string>
 <string name="settings_about_summary">Версия, обновления и диагностика</string>
 <string name="settings_group_appearance">Оформление</string>
 <string name="settings_group_feed">Лента</string>
@@ -355,7 +355,7 @@
 <string name="settings_notifications_state_on">Вкл.</string>
 <string name="settings_notifications_state_off">Выкл.</string>
 <string name="settings_open_system_settings">Открыть настройки системы</string>
-<string name="settings_open_system_settings_summary">Настройки уведомлений Android для Litube</string>
+<string name="settings_open_system_settings_summary">Настройки уведомлений Android для Litetube</string>
 <string name="settings_state_on">Вкл.</string>
 <string name="settings_state_off">Выкл.</string>
     <string name="cast_searching">Поиск…</string>
