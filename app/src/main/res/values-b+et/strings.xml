@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Rohkem kommentaare ei õnnestunud laadida</string>
     <string name="comments_hide_replies">Peida vastused</string>
     <string name="home_music_charts">Muusikaedetabelid</string>
+    <string name="home_all_music">Kogu muusika</string>
+    <string name="home_new_releases">Uued väljaanded</string>
+    <string name="home_moods_and_genres">Meeleolud ja žanrid</string>
+    <string name="home_live_for_you">Otsesaates sulle</string>
+    <string name="home_listen_again">Kuula uuesti</string>
+    <string name="home_new_to_you">Sulle uus</string>
+    <string name="ui_trending">Trendid</string>
     <string name="home_popular_gaming">Populaarsed mänguvideod</string>
     <string name="home_popular_sports">Populaarsed spordivideod</string>
     <string name="home_top_news">Peamised uudised</string>

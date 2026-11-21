@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">نور نظرونه بار نه شول</string>
     <string name="comments_hide_replies">ځوابونه پټول</string>
     <string name="home_music_charts">د موسیقۍ چارټونه</string>
+    <string name="home_all_music">ټوله موسيقي</string>
+    <string name="home_new_releases">نوی خپرېدنه</string>
+    <string name="home_moods_and_genres">خوندونه او ډولونه</string>
+    <string name="home_live_for_you">ستاسو لپاره ژوندۍ خپرونه</string>
+    <string name="home_listen_again">بیا یې واورئ</string>
+    <string name="home_new_to_you">ستاسو لپاره تازه</string>
+    <string name="ui_trending">ترند</string>
     <string name="home_popular_gaming">په لوبو کې مشهور</string>
     <string name="home_popular_sports">په سپورت کې مشهور</string>
     <string name="home_top_news">مهم خبرونه</string>

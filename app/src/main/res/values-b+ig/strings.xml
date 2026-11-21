@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Enweghị ike ibudata okwu ndị ọzọ</string>
     <string name="comments_hide_replies">Zoo azịza</string>
     <string name="home_music_charts">Chaatị egwu</string>
+    <string name="home_all_music">Egwu niile</string>
+    <string name="home_new_releases">Nnuputa ọhụrụ</string>
+    <string name="home_moods_and_genres">Mmetụta na ụdị</string>
+    <string name="home_live_for_you">Ndụ maka gị</string>
+    <string name="home_listen_again">Gee ntị ọzọ</string>
+    <string name="home_new_to_you">Ọhụrụ nye gị</string>
+    <string name="ui_trending">Ihe na-ewu ewu</string>
     <string name="home_popular_gaming">Ihe ewu ewu n’egwuregwu vidio</string>
     <string name="home_popular_sports">Ihe ewu ewu n’egwuregwu</string>
     <string name="home_top_news">Akụkọ ndị bụ isi</string>

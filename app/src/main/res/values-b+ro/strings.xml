@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Nu s-au putut încărca mai multe comentarii</string>
     <string name="comments_hide_replies">Ascunde răspunsurile</string>
     <string name="home_music_charts">Clasamente muzicale</string>
+    <string name="home_all_music">Toată muzica</string>
+    <string name="home_new_releases">Lansări noi</string>
+    <string name="home_moods_and_genres">Dispoziții și genuri</string>
+    <string name="home_live_for_you">În direct pentru tine</string>
+    <string name="home_listen_again">Ascultă din nou</string>
+    <string name="home_new_to_you">Nou pentru tine</string>
+    <string name="ui_trending">Pe trend</string>
     <string name="home_popular_gaming">În tendințe în jocuri</string>
     <string name="home_popular_sports">În tendințe în sport</string>
     <string name="home_top_news">Știri principale</string>

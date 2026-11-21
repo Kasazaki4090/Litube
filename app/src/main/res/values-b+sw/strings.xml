@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Imeshindikana kupakia maoni zaidi</string>
     <string name="comments_hide_replies">Ficha majibu</string>
     <string name="home_music_charts">Chati za muziki</string>
+    <string name="home_all_music">Muziki wote</string>
+    <string name="home_new_releases">Matoleo mapya</string>
+    <string name="home_moods_and_genres">Hisia na aina</string>
+    <string name="home_live_for_you">Moja kwa moja kwako</string>
+    <string name="home_listen_again">Sikiliza tena</string>
+    <string name="home_new_to_you">Mapya kwako</string>
+    <string name="ui_trending">Vinavyovuma</string>
     <string name="home_popular_gaming">Maarufu katika michezo ya video</string>
     <string name="home_popular_sports">Maarufu katika michezo</string>
     <string name="home_top_news">Habari kuu</string>

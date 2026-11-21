@@ -380,6 +380,13 @@
     <string name="comments_load_more_failed">コメントを読み込めませんでした</string>
     <string name="comments_hide_replies">返信を非表示</string>
     <string name="home_music_charts">音楽チャート</string>
+    <string name="home_all_music">すべての音楽</string>
+    <string name="home_new_releases">最新リリース</string>
+    <string name="home_moods_and_genres">ムードとジャンル</string>
+    <string name="home_live_for_you">あなた向けのライブ</string>
+    <string name="home_listen_again">また聴く</string>
+    <string name="home_new_to_you">新着音楽</string>
+    <string name="ui_trending">急上昇</string>
     <string name="home_popular_gaming">ゲームの急上昇</string>
     <string name="home_popular_sports">スポーツの急上昇</string>
     <string name="home_top_news">注目のニュース</string>

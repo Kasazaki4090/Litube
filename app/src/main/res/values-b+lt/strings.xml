@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Nepavyko įkelti daugiau komentarų</string>
     <string name="comments_hide_replies">Slėpti atsakymus</string>
     <string name="home_music_charts">Muzikos topai</string>
+    <string name="home_all_music">Visa muzika</string>
+    <string name="home_new_releases">Nauji leidiniai</string>
+    <string name="home_moods_and_genres">Nuotaikos ir žanrai</string>
+    <string name="home_live_for_you">Gyvai jums</string>
+    <string name="home_listen_again">Klausykite dar kartą</string>
+    <string name="home_new_to_you">Nauja jums</string>
+    <string name="ui_trending">Paklausu</string>
     <string name="home_popular_gaming">Populiaru žaidimuose</string>
     <string name="home_popular_sports">Populiaru sporte</string>
     <string name="home_top_news">Svarbiausios naujienos</string>

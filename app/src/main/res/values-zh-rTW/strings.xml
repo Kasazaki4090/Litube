@@ -382,6 +382,13 @@
     <string name="comments_load_more_failed">無法載入更多留言</string>
     <string name="comments_hide_replies">隱藏回覆</string>
     <string name="home_music_charts">音樂排行榜</string>
+    <string name="home_all_music">全部音樂</string>
+    <string name="home_new_releases">新發行</string>
+    <string name="home_moods_and_genres">心情和流派</string>
+    <string name="home_live_for_you">專屬直播</string>
+    <string name="home_listen_again">再次收聽</string>
+    <string name="home_new_to_you">新鮮推薦</string>
+    <string name="ui_trending">熱門趨勢</string>
     <string name="home_popular_gaming">遊戲熱門</string>
     <string name="home_popular_sports">體育熱門</string>
     <string name="home_top_news">焦點新聞</string>

@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">לא ניתן היה לטעון תגובות נוספות</string>
     <string name="comments_hide_replies">הסתרת תשובות</string>
     <string name="home_music_charts">מצעדי מוזיקה</string>
+    <string name="home_all_music">כל המוזיקה</string>
+    <string name="home_new_releases">הוצאות חדשות</string>
+    <string name="home_moods_and_genres">מצבי רוח וסגנונות</string>
+    <string name="home_live_for_you">לייב בשבילך</string>
+    <string name="home_listen_again">האזינו שוב</string>
+    <string name="home_new_to_you">חדש עבורך</string>
+    <string name="ui_trending">טרנדי</string>
     <string name="home_popular_gaming">הסרטונים החמים בגיימינג</string>
     <string name="home_popular_sports">הסרטונים החמים בספורט</string>
     <string name="home_top_news">חדשות מובילות</string>

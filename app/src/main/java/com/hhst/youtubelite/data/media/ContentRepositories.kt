@@ -30,7 +30,10 @@ class ContentRepositories(val client: MediaClient,
     }) }
     val saves by lazy { MediaSaveRepository(client, localLibrary) }
     val library by lazy { MediaLibraryRepository(client, localLibrary) }
-    val subscriptions by lazy { MediaSubscriptionsRepository(client, avatars = avatars) }
+    val subscriptions by lazy { MediaSubscriptionsRepository(client, avatars = avatars,
+        deviceProgress = { localLibrary.history().entries.mapNotNull { entry ->
+            entry.progress?.let { entry.videoId to it }
+        }.toMap() }) }
     val explore by lazy { MediaExploreRepository(client) }
     val avatars by lazy { MediaAvatarDirectory(client, disk = kv?.let { com.hhst.youtubelite.core.PreferenceJsonCache(it) }) }
     val suggestions by lazy { MediaSearchSuggestions(client, kv ?: error("search_history_store_missing"),

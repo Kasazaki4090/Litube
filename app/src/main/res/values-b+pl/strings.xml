@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Nie udało się wczytać więcej komentarzy</string>
     <string name="comments_hide_replies">Ukryj odpowiedzi</string>
     <string name="home_music_charts">Listy przebojów</string>
+    <string name="home_all_music">Cała muzyka</string>
+    <string name="home_new_releases">Nowości wydawnicze</string>
+    <string name="home_moods_and_genres">Nastroje i gatunki</string>
+    <string name="home_live_for_you">Na żywo dla Ciebie</string>
+    <string name="home_listen_again">Słuchaj ponownie</string>
+    <string name="home_new_to_you">Nowe dla Ciebie</string>
+    <string name="ui_trending">Na czasie</string>
     <string name="home_popular_gaming">Na czasie w grach</string>
     <string name="home_popular_sports">Na czasie w sporcie</string>
     <string name="home_top_news">Najważniejsze wiadomości</string>

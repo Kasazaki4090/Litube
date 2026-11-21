@@ -133,7 +133,9 @@ class MediaLibraryRepository(private val client: MediaClient, private val local:
 
 class MediaSubscriptionsRepository(private val client: MediaClient,
     private val now: () -> Long = System::currentTimeMillis,
-    private val avatars: MediaAvatarDirectory? = null) : SubscriptionsRepository {
+    private val avatars: MediaAvatarDirectory? = null,
+    /** Device watch positions keyed by videoId; the subscription browse carries no progress. */
+    private val deviceProgress: (suspend () -> Map<String, Float>)? = null) : SubscriptionsRepository {
     private val menus = DeferredMenuCache(now)
     private val initialBrowse = SharedSubscriptionsBrowse(now)
     // Today/Posts have no server-side lane: the subscriptions browse only filters by params we
@@ -145,11 +147,31 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
         SubscriptionsFilter.Unwatched,
         SubscriptionsFilter.Live,
     )
+    // The request never depends on the filter, so pages load unfiltered and the
+    // filter runs after device progress has been joined in.
     override suspend fun subscriptions(filter: SubscriptionsFilter, continuation: String?): SubscriptionsPage =
-        subscriptionPage(filter, continuation, null)
+        applyFilter(subscriptionPage(SubscriptionsFilter.All, continuation, null), filter)
 
     override suspend fun channelSubscriptions(channel: SubscribedChannel, filter: SubscriptionsFilter,
-                                             continuation: String?): SubscriptionsPage = subscriptionPage(filter, continuation, channel)
+                                             continuation: String?): SubscriptionsPage =
+        applyFilter(subscriptionPage(SubscriptionsFilter.All, continuation, channel), filter)
+
+    private suspend fun applyFilter(page: SubscriptionsPage, filter: SubscriptionsFilter): SubscriptionsPage {
+        val provider = deviceProgress
+        val progress = if (provider == null || MediaSession.privateBrowsing()) emptyMap()
+            else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { provider() }
+        return page.copy(items = filtered(filter, page.items.map {
+            if (it.progress == null) it.copy(progress = progress[it.id]) else it
+        }))
+    }
+
+    private fun filtered(filter: SubscriptionsFilter, videos: List<com.hhst.youtubelite.home.domain.FeedItem.Video>) = when (filter) {
+        SubscriptionsFilter.Latest -> SubscriptionsSort.sortByLatest(videos)
+        SubscriptionsFilter.Live -> videos.filter { it.live }
+        SubscriptionsFilter.Unwatched -> videos.filter { it.progress == null || it.progress < 0.05f }
+        SubscriptionsFilter.ContinueWatching -> videos.filter { (it.progress ?: 0f) in 0.05f..0.95f }
+        else -> videos
+    }
 
     private suspend fun subscriptionPage(filter: SubscriptionsFilter, continuation: String?,
                                          channel: SubscribedChannel?): SubscriptionsPage {
@@ -171,13 +193,7 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
             if (channel != null && (video.channelId.isBlank() || video.channelId == channel.channelId)) video.copy(channelId = channel.channelId,
                 author = video.author.ifBlank { channel.name }, avatar = video.avatar ?: channel.avatar) else video
         }.filter { channel == null || it.channelId == channel.channelId }
-        return SubscriptionsPage(when (filter) {
-            SubscriptionsFilter.Latest -> SubscriptionsSort.sortByLatest(videos)
-            SubscriptionsFilter.Live -> videos.filter { it.live }
-            SubscriptionsFilter.Unwatched -> videos.filter { it.progress == null || it.progress < 0.05f }
-            SubscriptionsFilter.ContinueWatching -> videos.filter { (it.progress ?: 0f) in 0.05f..0.95f }
-            else -> videos
-        }, emptyList(), page.nextKey)
+        return SubscriptionsPage(filtered(filter, videos), emptyList(), page.nextKey)
     }
 
     // The channel guide is its own read: a rejected guide request must not erase a usable feed.

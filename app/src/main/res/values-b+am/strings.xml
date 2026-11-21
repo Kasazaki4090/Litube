@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">ተጨማሪ አስተያየቶችን መጫን አልተቻለም</string>
     <string name="comments_hide_replies">መልሶችን ደብቅ</string>
     <string name="home_music_charts">የሙዚቃ ዝርዝሮች</string>
+    <string name="home_all_music">ሁሉም ሙዚቃ</string>
+    <string name="home_new_releases">አዳዲስ ወጪዎች</string>
+    <string name="home_moods_and_genres">ህመሞች እና ዘውጎች</string>
+    <string name="home_live_for_you">ለእርስዎ በቀጥታ</string>
+    <string name="home_listen_again">እንደገና ያዳምጡ</string>
+    <string name="home_new_to_you">ለእርስዎ አዲስ</string>
+    <string name="ui_trending">በትረንድ</string>
     <string name="home_popular_gaming">በጨዋታዎች ታዋቂ</string>
     <string name="home_popular_sports">በስፖርት ታዋቂ</string>
     <string name="home_top_news">ዋና ዜናዎች</string>

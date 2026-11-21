@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Lama soo dejisan faallooyin dheeraad ah</string>
     <string name="comments_hide_replies">Qari jawaabaha</string>
     <string name="home_music_charts">Jaantusyada muusiga</string>
+    <string name="home_all_music">Muusiga oo dhan</string>
+    <string name="home_new_releases">Soo bixitaan cusub</string>
+    <string name="home_moods_and_genres">Dareemo iyo noocyo</string>
+    <string name="home_live_for_you">Si toos ah kuu</string>
+    <string name="home_listen_again">Mar kale dhageyso</string>
+    <string name="home_new_to_you">Cusub adiga</string>
+    <string name="ui_trending">Waxa caan ah</string>
     <string name="home_popular_gaming">Ciyaaraha caanka ah</string>
     <string name="home_popular_sports">Isboortiga caanka ah</string>
     <string name="home_top_news">Wararka ugu waaweyn</string>

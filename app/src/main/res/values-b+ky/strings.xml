@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Дагы пикирлерди жүктөө мүмкүн болбоду</string>
     <string name="comments_hide_replies">Жоопторду жашыруу</string>
     <string name="home_music_charts">Музыка чарттары</string>
+    <string name="home_all_music">Бардык музыка</string>
+    <string name="home_new_releases">Жаңы чыгаруулар</string>
+    <string name="home_moods_and_genres">Маанай жана жанрлар</string>
+    <string name="home_live_for_you">Сизге түз эфирде</string>
+    <string name="home_listen_again">Кайра угуңуз</string>
+    <string name="home_new_to_you">Сизге жаңы</string>
+    <string name="ui_trending">Трендде</string>
     <string name="home_popular_gaming">Оюндардагы тренддер</string>
     <string name="home_popular_sports">Спорттогу тренддер</string>
     <string name="home_top_news">Башкы жаңылыктар</string>

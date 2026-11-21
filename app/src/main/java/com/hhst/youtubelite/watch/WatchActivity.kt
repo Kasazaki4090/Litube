@@ -446,7 +446,7 @@ class WatchActivity : com.hhst.youtubelite.player.PlaybackActivity(), com.hhst.y
                     state.commentsOpen && !fullscreen -> closeComments()
                     else -> when (PlayerUi.nextBackStep(playerState.locked, fullscreen)) {
                         PlayerUi.BackStep.Unlock -> playerViewModel.setLocked(false)
-                        PlayerUi.BackStep.ExitFullscreen -> playerViewModel.setFullscreen(false)
+                        PlayerUi.BackStep.ExitFullscreen -> playerViewModel.exitFullscreenManually()
                         PlayerUi.BackStep.BrowserBack -> finish()
                     }
                 }

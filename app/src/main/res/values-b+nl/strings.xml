@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Meer reacties kunnen niet worden geladen</string>
     <string name="comments_hide_replies">Antwoorden verbergen</string>
     <string name="home_music_charts">Muzieklijsten</string>
+    <string name="home_all_music">Alle muziek</string>
+    <string name="home_new_releases">Nieuwe releases</string>
+    <string name="home_moods_and_genres">Stemmingen en genres</string>
+    <string name="home_live_for_you">Live voor jou</string>
+    <string name="home_listen_again">Luister opnieuw</string>
+    <string name="home_new_to_you">Nieuw voor jou</string>
+    <string name="ui_trending">Trending</string>
     <string name="home_popular_gaming">Trending in gaming</string>
     <string name="home_popular_sports">Trending in sport</string>
     <string name="home_top_news">Belangrijkste nieuws</string>

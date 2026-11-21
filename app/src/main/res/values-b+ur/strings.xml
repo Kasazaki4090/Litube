@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">مزید تبصرے لوڈ نہیں ہو سکے</string>
     <string name="comments_hide_replies">جوابات چھپائیں</string>
     <string name="home_music_charts">موسیقی کے چارٹس</string>
+    <string name="home_all_music">تمام موسیقی</string>
+    <string name="home_new_releases">نئی ریلیزیں</string>
+    <string name="home_moods_and_genres">موڈ اور صنفیں</string>
+    <string name="home_live_for_you">آپ کے لیے براہ راست</string>
+    <string name="home_listen_again">دوبارہ سنیں</string>
+    <string name="home_new_to_you">آپ کے لیے نیا</string>
+    <string name="ui_trending">رجحان</string>
     <string name="home_popular_gaming">گیمنگ میں مقبول</string>
     <string name="home_popular_sports">کھیلوں میں مقبول</string>
     <string name="home_top_news">اہم خبریں</string>

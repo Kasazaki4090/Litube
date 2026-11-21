@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Nuk mund të ngarkoheshin më shumë komente</string>
     <string name="comments_hide_replies">Fshih përgjigjet</string>
     <string name="home_music_charts">Klasifikime muzikore</string>
+    <string name="home_all_music">E gjithë muzika</string>
+    <string name="home_new_releases">Lirime të reja</string>
+    <string name="home_moods_and_genres">Gjendje dhe zhanre</string>
+    <string name="home_live_for_you">Live për ty</string>
+    <string name="home_listen_again">Dëgjo sërish</string>
+    <string name="home_new_to_you">Të reja për ty</string>
+    <string name="ui_trending">Në trend</string>
     <string name="home_popular_gaming">Në trend në lojëra</string>
     <string name="home_popular_sports">Në trend në sport</string>
     <string name="home_top_news">Lajmet kryesore</string>

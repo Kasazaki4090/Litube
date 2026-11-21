@@ -380,6 +380,13 @@
     <string name="comments_load_more_failed">تعذّر تحميل المزيد من التعليقات</string>
     <string name="comments_hide_replies">إخفاء الردود</string>
     <string name="home_music_charts">قوائم الموسيقى</string>
+    <string name="home_all_music">كل الموسيقى</string>
+    <string name="home_new_releases">إصدارات جديدة</string>
+    <string name="home_moods_and_genres">الأمزجة والأنواع</string>
+    <string name="home_live_for_you">بث مباشر لك</string>
+    <string name="home_listen_again">استمع مجددًا</string>
+    <string name="home_new_to_you">جديد عليك</string>
+    <string name="ui_trending">رائج</string>
     <string name="home_popular_gaming">الرائج في الألعاب</string>
     <string name="home_popular_sports">الرائج في الرياضة</string>
     <string name="home_top_news">أهم الأخبار</string>

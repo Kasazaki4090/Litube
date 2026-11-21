@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Ayikwazi ukulayisha amazwana eminye</string>
     <string name="comments_hide_replies">Fihla izimpendulo</string>
     <string name="home_music_charts">Amashadi omculo</string>
+    <string name="home_all_music">Umculo wonke</string>
+    <string name="home_new_releases">Okukhishwe muva nje</string>
+    <string name="home_moods_and_genres">Imizwa nezinhlobo</string>
+    <string name="home_live_for_you">Buka ngqo kuwena</string>
+    <string name="home_listen_again">Lalela futhi</string>
+    <string name="home_new_to_you">Okusha kuwe</string>
+    <string name="ui_trending">Kuduma manje</string>
     <string name="home_popular_gaming">Okudumile emidlalweni yevidiyo</string>
     <string name="home_popular_sports">Okudumile kwezemidlalo</string>
     <string name="home_top_news">Izindaba eziphambili</string>

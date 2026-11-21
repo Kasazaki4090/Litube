@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Boshqa izohlarni yuklab bo‘lmadi</string>
     <string name="comments_hide_replies">Javoblarni yashirish</string>
     <string name="home_music_charts">Musiqa chartlari</string>
+    <string name="home_all_music">Barcha musiqa</string>
+    <string name="home_new_releases">Yangi relizlar</string>
+    <string name="home_moods_and_genres">Kayfiyat va janrlar</string>
+    <string name="home_live_for_you">Siz uchun jonli efirda</string>
+    <string name="home_listen_again">Yana tinglang</string>
+    <string name="home_new_to_you">Sizga yangi</string>
+    <string name="ui_trending">Trendda</string>
     <string name="home_popular_gaming">Oʻyinlarda trendda</string>
     <string name="home_popular_sports">Sportda trendda</string>
     <string name="home_top_news">Asosiy yangiliklar</string>

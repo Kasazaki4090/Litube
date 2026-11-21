@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Tidak dapat memuatkan lebih banyak komen</string>
     <string name="comments_hide_replies">Sembunyikan balasan</string>
     <string name="home_music_charts">Carta muzik</string>
+    <string name="home_all_music">Semua muzik</string>
+    <string name="home_new_releases">Keluaran baharu</string>
+    <string name="home_moods_and_genres">Mood dan genre</string>
+    <string name="home_live_for_you">Langsung untuk anda</string>
+    <string name="home_listen_again">Dengar sekali lagi</string>
+    <string name="home_new_to_you">Baharu untuk anda</string>
+    <string name="ui_trending">Trending</string>
     <string name="home_popular_gaming">Sohor kini dalam permainan</string>
     <string name="home_popular_sports">Sohor kini dalam sukan</string>
     <string name="home_top_news">Berita utama</string>

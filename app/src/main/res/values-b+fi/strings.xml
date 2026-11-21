@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Lisää kommentteja ei voitu ladata</string>
     <string name="comments_hide_replies">Piilota vastaukset</string>
     <string name="home_music_charts">Musiikkilistat</string>
+    <string name="home_all_music">Kaikki musiikki</string>
+    <string name="home_new_releases">Uudet julkaisut</string>
+    <string name="home_moods_and_genres">Mielialat ja genret</string>
+    <string name="home_live_for_you">Livenä sinulle</string>
+    <string name="home_listen_again">Kuuntele uudelleen</string>
+    <string name="home_new_to_you">Uutta sinulle</string>
+    <string name="ui_trending">Nousussa</string>
     <string name="home_popular_gaming">Suosittua peleissä</string>
     <string name="home_popular_sports">Suosittua urheilussa</string>
     <string name="home_top_news">Pääuutiset</string>

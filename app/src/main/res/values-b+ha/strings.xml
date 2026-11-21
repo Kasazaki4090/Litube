@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">An kasa ɗora ƙarin sharhi</string>
     <string name="comments_hide_replies">Boye amsoshi</string>
     <string name="home_music_charts">Jadawalin kiɗa</string>
+    <string name="home_all_music">Duk kiɗa</string>
+    <string name="home_new_releases">Sabbin saki</string>
+    <string name="home_moods_and_genres">Yanayi da nau\'ikan kiɗa</string>
+    <string name="home_live_for_you">Kai tsaye muku</string>
+    <string name="home_listen_again">Sake saurare</string>
+    <string name="home_new_to_you">Sabo maka</string>
+    <string name="ui_trending">Abin da ke yaduwa</string>
     <string name="home_popular_gaming">Wasannin da suka yi fice</string>
     <string name="home_popular_sports">Wasannin motsa jiki da suka yi fice</string>
     <string name="home_top_news">Manyan labarai</string>

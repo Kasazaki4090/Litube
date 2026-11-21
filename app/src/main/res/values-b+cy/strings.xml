@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Methu llwytho mwy o sylwadau</string>
     <string name="comments_hide_replies">Cuddio atebion</string>
     <string name="home_music_charts">Siartiau cerddoriaeth</string>
+    <string name="home_all_music">Pob cerddoriaeth</string>
+    <string name="home_new_releases">Rhyddhadau newydd</string>
+    <string name="home_moods_and_genres">Sylweddau a genresau</string>
+    <string name="home_live_for_you">Yn fyw i ti</string>
+    <string name="home_listen_again">Gwrando eto</string>
+    <string name="home_new_to_you">Newydd i ti</string>
+    <string name="ui_trending">Tueddiadau</string>
     <string name="home_popular_gaming">Yn boblogaidd mewn gemau</string>
     <string name="home_popular_sports">Yn boblogaidd mewn chwaraeon</string>
     <string name="home_top_news">Prif newyddion</string>

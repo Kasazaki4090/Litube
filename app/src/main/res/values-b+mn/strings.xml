@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Нэмэлт сэтгэгдэл ачаалж чадсангүй</string>
     <string name="comments_hide_replies">Хариултыг нуух</string>
     <string name="home_music_charts">Хөгжмийн жагсаалт</string>
+    <string name="home_all_music">Бүх хөгжим</string>
+    <string name="home_new_releases">Шинэ гараалууд</string>
+    <string name="home_moods_and_genres">Сэтгэл санаа ба төрлүүд</string>
+    <string name="home_live_for_you">Танд зориулсан шууд</string>
+    <string name="home_listen_again">Дахин сонсоно уу</string>
+    <string name="home_new_to_you">Танд зориулсан шинэ</string>
+    <string name="ui_trending">Тренд</string>
     <string name="home_popular_gaming">Тоглоомын чиг хандлага</string>
     <string name="home_popular_sports">Спортын чиг хандлага</string>
     <string name="home_top_news">Онцлох мэдээ</string>

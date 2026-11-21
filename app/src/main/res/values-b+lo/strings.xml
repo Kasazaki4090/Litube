@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">ບໍ່ສາມາດໂຫຼດຄວາມຄິດເຫັນເພີ່ມເຕີມໄດ້</string>
     <string name="comments_hide_replies">ເຊື່ອງການຕອບ</string>
     <string name="home_music_charts">ອັນດັບເພງ</string>
+    <string name="home_all_music">ດົນຕີທັງໝົດ</string>
+    <string name="home_new_releases">ວາງຈຳໜ່າຍໃໝ່</string>
+    <string name="home_moods_and_genres">ອາລົມ ແລະ ແນວທາງ</string>
+    <string name="home_live_for_you">ສົດສຳລັບທ່ານ</string>
+    <string name="home_listen_again">ຟັງອີກຄັ້ງ</string>
+    <string name="home_new_to_you">ໃໝ່ສຳລັບທ່ານ</string>
+    <string name="ui_trending">ຍອດນິຍົມ</string>
     <string name="home_popular_gaming">ເກມທີ່ກຳລັງນິຍົມ</string>
     <string name="home_popular_sports">ກິລາທີ່ກຳລັງນິຍົມ</string>
     <string name="home_top_news">ຂ່າວເດັ່ນ</string>

@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Ekki tókst að hlaða inn fleiri athugasemdum</string>
     <string name="comments_hide_replies">Fela svör</string>
     <string name="home_music_charts">Vinsældalistar tónlistar</string>
+    <string name="home_all_music">Öll tónlist</string>
+    <string name="home_new_releases">Nýjar útgáfur</string>
+    <string name="home_moods_and_genres">Stemningar og tegundir</string>
+    <string name="home_live_for_you">Í beinni fyrir þig</string>
+    <string name="home_listen_again">Heyddu aftur</string>
+    <string name="home_new_to_you">Nýtt fyrir þig</string>
+    <string name="ui_trending">Vinsælt núna</string>
     <string name="home_popular_gaming">Vinsælt í leikjum</string>
     <string name="home_popular_sports">Vinsælt í íþróttum</string>
     <string name="home_top_news">Helstu fréttir</string>

@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Det gick inte att läsa in fler kommentarer</string>
     <string name="comments_hide_replies">Dölj svar</string>
     <string name="home_music_charts">Musiklistor</string>
+    <string name="home_all_music">All musik</string>
+    <string name="home_new_releases">Nya släpp</string>
+    <string name="home_moods_and_genres">Stämningar och genrer</string>
+    <string name="home_live_for_you">Live för dig</string>
+    <string name="home_listen_again">Lyssna igen</string>
+    <string name="home_new_to_you">Nytt för dig</string>
+    <string name="ui_trending">Trendar</string>
     <string name="home_popular_gaming">Populärt inom gaming</string>
     <string name="home_popular_sports">Populärt inom sport</string>
     <string name="home_top_news">Toppnyheter</string>

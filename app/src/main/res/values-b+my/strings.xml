@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">နောက်ထပ် ကွမ်တင်များ ဖော်ပြ၍ မရပါ</string>
     <string name="comments_hide_replies">ပြန်ကြားချက်များ ဖျောက်ရန်</string>
     <string name="home_music_charts">ဂီတဇယားများ</string>
+    <string name="home_all_music">ဂီတအားလုံး</string>
+    <string name="home_new_releases">အသစ်ထုတ်လွှင့်မှုများ</string>
+    <string name="home_moods_and_genres">စိတ်ခံစားမှုနှင့် အမျိုးအစားများ</string>
+    <string name="home_live_for_you">သင့်အတွက် တိုက်ရိုက်</string>
+    <string name="home_listen_again">ပြန်နာဆော့ပါ</string>
+    <string name="home_new_to_you">သင့်အတွက် အသစ်</string>
+    <string name="ui_trending">ခေတ်စားနေသည်</string>
     <string name="home_popular_gaming">လူကြိုက်များသော ဂိမ်းများ</string>
     <string name="home_popular_sports">လူကြိုက်များသော အားကစားများ</string>
     <string name="home_top_news">ထိပ်တန်းသတင်းများ</string>

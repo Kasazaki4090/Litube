@@ -384,6 +384,13 @@
     <string name="comments_load_more_failed">无法加载更多评论</string>
     <string name="comments_hide_replies">收起回复</string>
     <string name="home_music_charts">音乐榜单</string>
+    <string name="home_all_music">全部音乐</string>
+    <string name="home_new_releases">新发行</string>
+    <string name="home_moods_and_genres">心情和流派</string>
+    <string name="home_live_for_you">专属直播</string>
+    <string name="home_listen_again">再次收听</string>
+    <string name="home_new_to_you">新鲜推荐</string>
+    <string name="ui_trending">热门趋势</string>
     <string name="home_popular_gaming">游戏热门</string>
     <string name="home_popular_sports">体育热门</string>
     <string name="home_top_news">新闻热点</string>

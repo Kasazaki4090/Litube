@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Hindi ma-load ang higit pang mga komento</string>
     <string name="comments_hide_replies">Itago ang mga tugon</string>
     <string name="home_music_charts">Mga chart ng musika</string>
+    <string name="home_all_music">Lahat ng musika</string>
+    <string name="home_new_releases">Mga bagong labas</string>
+    <string name="home_moods_and_genres">Moods at genres</string>
+    <string name="home_live_for_you">Live para sa iyo</string>
+    <string name="home_listen_again">Pakinggan muli</string>
+    <string name="home_new_to_you">Bago sa iyo</string>
+    <string name="ui_trending">Trending</string>
     <string name="home_popular_gaming">Trending sa gaming</string>
     <string name="home_popular_sports">Trending sa sports</string>
     <string name="home_top_news">Mga pangunahing balita</string>

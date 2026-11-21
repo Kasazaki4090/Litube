@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">დამატებითი კომენტარების ჩატვირთვა ვერ მოხერხდა</string>
     <string name="comments_hide_replies">პასუხების დამალვა</string>
     <string name="home_music_charts">მუსიკალური ჩარტები</string>
+    <string name="home_all_music">მთელი მუსიკა</string>
+    <string name="home_new_releases">ახალი გამოცემები</string>
+    <string name="home_moods_and_genres">განწყობები და ჟანრები</string>
+    <string name="home_live_for_you">პირდაპირ ეთერში შენთვის</string>
+    <string name="home_listen_again">მოისმინე ხელახლა</string>
+    <string name="home_new_to_you">ახალი შენთვის</string>
+    <string name="ui_trending">ტრენდული</string>
     <string name="home_popular_gaming">პოპულარული თამაშებში</string>
     <string name="home_popular_sports">პოპულარული სპორტში</string>
     <string name="home_top_news">მთავარი ამბები</string>

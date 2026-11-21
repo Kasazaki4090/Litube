@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">കൂടുതൽ അഭിപ്രായങ്ങൾ ലോഡ് ചെയ്യാനായില്ല</string>
     <string name="comments_hide_replies">മറുപടികൾ മറയ്ക്കുക</string>
     <string name="home_music_charts">സംഗീത ചാർട്ടുകൾ</string>
+    <string name="home_all_music">എല്ലാ സംഗീതവും</string>
+    <string name="home_new_releases">പുതിയ റിലീസുകൾ</string>
+    <string name="home_moods_and_genres">മൂഡുകളും ശൈലികളും</string>
+    <string name="home_live_for_you">നിങ്ങൾക്കായി ലൈവ്</string>
+    <string name="home_listen_again">വീണ്ടും കേൾക്കുക</string>
+    <string name="home_new_to_you">നിങ്ങൾക്കായി പുത്തൻ</string>
+    <string name="ui_trending">ട്രെൻഡിംഗ്</string>
     <string name="home_popular_gaming">ഗെയിമിംഗിൽ ട്രെൻഡിംഗ്</string>
     <string name="home_popular_sports">കായികരംഗത്ത് ട്രെൻഡിംഗ്</string>
     <string name="home_top_news">പ്രധാന വാർത്തകൾ</string>

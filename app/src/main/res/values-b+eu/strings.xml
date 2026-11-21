@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Ezin izan dira iruzkin gehiago kargatu</string>
     <string name="comments_hide_replies">Ezkutatu erantzunak</string>
     <string name="home_music_charts">Musika-zerrendak</string>
+    <string name="home_all_music">Musika guztia</string>
+    <string name="home_new_releases">Argitalpen berriak</string>
+    <string name="home_moods_and_genres">Animak eta generoak</string>
+    <string name="home_live_for_you">Zuretzat zuzenean</string>
+    <string name="home_listen_again">Entzun berriro</string>
+    <string name="home_new_to_you">Zuretzat berria</string>
+    <string name="ui_trending">Joeran</string>
     <string name="home_popular_gaming">Joerak jokoetan</string>
     <string name="home_popular_sports">Joerak kiroletan</string>
     <string name="home_top_news">Albiste nagusiak</string>

@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Gagal ngamuat komentar séjénna</string>
     <string name="comments_hide_replies">Sumputkeun wangsulan</string>
     <string name="home_music_charts">Tangga musik</string>
+    <string name="home_all_music">Sadaya musik</string>
+    <string name="home_new_releases">Rilis anyar</string>
+    <string name="home_moods_and_genres">Suasana sareng genre</string>
+    <string name="home_live_for_you">Live pikeun anjeun</string>
+    <string name="home_listen_again">Dengekeun deui</string>
+    <string name="home_new_to_you">Énggal pikeun anjeun</string>
+    <string name="ui_trending">Tren</string>
     <string name="home_popular_gaming">Populér dina kaulinan</string>
     <string name="home_popular_sports">Populér dina olahraga</string>
     <string name="home_top_news">Warta utama</string>

@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Nevarēja ielādēt vairāk komentāru</string>
     <string name="comments_hide_replies">Paslēpt atbildes</string>
     <string name="home_music_charts">Mūzikas topi</string>
+    <string name="home_all_music">Visa mūzika</string>
+    <string name="home_new_releases">Jauni izdevumi</string>
+    <string name="home_moods_and_genres">Noskaņas un žanri</string>
+    <string name="home_live_for_you">Tiešraidē jums</string>
+    <string name="home_listen_again">Klausieties vēlreiz</string>
+    <string name="home_new_to_you">Jauns jums</string>
+    <string name="ui_trending">Topā</string>
     <string name="home_popular_gaming">Populāri spēlēs</string>
     <string name="home_popular_sports">Populāri sportā</string>
     <string name="home_top_news">Galvenās ziņas</string>

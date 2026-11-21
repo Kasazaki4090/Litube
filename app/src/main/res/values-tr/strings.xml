@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Diğer yorumlar yüklenemedi</string>
     <string name="comments_hide_replies">Yanıtları gizle</string>
     <string name="home_music_charts">Müzik listeleri</string>
+    <string name="home_all_music">Tüm müzikler</string>
+    <string name="home_new_releases">Yeni çıkanlar</string>
+    <string name="home_moods_and_genres">Ruh Halleri ve Türler</string>
+    <string name="home_live_for_you">Senin için canlı</string>
+    <string name="home_listen_again">Tekrar dinle</string>
+    <string name="home_new_to_you">Sana yeni</string>
+    <string name="ui_trending">Trend</string>
     <string name="home_popular_gaming">Oyunlarda trendler</string>
     <string name="home_popular_sports">Sporda trendler</string>
     <string name="home_top_news">Öne çıkan haberler</string>

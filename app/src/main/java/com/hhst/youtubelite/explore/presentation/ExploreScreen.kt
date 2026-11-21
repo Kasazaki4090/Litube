@@ -54,6 +54,7 @@ import com.hhst.youtubelite.library.presentation.LibraryError
 import com.hhst.youtubelite.ui.design.AppIconButton
 import com.hhst.youtubelite.ui.design.AppIcon
 import com.hhst.youtubelite.ui.design.AppText
+import com.hhst.youtubelite.ui.design.serverShelfTitle
 import com.hhst.youtubelite.ui.design.DesignTokens
 import com.hhst.youtubelite.ui.design.VerificationCard
 import com.hhst.youtubelite.ui.design.appDescription
@@ -205,7 +206,8 @@ private fun SectionedContainer(category: ExploreCategory, content: ExploreConten
             }
             item(key = "section-$index", contentType = "section-header") {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, bottom = 8.dp).testTag("explore-section-${index}-title")) {
-                    AppText(section.title ?: stringResource(R.string.a11y_explore), size = 18, line = 24, weight = FontWeight.Bold)
+                    AppText(section.title?.let { serverShelfTitle(it) }
+                        ?: stringResource(R.string.a11y_explore), size = 18, line = 24, weight = FontWeight.Bold)
                 }
             }
             item(key = "carousel-$index", contentType = "carousel") {

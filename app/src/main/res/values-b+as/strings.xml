@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">অধিক মন্তব্য লোড কৰিব নোৱাৰিলে</string>
     <string name="comments_hide_replies">উত্তৰ লুকাওক</string>
     <string name="home_music_charts">সংগীতৰ তালিকা</string>
+    <string name="home_all_music">সকলো সংগীত</string>
+    <string name="home_new_releases">নতুন প্ৰকাশন</string>
+    <string name="home_moods_and_genres">মুড আৰু শৈলী</string>
+    <string name="home_live_for_you">আপোনাৰ বাবে লাইভ</string>
+    <string name="home_listen_again">পুনৰ শুনক</string>
+    <string name="home_new_to_you">আপোনাৰ বাবে নতুন</string>
+    <string name="ui_trending">প্ৰৱণতা</string>
     <string name="home_popular_gaming">গেমিংত জনপ্ৰিয়</string>
     <string name="home_popular_sports">ক্ৰীড়াত জনপ্ৰিয়</string>
     <string name="home_top_news">মুখ্য বাতৰি</string>

@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">További hozzászólások betöltése sikertelen</string>
     <string name="comments_hide_replies">Válaszok elrejtése</string>
     <string name="home_music_charts">Zenei toplisták</string>
+    <string name="home_all_music">Összes zene</string>
+    <string name="home_new_releases">Új megjelenések</string>
+    <string name="home_moods_and_genres">Hangulatok és műfajok</string>
+    <string name="home_live_for_you">Élőben neked</string>
+    <string name="home_listen_again">Hallgasd újra</string>
+    <string name="home_new_to_you">Újdonságok neked</string>
+    <string name="ui_trending">Trendi</string>
     <string name="home_popular_gaming">Népszerű a játékokban</string>
     <string name="home_popular_sports">Népszerű a sportban</string>
     <string name="home_top_news">Vezető hírek</string>

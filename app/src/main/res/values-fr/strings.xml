@@ -377,6 +377,13 @@
     <string name="comments_load_more_failed">Impossible de charger d\'autres commentaires</string>
     <string name="comments_hide_replies">Masquer les réponses</string>
     <string name="home_music_charts">Classements musicaux</string>
+    <string name="home_all_music">Toute la musique</string>
+    <string name="home_new_releases">Nouveautés</string>
+    <string name="home_moods_and_genres">Ambiances et genres</string>
+    <string name="home_live_for_you">En direct pour vous</string>
+    <string name="home_listen_again">Réécouter</string>
+    <string name="home_new_to_you">Nouveau pour vous</string>
+    <string name="ui_trending">Tendances</string>
     <string name="home_popular_gaming">Tendances jeux vidéo</string>
     <string name="home_popular_sports">Tendances sport</string>
     <string name="home_top_news">Actualités à la une</string>

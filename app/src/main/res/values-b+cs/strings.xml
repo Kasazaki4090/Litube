@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Další komentáře se nepodařilo načíst</string>
     <string name="comments_hide_replies">Skrýt odpovědi</string>
     <string name="home_music_charts">Hudební žebříčky</string>
+    <string name="home_all_music">Všechna hudba</string>
+    <string name="home_new_releases">Novinky</string>
+    <string name="home_moods_and_genres">Nálady a žánry</string>
+    <string name="home_live_for_you">Živě pro vás</string>
+    <string name="home_listen_again">Poslechnout znovu</string>
+    <string name="home_new_to_you">Nové pro vás</string>
+    <string name="ui_trending">Trendy</string>
     <string name="home_popular_gaming">Trendy v hrách</string>
     <string name="home_popular_sports">Trendy ve sportu</string>
     <string name="home_top_news">Hlavní zprávy</string>

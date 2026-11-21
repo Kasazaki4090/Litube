@@ -380,6 +380,13 @@
     <string name="comments_load_more_failed">Weitere Kommentare konnten nicht geladen werden</string>
     <string name="comments_hide_replies">Antworten ausblenden</string>
     <string name="home_music_charts">Musikcharts</string>
+    <string name="home_all_music">Alle Songs</string>
+    <string name="home_new_releases">Neuerscheinungen</string>
+    <string name="home_moods_and_genres">Stimmungen und Genres</string>
+    <string name="home_live_for_you">Live für dich</string>
+    <string name="home_listen_again">Nochmal hören</string>
+    <string name="home_new_to_you">Neu für dich</string>
+    <string name="ui_trending">Im Trend</string>
     <string name="home_popular_gaming">Gaming-Trends</string>
     <string name="home_popular_sports">Sport-Trends</string>
     <string name="home_top_news">Top-Nachrichten</string>

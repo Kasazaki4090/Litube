@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Níorbh fhéidir níos mó tuairimí a lódáil</string>
     <string name="comments_hide_replies">Folaigh freagraí</string>
     <string name="home_music_charts">Cairteacha ceoil</string>
+    <string name="home_all_music">Gach ceol</string>
+    <string name="home_new_releases">Eisiúintí nua</string>
+    <string name="home_moods_and_genres">Foisí agus géanraí</string>
+    <string name="home_live_for_you">Beo duit</string>
+    <string name="home_listen_again">Éist arís</string>
+    <string name="home_new_to_you">Nua duit</string>
+    <string name="ui_trending">Ag treandail</string>
     <string name="home_popular_gaming">Ag treochtáil i gcluichí</string>
     <string name="home_popular_sports">Ag treochtáil sa spórt</string>
     <string name="home_top_news">Príomhnuacht</string>

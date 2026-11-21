@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Още коментари не можаха да се заредят</string>
     <string name="comments_hide_replies">Скриване на отговорите</string>
     <string name="home_music_charts">Музикални класации</string>
+    <string name="home_all_music">Всичка музика</string>
+    <string name="home_new_releases">Нови издания</string>
+    <string name="home_moods_and_genres">Настроения и жанрове</string>
+    <string name="home_live_for_you">На живо за вас</string>
+    <string name="home_listen_again">Чуйте отново</string>
+    <string name="home_new_to_you">Ново за вас</string>
+    <string name="ui_trending">Тенденции</string>
     <string name="home_popular_gaming">Популярно в игрите</string>
     <string name="home_popular_sports">Популярно в спорта</string>
     <string name="home_top_news">Водещи новини</string>

@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">بارگیری نظرات بیشتر ممکن نشد</string>
     <string name="comments_hide_replies">پنهان کردن پاسخ‌ها</string>
     <string name="home_music_charts">جدول‌های موسیقی</string>
+    <string name="home_all_music">همه موسیقی</string>
+    <string name="home_new_releases">تازه انتشارها</string>
+    <string name="home_moods_and_genres">حال و هوا و ژانرها</string>
+    <string name="home_live_for_you">پخش زنده برای شما</string>
+    <string name="home_listen_again">دوباره گوش دهید</string>
+    <string name="home_new_to_you">تازه برای شما</string>
+    <string name="ui_trending">ترند</string>
     <string name="home_popular_gaming">پرطرفدار در بازی‌ها</string>
     <string name="home_popular_sports">پرطرفدار در ورزش</string>
     <string name="home_top_news">مهم‌ترین اخبار</string>

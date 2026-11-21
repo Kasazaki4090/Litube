@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Қосымша пікірлерді жүктей алмады</string>
     <string name="comments_hide_replies">Жауаптарды жасыру</string>
     <string name="home_music_charts">Музыка чарттары</string>
+    <string name="home_all_music">Барлық музыка</string>
+    <string name="home_new_releases">Жаңа шығарылымдар</string>
+    <string name="home_moods_and_genres">Көңіл-күй мен жанрлар</string>
+    <string name="home_live_for_you">Сізге тікелей эфирде</string>
+    <string name="home_listen_again">Қайта тыңдаңыз</string>
+    <string name="home_new_to_you">Сізге жаңа</string>
+    <string name="ui_trending">Трендте</string>
     <string name="home_popular_gaming">Ойындардағы трендтер</string>
     <string name="home_popular_sports">Спорттағы трендтер</string>
     <string name="home_top_news">Басты жаңалықтар</string>

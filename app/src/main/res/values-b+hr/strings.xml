@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Nije moguće učitati još komentara</string>
     <string name="comments_hide_replies">Sakrij odgovore</string>
     <string name="home_music_charts">Glazbene ljestvice</string>
+    <string name="home_all_music">Sva glazba</string>
+    <string name="home_new_releases">Nova izdanja</string>
+    <string name="home_moods_and_genres">Raspoloženja i žanrovi</string>
+    <string name="home_live_for_you">Uživo za vas</string>
+    <string name="home_listen_again">Poslušajte ponovno</string>
+    <string name="home_new_to_you">Novo za vas</string>
+    <string name="ui_trending">U trendu</string>
     <string name="home_popular_gaming">Popularno u igrama</string>
     <string name="home_popular_sports">Popularno u sportu</string>
     <string name="home_top_news">Glavne vijesti</string>

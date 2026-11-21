@@ -351,7 +351,7 @@ private fun ChipStrip(selected: String, chips: List<String>, catalog: Boolean, o
             Box(Modifier.widthIn(min = 48.dp).clip(RoundedCornerShape(8.dp)).background(if (chip == selected) DesignTokens.Ink else DesignTokens.Surface)
                 .selectable(chip == selected, role = Role.Tab) { onAction(HomeAction.SelectChip(chip)) }.padding(horizontal = 12.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center) {
-                val label = if (!catalog) chip else when (HomeCatalog.forFilter(chip)) {
+                val label = if (!catalog) serverShelfTitle(chip) else when (HomeCatalog.forFilter(chip)) {
                     HomeCatalog.Popular -> stringResource(R.string.download_filter_all)
                     HomeCatalog.MusicCharts -> stringResource(R.string.home_music_charts)
                     HomeCatalog.Gaming -> stringResource(R.string.home_popular_gaming)

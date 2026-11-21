@@ -377,6 +377,13 @@
     <string name="comments_load_more_failed">Не удалось загрузить другие комментарии</string>
     <string name="comments_hide_replies">Скрыть ответы</string>
     <string name="home_music_charts">Музыкальные чарты</string>
+    <string name="home_all_music">Вся музыка</string>
+    <string name="home_new_releases">Новые релизы</string>
+    <string name="home_moods_and_genres">Настроения и жанры</string>
+    <string name="home_live_for_you">Прямые эфиры для вас</string>
+    <string name="home_listen_again">Слушать снова</string>
+    <string name="home_new_to_you">Новое для вас</string>
+    <string name="ui_trending">В тренде</string>
     <string name="home_popular_gaming">Популярное об играх</string>
     <string name="home_popular_sports">Популярное о спорте</string>
     <string name="home_top_news">Главные новости</string>

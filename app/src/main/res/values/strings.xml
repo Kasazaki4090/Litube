@@ -463,7 +463,14 @@
     <string name="settings_state_on">On</string>
     <string name="settings_state_off">Off</string>
     <string name="cast_searching">Searching…</string>
+    <string name="home_all_music">All music</string>
     <string name="home_music_charts">Music charts</string>
+    <string name="home_new_releases">New releases</string>
+    <string name="home_moods_and_genres">Moods &amp; genres</string>
+    <string name="home_live_for_you">Live for you</string>
+    <string name="home_listen_again">Listen again</string>
+    <string name="home_new_to_you">New to you</string>
+    <string name="ui_trending">Trending</string>
     <string name="home_popular_gaming">Trending in gaming</string>
     <string name="home_popular_sports">Trending in sports</string>
     <string name="home_top_news">Top news</string>

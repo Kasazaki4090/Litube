@@ -180,7 +180,17 @@ class PlayerWindowHost(
                 if (entryConfigurationOrientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
                     ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             } else entry ?: orientationBeforeGesture ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-        } else orientationBeforeGesture ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED).also {
+        } else orientationBeforeGesture ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED).let { restored ->
+            // Exiting a portrait-entry session back to a sensor-following mode keeps the
+            // current landscape while system auto-rotate is on and the phone lies sideways;
+            // pin portrait so one exit tap returns immediately. Tilt still enters fullscreen.
+            val followsSensor = restored == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED ||
+                restored == ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR ||
+                restored == ActivityInfo.SCREEN_ORIENTATION_USER ||
+                restored == ActivityInfo.SCREEN_ORIENTATION_SENSOR
+            if (followsSensor && entryConfigurationOrientation == android.content.res.Configuration.ORIENTATION_PORTRAIT)
+                ActivityInfo.SCREEN_ORIENTATION_PORTRAIT else restored
+        }.also {
             orientationBeforeGesture = null
         }
         if (act.requestedOrientation != orientation) act.requestedOrientation = orientation

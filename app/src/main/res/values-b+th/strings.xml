@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">โหลดความคิดเห็นเพิ่มเติมไม่สำเร็จ</string>
     <string name="comments_hide_replies">ซ่อนการตอบกลับ</string>
     <string name="home_music_charts">ชาร์ตเพลง</string>
+    <string name="home_all_music">เพลงทั้งหมด</string>
+    <string name="home_new_releases">ผลงานใหม่</string>
+    <string name="home_moods_and_genres">อารมณ์และแนวเพลง</string>
+    <string name="home_live_for_you">ถ่ายทอดสดสำหรับคุณ</string>
+    <string name="home_listen_again">ฟังอีกครั้ง</string>
+    <string name="home_new_to_you">สิ่งใหม่สำหรับคุณ</string>
+    <string name="ui_trending">กำลังมาแรง</string>
     <string name="home_popular_gaming">มาแรงในเกม</string>
     <string name="home_popular_sports">มาแรงในกีฬา</string>
     <string name="home_top_news">ข่าวเด่น</string>

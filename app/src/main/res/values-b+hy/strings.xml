@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Չհաջողվեց բեռնել ավելի շատ մեկնաբանություններ</string>
     <string name="comments_hide_replies">Թաքցնել պատասխանները</string>
     <string name="home_music_charts">Երաժշտական հիթ-շքերթներ</string>
+    <string name="home_all_music">Bolor yergaghtsakan</string>
+    <string name="home_new_releases">Nor tmaguacumq</string>
+    <string name="home_moods_and_genres">Yntatrutyunner yev janrer</string>
+    <string name="home_live_for_you">Ughir efir dzez hamar</string>
+    <string name="home_listen_again">Drancnum lsel</string>
+    <string name="home_new_to_you">Nov dzez hamar</string>
+    <string name="ui_trending">Trendayin</string>
     <string name="home_popular_gaming">Հանրաճանաչ խաղերում</string>
     <string name="home_popular_sports">Հանրաճանաչ սպորտում</string>
     <string name="home_top_news">Գլխավոր նորություններ</string>

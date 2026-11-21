@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Kon nie meer kommentare laai nie</string>
     <string name="comments_hide_replies">Versteek antwoorde</string>
     <string name="home_music_charts">Musiektrefferlyste</string>
+    <string name="home_all_music">Alle musiek</string>
+    <string name="home_new_releases">Nuwe vrystellings</string>
+    <string name="home_moods_and_genres">Stemmings en genres</string>
+    <string name="home_live_for_you">Lewendig vir jou</string>
+    <string name="home_listen_again">Luister weer</string>
+    <string name="home_new_to_you">Nuut vir jou</string>
+    <string name="ui_trending">Tendense</string>
     <string name="home_popular_gaming">Gewild in speletjies</string>
     <string name="home_popular_sports">Gewild in sport</string>
     <string name="home_top_news">Hoofnuus</string>

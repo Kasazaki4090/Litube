@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">មិនអាចផ្ទុកមតិយោបល់បន្ថែមបានទេ</string>
     <string name="comments_hide_replies">លាក់ការឆ្លើយតប</string>
     <string name="home_music_charts">តារាងតន្ត្រី</string>
+    <string name="home_all_music">តន្ត្រីទាំងអស់</string>
+    <string name="home_new_releases">ការចេញផ្សាយថ្មី</string>
+    <string name="home_moods_and_genres">បរិយាកាស និងប្រភេទ</string>
+    <string name="home_live_for_you">ផ្សាយផ្ទាល់សម្រាប់អ្នក</string>
+    <string name="home_listen_again">ស្ដាប់ម្ដងទៀត</string>
+    <string name="home_new_to_you">ថ្មីសម្រាប់អ្នក</string>
+    <string name="ui_trending">កំពុងនិយម</string>
     <string name="home_popular_gaming">ពេញនិយមក្នុងហ្គេម</string>
     <string name="home_popular_sports">ពេញនិយមក្នុងកីឡា</string>
     <string name="home_top_news">ព័ត៌មានសំខាន់ៗ</string>

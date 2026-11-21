@@ -200,6 +200,13 @@ class PlayerViewModel(
     /** Avoid rewriting the queue on every 4 Hz snapshot tick. */
     private var queuedSignature: String? = null
 
+    /**
+     * Video that was playing when the user manually queued items during its playback while it was
+     * not itself a queue member; its end may auto-advance into that queue (explicit intent, not a
+     * stale-queue hijack). Cleared on any video switch.
+     */
+    private var queuedDuringPlaybackVideoId: String? = null
+
     private var speedBeforeHold: Float? = null
 
     private val fullscreenState = FullscreenState()
@@ -677,6 +684,7 @@ class PlayerViewModel(
         if (kind != null) mediaKind = kind
         engine.setShortsMode(mediaKind == MediaKind.SHORTS)
         val switching = id != null && id != previousId
+        if (switching) queuedDuringPlaybackVideoId = null
         if (recordHistory && switching && previousKind == MediaKind.WATCH && previousId != null) {
             if (sessionTrail.lastOrNull() != previousId) sessionTrail.addLast(previousId)
             if (sessionTrail.size > MAX_SESSION_TRAIL) sessionTrail.removeFirst()
@@ -904,12 +912,14 @@ class PlayerViewModel(
      * The single navigation decision shared by surface buttons, the media
      * notification, PiP actions and headset keys. Queue and playlist navigate
      * only inside their own context (no stale-queue hijack); Shorts expose
-     * no watch navigation.
+     * no watch navigation. A manual next follows an active queue even when the
+     * playing video itself was never queued — [QueueRepository.nextStrict]
+     * resumes at the head; auto-advance keeps requiring membership.
      */
     private fun nextTarget(id: String?): QueueItem? {
         if (id == null) return null
         return when {
-            queueActive() && currentInQueue() -> when (_uiState.value.loopMode) {
+            queueActive() -> when (_uiState.value.loopMode) {
                 LoopMode.QUEUE_RANDOM -> queue.random(id)
                 else -> queue.nextStrict(id)
             }
@@ -929,7 +939,8 @@ class PlayerViewModel(
 
     private fun relatedAvailable(id: String?): Boolean {
         if (id == null || nextVideo == null) return false
-        if (queueActive() && currentInQueue()) return false
+        // An active queue owns manual navigation; related is only the no-list fallback.
+        if (queueActive()) return false
         if (playlistActive && playlistItems.any { it.videoId == id }) return false
         val resolved = relatedNext
         return resolved?.first != id || resolved.second != null
@@ -1052,6 +1063,13 @@ class PlayerViewModel(
 
     override fun onFullscreenSwipeExit() = setFullscreenManual(false)
 
+    /** System-back exit is a manual exit too: auto-enter stays suppressed until the device passes portrait again. */
+    fun exitFullscreenManually() {
+        if (!_uiState.value.fullscreen) return
+        fullscreenState.onManualChange(false)
+        setFullscreen(false)
+    }
+
     override fun onFullscreenSwipeRestore() {
         if (!_uiState.value.fullscreen) return
         fullscreenState.onManualChange(false)
@@ -1123,6 +1141,7 @@ class PlayerViewModel(
         playlistActive = false
         playlistItems = emptyList()
         if (!queue.state.value.enabled) queue.setEnabled(true)
+        playbackQueueId()?.let { queuedDuringPlaybackVideoId = it }
         queue.add(item)
     }
 
@@ -1131,6 +1150,7 @@ class PlayerViewModel(
         playlistActive = false
         playlistItems = emptyList()
         if (!queue.state.value.enabled) queue.setEnabled(true)
+        playbackQueueId()?.let { queuedDuringPlaybackVideoId = it }
         queue.addNext(item)
     }
 
@@ -1480,11 +1500,14 @@ class PlayerViewModel(
         // (no stale-queue hijack, and no auto-advance without an active list).
         val queueContext = queueActive() && currentInQueue()
         val current = playbackQueueId()
+        // Queuing videos while this unqueued video plays is explicit intent: its end enters the
+        // queue at the head (nextStrict treats an unknown current as a resume point).
+        val addIntent = !queueContext && queueActive() && current != null && queuedDuringPlaybackVideoId == current
         val target = when (_uiState.value.loopMode) {
             LoopMode.QUEUE_NEXT ->
-                if (queueContext) queue.nextStrict(current) else null
+                if (queueContext || addIntent) queue.nextStrict(current) else null
             LoopMode.QUEUE_RANDOM ->
-                if (queueContext) queue.random(current) else null
+                if (queueContext || addIntent) queue.random(current) else null
             LoopMode.LOOP_ONE, LoopMode.PAUSE_AT_END -> null
         }
         if (target != null) {

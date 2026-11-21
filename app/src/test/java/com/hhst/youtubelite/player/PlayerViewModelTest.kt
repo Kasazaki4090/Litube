@@ -736,7 +736,7 @@ class PlayerViewModelTest {
         assertFalse(viewModel.uiState.value.hasNext)
     }
 
-    @Test fun aStaleQueueNeverSeizesAPlainWatch() {
+    @Test fun anEnabledQueueOwnsManualNextButNeverSeizesAPlainWatchOnEnd() {
         bindViewModel { "ccccccccccc" }
         queue.setEnabled(true)
         queue.add(QueueItem("ddddddddddd", title = "Leftover"))
@@ -745,8 +745,9 @@ class PlayerViewModelTest {
         assertEquals(listOf(watchUrl), engine.playCalls)
         engine.finish()
         assertEquals(listOf(watchUrl), engine.playCalls)
+        // Manual next follows the active queue even when the current video was never queued.
         viewModel.skipToNext()
-        assertEquals(listOf(watchUrl, VideoId.watchUrl("ccccccccccc")), engine.playCalls)
+        assertEquals(listOf(watchUrl, VideoId.watchUrl("ddddddddddd")), engine.playCalls)
     }
 
     @Test fun previousRestartsTheCurrentVideoPastTheThreshold() {

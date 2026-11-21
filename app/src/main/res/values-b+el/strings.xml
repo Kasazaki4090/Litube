@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Δεν ήταν δυνατή η φόρτωση περισσότερων σχολίων</string>
     <string name="comments_hide_replies">Απόκρυψη απαντήσεων</string>
     <string name="home_music_charts">Μουσικά τσαρτ</string>
+    <string name="home_all_music">Όλη η μουσική</string>
+    <string name="home_new_releases">Νέες κυκλοφορίες</string>
+    <string name="home_moods_and_genres">Διαθέσεις και είδη</string>
+    <string name="home_live_for_you">Ζωντανά για εσάς</string>
+    <string name="home_listen_again">Ακούστε ξανά</string>
+    <string name="home_new_to_you">Νέα για εσάς</string>
+    <string name="ui_trending">Τάσεις</string>
     <string name="home_popular_gaming">Τάσεις στα παιχνίδια</string>
     <string name="home_popular_sports">Τάσεις στον αθλητισμό</string>
     <string name="home_top_news">Κορυφαίες ειδήσεις</string>

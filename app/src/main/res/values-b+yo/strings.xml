@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">Kò lè gbé àwọn àṣàyàn mííràn wá</string>
     <string name="comments_hide_replies">Fi àwọn ìdáhùn pamọ́</string>
     <string name="home_music_charts">Àtẹ orin</string>
+    <string name="home_all_music">Orin gbogbo</string>
+    <string name="home_new_releases">Ìtúsílẹ̀ tuntun</string>
+    <string name="home_moods_and_genres">Ìmúlò àti ẹ̀yà</string>
+    <string name="home_live_for_you">Gbóhùnsíbùn tààrà fún ọ</string>
+    <string name="home_listen_again">Gbọ́ ọ lẹ́ẹ̀kejì</string>
+    <string name="home_new_to_you">Titun fún ọ</string>
+    <string name="ui_trending">Ohun tó ń ṣe gbajúmọ̀</string>
     <string name="home_popular_gaming">Gbajúmọ̀ nínú eré fídíò</string>
     <string name="home_popular_sports">Gbajúmọ̀ nínú eré ìdárayá</string>
     <string name="home_top_news">Àwọn ìròyìn pàtàkì</string>

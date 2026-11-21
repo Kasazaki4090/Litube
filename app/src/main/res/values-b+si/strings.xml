@@ -336,6 +336,13 @@
     <string name="comments_load_more_failed">තවත් අදහස් පූරණය කළ නොහැක</string>
     <string name="comments_hide_replies">පිළිතුරු සඟවන්න</string>
     <string name="home_music_charts">සංගීත දර්ශක</string>
+    <string name="home_all_music">සියලුම සංගීතය</string>
+    <string name="home_new_releases">නව නිකුතු</string>
+    <string name="home_moods_and_genres">හැඟීම් සහ වර්ග</string>
+    <string name="home_live_for_you">ඔබ වෙනුවෙන් සජීවී</string>
+    <string name="home_listen_again">නැවත අසන්න</string>
+    <string name="home_new_to_you">ඔබට අලුත්</string>
+    <string name="ui_trending">ප්‍රවණතාව</string>
     <string name="home_popular_gaming">ක්‍රීඩා වීඩියෝවල ජනප්‍රිය</string>
     <string name="home_popular_sports">ක්‍රීඩාවල ජනප්‍රිය</string>
     <string name="home_top_news">ප්‍රධාන පුවත්</string>

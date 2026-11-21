@@ -368,6 +368,12 @@ internal fun SubscriptionsVideoCard(item: FeedItem.Video, compact: Boolean, onAc
                 .padding(horizontal = 4.dp, vertical = 1.dp)) {
                 AppText(item.duration, size = 12, line = 16, weight = FontWeight.Medium, color = Color.White)
             }
+            item.progress?.let { progress ->
+                Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(3.dp)
+                    .background(Color.Black.copy(alpha = 0.5f))) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(progress.coerceIn(0f, 1f)).background(DesignTokens.Red))
+                }
+            }
         }
         if (compact) {
             Row(Modifier.padding(start = 12.dp, top = 8.dp, end = 0.dp), verticalAlignment = Alignment.Top) {
